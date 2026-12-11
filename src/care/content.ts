@@ -10,7 +10,7 @@ const hairInventory = [
 const hair = {
   id: 'hair',
   title: 'Hair',
-  subtitle: 'Detangle with care, choose a wash rhythm and play with shape.',
+  subtitle: 'Detangle with care, choose a wash rhythm, play with shape and monitor hair density over time.',
   inventory: hairInventory,
   routines: [
     {
@@ -40,7 +40,7 @@ const hair = {
       ],
     },
     {
-      id: 'periodic', timing: 'On wash day', steps: [
+      id: 'periodic', timing: 'On wash day; hair-loss check every three months', steps: [
         {
           id: 'wash', title: 'Wash the scalp', kind: 'core',
           action: 'Massage shampoo into your scalp, then rinse.',
@@ -59,16 +59,37 @@ const hair = {
           why: 'Blotting avoids rough rubbing. Less heat exposure helps limit damage.',
           basis: 'guidance', source: 'hair', supplies: ['towel'],
         },
+        {
+          id: 'hair-loss-monitor', title: 'Photograph hairline and crown every three months', kind: 'optional',
+          action: 'Take baseline photos of the front hairline, both temples and crown. Repeat about every three months with dry hair, consistent lighting, angles and distance. Compare with earlier photos kept privately.',
+          why: 'A practical, free monitoring strategy can help identify gradual changes. Pattern hair loss can involve thinning without noticeable shedding; the three-month interval is a personal monitoring preference, not a diagnostic test.',
+          precaution: 'Look for progressive temple recession, reduced density or increasingly fine hairs. Do not wait for the next photo check if changes are rapid or concerning.',
+          basis: 'preference', source: 'hairLoss',
+        },
       ],
     },
     {
-      id: 'as-needed', timing: 'When tangles get in the way', steps: [
+      id: 'as-needed', timing: 'When tangles or hair-loss concerns arise', steps: [
         {
           id: 'detangle', title: 'Detangle from the ends', kind: 'conditional',
           action: 'Use a wide-tooth comb gently, starting at the ends.',
           why: 'Working up gradually helps loosen knots without pulling through them. Dampness and conditioner may help, depending on your texture.',
           precaution: 'Pause if the comb catches or your scalp hurts. How wet to work depends on your hair texture.',
           basis: 'guidance', source: 'hair', supplies: ['comb'],
+        },
+        {
+          id: 'hair-loss-assessment', title: 'Assess before treating hair loss', kind: 'conditional',
+          action: 'Keep any planned scalp assessment and ask whether dermoscopy or trichoscopy would help distinguish a stable hairline from early pattern hair loss. If photos show progression, arrange a clinical review even without excessive shedding.',
+          why: 'Identifying the cause helps avoid unnecessary treatment and detect progressive hair loss early.',
+          precaution: 'Seek medical assessment sooner for sudden, patchy or rapidly progressing loss, scalp pain or inflammation.',
+          basis: 'guidance', source: 'hairLoss',
+        },
+        {
+          id: 'minoxidil-decision', title: 'Defer minoxidil unless indicated', kind: 'conditional',
+          action: 'Do not buy or start minoxidil solely as a precaution when hair loss is unconfirmed. Reconsider with a clinician if androgenetic hair loss is identified or there is convincing progression.',
+          why: 'Observation avoids an unnecessary recurring expense. If pattern hair loss is present, earlier treatment may preserve more hair; minoxidil generally requires ongoing use to maintain its benefit.',
+          precaution: 'Discuss relevant medical history and side effects with a clinician or pharmacist before starting. Do not use minoxidil as a substitute for assessing unexplained hair loss.',
+          basis: 'guidance', source: 'hairLossTreatment',
         },
       ],
     },
@@ -80,7 +101,7 @@ const hair = {
     prompt: 'Compare how easy the technique was to use and whether you would repeat it.',
     stop: 'Stop if you feel pain or need to pull hard.',
   },
-  escalation: 'Ask a dermatologist about persistent scalp irritation or unexpected hair loss.',
+  escalation: 'Arrange a clinical scalp assessment for progressive thinning or a receding hairline, even without excess shedding. Seek help promptly for sudden, patchy or rapid loss, pain or persistent scalp irritation. Do not wait for severe loss before seeking advice.',
 } satisfies CareModule<(typeof hairInventory)[number]['id']>;
 
 const nailInventory = [
