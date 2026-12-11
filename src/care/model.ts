@@ -10,6 +10,10 @@ export const sources = {
   face: ['AAD · Face washing', 'https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101'],
   skin: ['AAD · Everyday skin care', 'https://www.aad.org/public/everyday-care/skin-care-secrets/routine/healthier-looking-skin'],
   sun: ['AAD · Applying sunscreen', 'https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen'],
+  acne: ['1177 · Acne medicines', 'https://www.1177.se/undersokning-behandling/behandling-med-lakemedel/lakemedel-utifran-diagnos/lakemedel-vid-akne/'],
+  acneGuideline: ['NICE · Acne management', 'https://www.nice.org.uk/guidance/ng198/chapter/Recommendations'],
+  acneHair: ['AAD · Hair products and breakouts', 'https://www.aad.org/public/diseases/acne/causes/hair-products'],
+  acneHabits: ['AAD · Acne care habits', 'https://www.aad.org/public/diseases/acne/skin-care/habits-stop'],
 } as const;
 
 export interface Step<SupplyId extends string = string> {
