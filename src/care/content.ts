@@ -85,6 +85,32 @@ const hair = {
           basis: 'guidance', source: 'hairLoss',
         },
         {
+          id: 'hair-visit-prep', title: 'Prepare for a hairline assessment', kind: 'conditional',
+          action: 'Bring dated photos of the front hairline, both temples and crown, including older photos if available. Explain when changes began, whether they are progressing, any shedding or scalp symptoms, family history, recent illness, diet changes and medicines or supplements.',
+          why: 'A consistent timeline and examination help distinguish natural hairline variation from early pattern hair loss or other causes. A family history without baldness does not rule out pattern hair loss.',
+          basis: 'guidance', source: 'hairLoss',
+        },
+        {
+          id: 'hair-visit-exam', title: 'Discuss the scalp examination', kind: 'conditional',
+          action: 'Ask whether the hairline looks appropriate for your age, whether there is reduced density or follicular miniaturization, and whether comparing the temples and crown with the back of the scalp using dermoscopy or trichoscopy would clarify the diagnosis.',
+          why: 'Miniaturization means hairs become progressively finer and shorter; it can support a diagnosis of pattern hair loss when interpreted with the overall examination.',
+          precaution: 'A clinician must interpret the findings. A mature hairline and early pattern hair loss cannot reliably be distinguished from a single photograph alone.',
+          basis: 'guidance', source: 'hairLoss',
+        },
+        {
+          id: 'hair-visit-labs', title: 'Discuss relevant blood tests', kind: 'conditional',
+          action: 'Mention any previously low ferritin, fatigue or other symptoms. Ask whether repeat ferritin and a complete blood count are indicated, and whether thyroid tests (TSH, with free T4 if indicated), B12, folate, vitamin D or zinc are appropriate based on symptoms, diet and risk factors.',
+          why: 'Low iron stores and other medical conditions may contribute to diffuse shedding. They do not necessarily explain isolated temple recession.',
+          precaution: 'These tests are not a routine panel for everyone. Investigate the cause of confirmed iron deficiency with a clinician rather than taking iron or other supplements blindly.',
+          basis: 'guidance', source: 'hairLoss',
+        },
+        {
+          id: 'hair-visit-plan', title: 'Leave with a follow-up plan', kind: 'conditional',
+          action: 'Ask what the most likely diagnosis is, how certain it is, whether treatment is indicated, and when to review progress. If the diagnosis remains unclear, ask whether referral to a dermatologist would help. Keep personal photos, test results and clinician notes privately, outside the public site.',
+          why: 'A clear plan helps avoid both unnecessary medication and delayed treatment of progressive hair loss.',
+          basis: 'preference',
+        },
+        {
           id: 'minoxidil-decision', title: 'Defer minoxidil unless indicated', kind: 'conditional',
           action: 'Do not buy or start minoxidil solely as a precaution when hair loss is unconfirmed. Reconsider with a clinician if androgenetic hair loss is identified or there is convincing progression.',
           why: 'Observation avoids an unnecessary recurring expense. If pattern hair loss is present, earlier treatment may preserve more hair; minoxidil generally requires ongoing use to maintain its benefit.',
