@@ -162,7 +162,7 @@ const faceInventory = [
   { id: 'moisturizer', title: 'Face moisturizer', kind: 'Product' },
   { id: 'sunscreen', title: 'Broad-spectrum SPF 30+ sunscreen', kind: 'Product' },
   { id: 'towel', title: 'Soft face towel', kind: 'Equipment' },
-  { id: 'acne-treatment', title: 'Benzoyl peroxide 5% (e.g. Basiron AC), if appropriate', kind: 'Product' },
+  { id: 'acne-treatment', title: 'Basiron AC 5% gel (benzoyl peroxide)', kind: 'Product' },
   { id: 'pillowcase', title: 'Clean pillowcases', kind: 'Equipment' },
 ] as const satisfies readonly Supply[];
 
@@ -205,14 +205,14 @@ const face = {
         },
         {
           id: 'treat-acne', title: 'Apply acne treatment if needed', kind: 'conditional',
-          action: 'For mild acne, consider OTC benzoyl peroxide 5% with advice from a pharmacist. Apply a thin layer to clean, dry acne-affected skin according to the label. Start every other evening if needed for tolerance.',
-          why: 'Benzoyl peroxide treats acne-associated bacteria and inflammation. Consistency matters more than adding several new products.',
-          precaution: 'Avoid eyes, lips and damaged skin. It may cause dryness and bleach hair or fabrics. Reduce frequency if irritated; stop and seek advice for severe reactions. Follow the label, and use prescribed treatments as directed.',
+          action: 'Basiron-first routine for mild acne: apply a thin layer of Basiron AC 5% leave-on gel to clean, dry acne-affected skin once each evening, following the package instructions. Use every other evening if irritation requires a gentler start. This is for the gel, not the Wash formulation.',
+          why: 'Benzoyl peroxide treats acne-associated bacteria and inflammation. An OTC trial can be a reasonable, lower-cost first option when a clinician considers it suitable.',
+          precaution: 'Avoid eyes, lips and damaged skin. It may cause dryness and bleach hair or fabrics. Reduce frequency if irritated; stop and seek advice for severe reactions. Do not combine with Epiduo unless specifically directed by a clinician: Epiduo already contains benzoyl peroxide.',
           basis: 'guidance', source: 'acne', supplies: ['acne-treatment'],
         },
         {
           id: 'evening-moisturize', title: 'Moisturize after washing', kind: 'core',
-          action: 'Apply a gentle, non-comedogenic moisturizer after cleansing or once acne treatment has dried.',
+          action: 'Once Basiron has dried, apply a lightweight, non-comedogenic moisturizer (such as CeraVe Moisturising Lotion). Moisturizer is generally compatible with Basiron and Epiduo; avoid irritating or pore-clogging products.',
           why: 'Moisturizer supports the skin barrier and helps manage treatment-related dryness.',
           basis: 'guidance', source: 'skin', supplies: ['moisturizer'],
         },
@@ -234,9 +234,9 @@ const face = {
         },
         {
           id: 'review-acne', title: 'Review acne progress', kind: 'conditional',
-          action: 'If treating acne, compare new breakouts and irritation every two weeks. Improvement often takes 6–8 weeks; review the treatment at around 12 weeks with a clinician if needed.',
+          action: 'Weeks 1–2: monitor tolerance. Week 4: compare the frequency of new pimples. Week 6: if there is no meaningful improvement, contact a healthcare centre. If improving, continue as directed and reassess at 8–12 weeks.',
           why: 'Acne treatment takes time. Occasional pimples can occur even after successful treatment; judge the overall trend rather than individual spots.',
-          precaution: 'Contact a healthcare centre if OTC treatment has not helped after six weeks; seek help sooner for deep painful lesions or scarring.',
+          precaution: 'If Basiron is insufficient, discuss switching to prescription Epiduo (adapalene plus benzoyl peroxide) with a clinician rather than layering the two treatments. Seek help sooner for deep painful lesions, scarring or worsening acne.',
           basis: 'guidance', source: 'acneGuideline',
         },
       ],
