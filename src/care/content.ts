@@ -162,12 +162,14 @@ const faceInventory = [
   { id: 'moisturizer', title: 'Face moisturizer', kind: 'Product' },
   { id: 'sunscreen', title: 'Broad-spectrum SPF 30+ sunscreen', kind: 'Product' },
   { id: 'towel', title: 'Soft face towel', kind: 'Equipment' },
+  { id: 'acne-treatment', title: 'Benzoyl peroxide 5% (e.g. Basiron AC), if appropriate', kind: 'Product' },
+  { id: 'pillowcase', title: 'Clean pillowcases', kind: 'Equipment' },
 ] as const satisfies readonly Supply[];
 
 const face = {
   id: 'face',
   title: 'Face',
-  subtitle: 'Start with gentle cleansing, moisturizer and sun protection.',
+  subtitle: 'Gentle daily skincare, evidence-based acne treatment when needed, and realistic expectations for clear skin.',
   inventory: faceInventory,
   routines: [
     {
@@ -202,16 +204,63 @@ const face = {
           basis: 'guidance', source: 'face', supplies: ['cleanser', 'towel'],
         },
         {
+          id: 'treat-acne', title: 'Apply acne treatment if needed', kind: 'conditional',
+          action: 'For mild acne, consider OTC benzoyl peroxide 5% with advice from a pharmacist. Apply a thin layer to clean, dry acne-affected skin according to the label. Start every other evening if needed for tolerance.',
+          why: 'Benzoyl peroxide treats acne-associated bacteria and inflammation. Consistency matters more than adding several new products.',
+          precaution: 'Avoid eyes, lips and damaged skin. It may cause dryness and bleach hair or fabrics. Reduce frequency if irritated; stop and seek advice for severe reactions. Follow the label, and use prescribed treatments as directed.',
+          basis: 'guidance', source: 'acne', supplies: ['acne-treatment'],
+        },
+        {
           id: 'evening-moisturize', title: 'Moisturize after washing', kind: 'core',
-          action: 'Apply moisturizer while your skin is slightly damp.',
-          why: 'Applying moisturizer to damp skin helps retain moisture.',
+          action: 'Apply a gentle, non-comedogenic moisturizer after cleansing or once acne treatment has dried.',
+          why: 'Moisturizer supports the skin barrier and helps manage treatment-related dryness.',
           basis: 'guidance', source: 'skin', supplies: ['moisturizer'],
         },
       ],
     },
-    { id: 'periodic', timing: 'Between daily routines', steps: [] },
     {
-      id: 'as-needed', timing: 'During time outdoors', steps: [
+      id: 'periodic', timing: 'Every few days, weekly, or at treatment review', steps: [
+        {
+          id: 'change-pillowcase', title: 'Change pillowcases', kind: 'optional',
+          action: 'Try a fresh pillowcase every 3–4 days, or sooner if sweaty or soiled. Ordinary cotton is fine; white fabric is convenient with benzoyl peroxide.',
+          why: 'Hair-product residue and oil can accumulate on fabric. This interval is a practical hygiene preference, not a proven acne treatment or an evidence-based optimal frequency.',
+          basis: 'preference', source: 'acneHair', supplies: ['pillowcase'],
+        },
+        {
+          id: 'wash-linens', title: 'Refresh bedding and face towels', kind: 'optional',
+          action: 'As a practical starting point, change sheets and duvet covers every 1–2 weeks and face towels every 2–3 days, or sooner if dirty.',
+          why: 'Regular laundering removes sweat and product residue. There is limited evidence that extra laundering alone clears acne.',
+          basis: 'preference', supplies: ['towel'],
+        },
+        {
+          id: 'review-acne', title: 'Review acne progress', kind: 'conditional',
+          action: 'If treating acne, compare new breakouts and irritation every two weeks. Improvement often takes 6–8 weeks; review the treatment at around 12 weeks with a clinician if needed.',
+          why: 'Acne treatment takes time. Occasional pimples can occur even after successful treatment; judge the overall trend rather than individual spots.',
+          precaution: 'Contact a healthcare centre if OTC treatment has not helped after six weeks; seek help sooner for deep painful lesions or scarring.',
+          basis: 'guidance', source: 'acneGuideline',
+        },
+      ],
+    },
+    {
+      id: 'as-needed', timing: 'Outdoors, during breakouts or after clearance', steps: [
+        {
+          id: 'avoid-picking', title: 'Avoid picking or scrubbing', kind: 'conditional',
+          action: 'Leave pimples alone, wash gently and keep oily hair products away from acne-prone skin. Choose non-comedogenic skin products.',
+          why: 'Picking can increase inflammation and scarring. Some hair and skin products can contribute to breakouts.',
+          basis: 'guidance', source: 'acneHabits',
+        },
+        {
+          id: 'lifestyle-acne', title: 'Support skin health without extreme restrictions', kind: 'optional',
+          action: 'Maintain balanced meals, adequate sleep and manageable stress. Avoid eliminating whole food groups solely to treat acne.',
+          why: 'Acne involves oil production, blocked follicles, bacteria and inflammation. Lifestyle may influence it, but evidence is insufficient to recommend a specific acne diet; hygiene alone is not a substitute for treatment.',
+          basis: 'guidance', source: 'acneGuideline',
+        },
+        {
+          id: 'acne-maintenance', title: 'Reassess treatment once acne clears', kind: 'conditional',
+          action: 'Aim for generally clear, comfortable skin rather than a lifetime with zero pimples. Discuss maintenance with a clinician if acne repeatedly returns.',
+          why: 'Maintenance medication is not necessary for everyone after clearance; frequent relapses can justify continued treatment.',
+          basis: 'guidance', source: 'acneGuideline',
+        },
         {
           id: 'reapply', title: 'Reapply sunscreen outdoors', kind: 'conditional',
           action: 'Reapply about every two hours outdoors and after swimming or sweating.',
@@ -228,7 +277,7 @@ const face = {
     prompt: 'Compare how easy the cue was to remember and how well it fit your evening.',
     stop: 'Stop using the cue if it makes the routine harder to fit in.',
   },
-  escalation: 'Ask a dermatologist about persistent irritation or a specific skin concern.',
+  escalation: 'Contact a healthcare centre for acne that does not improve after six weeks of OTC treatment, deep painful lesions, scarring, significant distress, or persistent irritation. This routine is general information, not a diagnosis or personalized prescription.',
 } satisfies CareModule<(typeof faceInventory)[number]['id']>;
 
 export const modules: readonly CareModule[] = [hair, nails, face];
