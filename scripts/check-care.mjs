@@ -77,7 +77,10 @@ try {
   });
 
   await nav.getByRole('link', { name: 'Face' }).click();
-  await face.getByText(/no additional scheduled steps/).waitFor();
+  await face.getByRole('heading', { name: 'Apply acne treatment if needed' }).waitFor();
+  await face.getByRole('heading', { name: 'Change pillowcases' }).waitFor();
+  await face.getByRole('heading', { name: 'Review acne progress' }).waitFor();
+  await face.getByRole('heading', { name: 'Reassess treatment once acne clears' }).waitFor();
   await page.goBack();
   assert.equal(await nails.getByLabel('Qualitative observations').inputValue(), 'Example draft text');
   await page.reload();
