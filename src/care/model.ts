@@ -4,6 +4,8 @@ export type ModuleId = 'hair' | 'nails' | 'face';
 
 export const sources = {
   hair: ['AAD · Healthy hair tips', 'https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips'],
+  hairLoss: ['1177 · Hair loss', 'https://www.1177.se/sjukdomar--besvar/hud-har-och-naglar/harbotten-och-harsackar/haravfall/'],
+  hairLossTreatment: ['AAD · Male pattern hair loss', 'https://www.aad.org/public/diseases/hair-loss/treatment/male-pattern-hair-loss-treatment'],
   styling: ['AAD · Hairstyle tension', 'https://www.aad.org/public/diseases/hair-loss/causes/hairstyles'],
   nails: ['AAD · Healthy nail tips', 'https://www.aad.org/public/everyday-care/nail-care-secrets/basics/healthy-nail-tips'],
   manicure: ['AAD · Manicure safety', 'https://www.aad.org/public/everyday-care/nail-care-secrets/basics/pedicures/manicure-pedicure-safety'],
