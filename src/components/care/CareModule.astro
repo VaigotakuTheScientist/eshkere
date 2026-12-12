@@ -19,6 +19,42 @@ const stepLabel: Record<Step['kind'], string> = {
     <p>{subtitle}</p>
   </header>
 
+  {id === 'ent' && (
+    <section class="care-panel" aria-labelledby="ent-appointment-title" style="margin-bottom: 1.5rem;">
+      <header class="care-panel__header">
+        <h3 id="ent-appointment-title">Appointment preparation</h3>
+        <p>Current priorities and ready-to-send Swedish messages. Updated 12 December 2026. Requests are not marked as sent.</p>
+      </header>
+      <details class="care-details" open>
+        <summary>Current symptoms and history</summary>
+        <p>Chronic rhinosinusitis symptoms for approximately 2–4 years. Breathing improved after both RF procedures (22 September and 9 November 2026). Congestion and tenderness are mild but symptoms vary; sinus pressure and reduced smell persist. No clear current left-right difference.</p>
+        <p>Two distinct types of secretion: colored, sometimes firm material mainly during rinsing and in the morning, appearing after RF; ordinary intermittent nasal mucus throughout the day, also present before RF. The origin of the firm material is not established.</p>
+        <p>Right-sided adhesion removed at the second RF. Negative Phadiatop. June 2026 CT raised an unconfirmed suspicion of right dental-related sinusitis; subsequent dental check found no decay. Mometasone paused on medical advice. No visible polyps at the July 2026 anterior nasal examination; current status unknown.</p>
+      </details>
+      <details class="care-details">
+        <summary>Vimera Lund — message for follow-up</summary>
+        <p>Log in to <a href="https://www.1177.se/" rel="noreferrer">1177</a>, find Vimera Vårdgaranti Lund and request an appointment. Select and copy the message below.</p>
+        <label for="ent-vimera-message">Swedish appointment request</label>
+        <textarea id="ent-vimera-message" readonly rows="13" style="width: 100%; box-sizing: border-box;">{"Hej!\n\nJag genomgick två RF-behandlingar hos Nima Attaran, den 22 september och den 9 november 2026.\n\nJag upplevde förbättring efter båda behandlingarna, men har fortfarande besvär med varierande nästäppa, tryckkänsla över bihålorna och nedsatt luktsinne.\n\nDet kommer fortfarande ut färgat och ibland hårt sekret, framför allt vid nässköljning och på morgonen. Utöver detta har jag även återkommande vanligt nässekret under dagen, precis som före RF-behandlingarna.\n\nJag skulle vilja boka ett återbesök för att bedöma resultatet av RF-behandlingarna, läkningen och den fortsatta behandlingen av min kroniska rinosinuit.\n\nMed vänliga hälsningar\nVadym"}</textarea>
+      </details>
+      <details class="care-details">
+        <summary>Independent ENT assessment — self-referral draft</summary>
+        <p>Find Öron-, näs- och halsmottagning 1 Lund on <a href="https://www.1177.se/" rel="noreferrer">1177</a>. Check the current referral options. Disclose ongoing treatment at Vimera.</p>
+        <label for="ent-independent-message">Swedish referral request</label>
+        <textarea id="ent-independent-message" readonly rows="14" style="width: 100%; box-sizing: border-box;">{"Hej!\n\nJag har sedan cirka 2–4 år besvär med kronisk rinosinuit, varierande nästäppa, tryckkänsla över bihålorna, sekret och nedsatt luktsinne.\n\nJag har genomgått två RF-behandlingar hos Vimera i Lund. Näsandningen har förbättrats, men besvären kvarstår. Jag får ut färgat och ibland hårt sekret vid nässköljning och på morgonen samt vanligt nässekret återkommande under dagen.\n\nEn DT-undersökning från juni 2026 väckte misstanke om dentogen sinuit på höger sida, men detta har inte bekräftats. En senare tandläkarundersökning visade ingen karies. Tidigare Phadiatop var negativt.\n\nJag önskar en oberoende specialistbedömning för att utreda orsaken till mina långvariga besvär och få en långsiktig behandlingsplan. Jag har tillgång till tidigare DT-bilder och journalanteckningar.\n\nMed vänliga hälsningar\nVadym"}</textarea>
+      </details>
+      <details class="care-details">
+        <summary>What to say and ask during the visit</summary>
+        <p>”Jag har fått bättre näsandning efter båda RF-behandlingarna, men har fortfarande varierande nästäppa, tryckkänsla, nedsatt luktsinne och två typer av sekret. Jag vill förstå vad som fortfarande orsakar besvären och få en långsiktig behandlingsplan.”</p>
+        <p><strong>Healing:</strong> Have the turbinates healed? Is there residual enlargement, recurrent adhesion, crusting or inflammation? What is the origin of the hard colored secretion?</p>
+        <p><strong>Diagnosis:</strong> Would nasal endoscopy help? Are there polyps or signs of ongoing sinus inflammation? What explains the reduced smell? Is a dental cause still suspected despite the dental check?</p>
+        <p><strong>Imaging:</strong> ”Min senaste DT-sinus gjordes i juni i Ukraina. Eftersom jag fortfarande har symtom och den bakomliggande orsaken är oklar, skulle en ny lågdos-DT och jämförelse med de tidigare bilderna vara medicinskt motiverad?” Bring old images and any written report. Repeat imaging is a clinical decision, not an automatic requirement after RF.</p>
+        <p><strong>Treatment:</strong> Should mometasone be resumed? Continue rinsing twice daily? Is another RF procedure necessary or would a different approach better address the inflammation? How should recurrence be prevented and when should progress be reviewed?</p>
+        <p>Use the checkable As needed steps below to track preparation and follow-up. The messages and history are public; do not paste raw medical records or personal identifiers here.</p>
+      </details>
+    </section>
+  )}
+
   <div class="care-layout">
     <div class="care-map">
       <div class="care-lanes">
