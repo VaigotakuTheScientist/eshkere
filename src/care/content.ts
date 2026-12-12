@@ -356,14 +356,14 @@ const ent = {
     {
       id: 'as-needed', timing: 'During recovery or at ENT follow-up', steps: [
         {
-          id: 'book-vimera', title: 'Request a follow-up at Vimera Lund', kind: 'conditional',
-          action: 'Use 1177 to contact the treating ENT clinic. A Swedish message is saved in the appointment preparation section above. Mark this step only once the request is sent.',
+          id: 'vimera-response', title: 'Follow up on the Vimera request', kind: 'conditional',
+          action: 'Request submitted on 12 December 2026. Check 1177 for a reply and appointment details; contact the clinic if no response arrives within its stated response time. Mark this step when a response has been handled.',
           why: 'Review the response to both RF procedures, healing and remaining symptoms.',
           basis: 'preference',
         },
         {
-          id: 'book-independent-ent', title: 'Request an independent ENT assessment', kind: 'conditional',
-          action: 'Contact the ENT clinic at Skåne University Hospital in Lund via 1177; check whether a self-referral or a referral from the healthcare centre is needed. Inform both clinics about ongoing care.',
+          id: 'independent-ent-response', title: 'Follow up on the SUS Lund self-referral', kind: 'conditional',
+          action: 'Self-referral submitted on 12 December 2026. Check 1177 for the assessment decision and any appointment details; follow up if the stated response time passes. Inform both clinics about ongoing care.',
           why: 'A separate assessment can help clarify the underlying diagnosis and longer-term treatment options. A submitted request does not guarantee an appointment.',
           basis: 'preference',
         },
