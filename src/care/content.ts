@@ -301,4 +301,89 @@ const face = {
   escalation: 'Contact a healthcare centre for acne that does not improve after six weeks of OTC treatment, deep painful lesions, scarring, significant distress, or persistent irritation. This routine is general information, not a diagnosis or personalized prescription.',
 } satisfies CareModule<(typeof faceInventory)[number]['id']>;
 
-export const modules: readonly CareModule[] = [hair, nails, face];
+
+const entInventory = [
+  { id: 'rinse-device', title: 'Nasal rinse bottle or syringe', kind: 'Equipment' },
+  { id: 'saline', title: 'Saline rinse solution or sachets', kind: 'Product' },
+  { id: 'safe-water', title: 'Sterile, distilled or boiled and cooled water', kind: 'Product' },
+] as const satisfies readonly Supply[];
+
+const ent = {
+  id: 'ent',
+  title: 'Nose & sinuses',
+  subtitle: 'A practical routine for chronic nasal and sinus symptoms, recovery after nasal procedures and clinician-led follow-up.',
+  inventory: entInventory,
+  routines: [
+    {
+      id: 'morning', timing: 'After waking, if recommended by your clinician', steps: [
+        {
+          id: 'morning-rinse', title: 'Rinse gently with saline', kind: 'core',
+          action: 'Use saline and the recommended rinse technique. Prepare it with sterile or distilled water, or water that has been boiled and cooled. Follow the postoperative instructions if recovering from a procedure.',
+          why: 'Saline irrigation can loosen mucus and crusts and relieve chronic nasal symptoms.',
+          precaution: 'Do not force a rinse through an obstructed or painful nose. Clean and air-dry the device according to its instructions.',
+          basis: 'guidance', source: 'rinse', supplies: ['rinse-device', 'saline', 'safe-water'],
+        },
+      ],
+    },
+    {
+      id: 'evening', timing: 'Before bed, if recommended', steps: [
+        {
+          id: 'evening-rinse', title: 'Repeat the saline rinse', kind: 'core',
+          action: 'Repeat gentle saline irrigation if the clinician recommends twice-daily rinsing.',
+          why: 'Regular irrigation may help manage chronic rhinosinusitis symptoms.',
+          precaution: 'Do not add medications, oils or other substances to the rinse unless prescribed.',
+          basis: 'guidance', source: 'chronicSinus', supplies: ['rinse-device', 'saline', 'safe-water'],
+        },
+      ],
+    },
+    {
+      id: 'periodic', timing: 'Weekly or before a scheduled clinical review', steps: [
+        {
+          id: 'symptom-review', title: 'Review the overall symptom trend', kind: 'optional',
+          action: 'Briefly compare nasal airflow on each side, tenderness or pressure, sense of smell and mucus with the previous week. Keep any detailed observations privately.',
+          why: 'Trends are more useful than repeatedly testing airflow throughout the day. Crusts and colored mucus alone do not prove infection, successful sinus drainage or recovery.',
+          precaution: 'Avoid pressing on tender areas or pulling out crusts. Do not delay medical care to finish a monitoring period.',
+          basis: 'preference', source: 'turbinate',
+        },
+        {
+          id: 'ordinary-hygiene', title: 'Maintain ordinary indoor hygiene', kind: 'optional',
+          action: 'Ventilate the bedroom, clean dust regularly and launder bedding as usual. Avoid smoke and irritating fragrances.',
+          why: 'Reducing irritant exposure is different from rinsing out particles already in the nose. Special allergy equipment is not automatically needed.',
+          basis: 'preference',
+        },
+      ],
+    },
+    {
+      id: 'as-needed', timing: 'During recovery or at ENT follow-up', steps: [
+        {
+          id: 'medication-review', title: 'Confirm the anti-inflammatory treatment plan', kind: 'conditional',
+          action: 'Ask the treating clinician whether and when to use a nasal corticosteroid such as mometasone. Follow their instructions; do not independently restart a treatment that has been paused.',
+          why: 'Nasal steroids can treat inflammation, while radiofrequency treatment primarily reduces turbinate volume.',
+          basis: 'guidance', source: 'sinus',
+        },
+        {
+          id: 'ent-review', title: 'Review persistent symptoms with ENT', kind: 'conditional',
+          action: 'Discuss persistent congestion, tenderness, reduced smell and healing. Ask whether examination for swelling, crusting, adhesions or sinus inflammation is indicated, and whether further imaging or treatment would change management.',
+          why: 'Persistent symptoms can have several causes. Another radiofrequency procedure should depend on examination and expected benefit, not a predetermined number of treatments.',
+          basis: 'guidance', source: 'turbinate',
+        },
+        {
+          id: 'cause-review', title: 'Clarify the underlying cause before further treatment', kind: 'conditional',
+          action: 'Discuss previous allergy screening and any suspected dental contribution with ENT. If indicated, coordinate targeted dental assessment and review of existing imaging. Treat a suspected dental cause as unconfirmed until assessed; a routine cavity check alone may not exclude root-related disease.',
+          why: 'Long-term management depends on the underlying cause, and sinus disease may persist despite better nasal airflow.',
+          basis: 'guidance', source: 'sinus',
+        },
+      ],
+    },
+  ],
+  experiment: {
+    id: 'ent-routine-cue', title: 'A consistent reminder for prescribed nasal care',
+    hypothesis: 'Linking the prescribed rinse to an existing morning or evening habit will help me remember it.',
+    variable: 'The reminder cue only; keep the prescribed treatment and frequency unchanged.',
+    prompt: 'Compare how easy the reminder was to follow. Do not use this experiment to test medication changes or delay medical review.',
+    stop: 'Stop the rinse and ask for advice if it causes significant pain or bleeding; follow the treating clinician’s instructions.',
+  },
+  escalation: 'Contact the ENT clinic promptly if postoperative pain, obstruction or bleeding increases, or fever develops. Seek urgent medical assessment for eye swelling, vision changes, severe headache, marked illness or heavy bleeding. Persistent one-sided symptoms or reduced smell warrant follow-up. This is general information, not an individualized treatment plan.',
+} satisfies CareModule<(typeof entInventory)[number]['id']>;
+
+export const modules: readonly CareModule[] = [hair, nails, face, ent];
