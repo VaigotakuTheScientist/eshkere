@@ -311,7 +311,7 @@ const entInventory = [
 const ent = {
   id: 'ent',
   title: 'Nose & sinuses',
-  subtitle: 'Personal care for chronic rhinosinusitis and enlarged nasal turbinates. RF treatment on 22 September and 9 November 2026 improved breathing after each procedure; a right-sided adhesion was removed during the second treatment. As of 12 December 2026, no noticeable difference between the two sides is reported. The underlying cause remains uncertain.',
+  subtitle: 'Personal care for chronic rhinosinusitis and enlarged nasal turbinates. RF treatment on 22 September and 9 November 2026 improved breathing after each procedure; a right-sided adhesion was removed during the second treatment. As of 12 December 2026, congestion and tenderness are described as mild, with no noticeable difference between the two sides. Variable congestion, sinus pressure, reduced smell and recurrent nasal secretions remain. The underlying cause is uncertain.',
   inventory: entInventory,
   routines: [
     {
@@ -340,7 +340,7 @@ const ent = {
       id: 'periodic', timing: 'Weekly or before a scheduled clinical review', steps: [
         {
           id: 'symptom-review', title: 'Review the overall symptom trend', kind: 'optional',
-          action: 'Briefly compare overall nasal breathing, tenderness or pressure, sense of smell and mucus with the previous week. There is currently no noticeable left-right difference; note any new persistent asymmetry if it develops.',
+          action: 'Briefly compare overall nasal breathing, tenderness or pressure, sense of smell and both types of secretion with the previous week: (1) colored, sometimes firm material mainly during rinsing or in the morning, which began after RF; (2) ordinary intermittent nasal mucus throughout the day, which was present before RF. There is currently no noticeable left-right difference; note any new persistent asymmetry if it develops.',
           why: 'Trends are more useful than repeatedly testing airflow throughout the day. Crusts and colored mucus alone do not prove infection, successful sinus drainage or recovery.',
           precaution: 'Avoid pressing on tender areas or pulling out crusts. Do not delay medical care to finish a monitoring period.',
           basis: 'preference', source: 'turbinate',
@@ -356,6 +356,24 @@ const ent = {
     {
       id: 'as-needed', timing: 'During recovery or at ENT follow-up', steps: [
         {
+          id: 'book-vimera', title: 'Request a follow-up at Vimera Lund', kind: 'conditional',
+          action: 'Use 1177 to contact the treating ENT clinic. A Swedish message is saved in the appointment preparation section above. Mark this step only once the request is sent.',
+          why: 'Review the response to both RF procedures, healing and remaining symptoms.',
+          basis: 'preference',
+        },
+        {
+          id: 'book-independent-ent', title: 'Request an independent ENT assessment', kind: 'conditional',
+          action: 'Contact the ENT clinic at Skåne University Hospital in Lund via 1177; check whether a self-referral or a referral from the healthcare centre is needed. Inform both clinics about ongoing care.',
+          why: 'A separate assessment can help clarify the underlying diagnosis and longer-term treatment options. A submitted request does not guarantee an appointment.',
+          basis: 'preference',
+        },
+        {
+          id: 'bring-imaging', title: 'Bring previous sinus imaging', kind: 'conditional',
+          action: 'Bring the June 2026 CT images or CD from Ukraine and the written radiology report if available. Ask the clinician to review these alongside the current examination.',
+          why: 'The original written report was not available at the July 2026 visit; the reported dental contribution and cysts need clarification.',
+          basis: 'preference',
+        },
+        {
           id: 'medication-review', title: 'Confirm the anti-inflammatory treatment plan', kind: 'conditional',
           action: 'Mometasone was previously used and then paused on the treating clinician’s instructions. Ask whether and when to restart it as part of the long-term anti-inflammatory plan; do not restart independently.',
           why: 'Nasal steroids can treat inflammation, while radiofrequency treatment primarily reduces turbinate volume.',
@@ -363,14 +381,26 @@ const ent = {
         },
         {
           id: 'ent-review', title: 'Review persistent symptoms with ENT', kind: 'conditional',
-          action: 'Discuss persistent congestion, tenderness, reduced smell and healing. Ask whether examination for swelling, crusting, adhesions or sinus inflammation is indicated, and whether further imaging or treatment would change management.',
+          action: 'Discuss persistent variable congestion, pressure, reduced smell and both types of nasal secretions. Ask about healing, remaining turbinate enlargement, recurrent adhesions, crusting, polyps and visible inflammation or discharge. Ask whether nasal endoscopy is appropriate and what it shows.',
           why: 'Persistent symptoms can have several causes. Another radiofrequency procedure should depend on examination and expected benefit, not a predetermined number of treatments.',
           basis: 'guidance', source: 'turbinate',
+        },
+        {
+          id: 'ct-review', title: 'Ask whether a new low-dose sinus CT is justified', kind: 'conditional',
+          action: 'After clinical examination, ask whether a new low-dose sinus CT would clarify persistent symptoms, sinus inflammation, drainage pathways or the suspected dental origin and whether comparing it with the June 2026 scan would change management.',
+          why: 'Endoscopy can assess the nasal cavity, whereas CT can show the sinuses. A repeat CT is not automatically needed after RF; the clinician should weigh benefit and radiation exposure.',
+          basis: 'guidance', source: 'sinus',
         },
         {
           id: 'cause-review', title: 'Clarify the underlying cause before further treatment', kind: 'conditional',
           action: 'Previous Phadiatop screening was negative. A June 2026 sinus CT raised suspicion of right-sided dental-related sinusitis, but the cause is unconfirmed. A subsequent dental check found no decay, according to the patient. Discuss whether review of the existing imaging or targeted root assessment is warranted; a cavity check alone cannot exclude all root-related disease. Avoid repeating allergy tests or pursuing dental treatment without a clinical indication.',
           why: 'Long-term management depends on the underlying cause, and sinus disease may persist despite better nasal airflow.',
+          basis: 'guidance', source: 'sinus',
+        },
+        {
+          id: 'long-term-plan', title: 'Agree on a long-term treatment and follow-up plan', kind: 'conditional',
+          action: 'Ask what the clinician thinks is causing the remaining symptoms, whether smell testing is useful, whether to continue twice-daily saline, whether a third RF or other treatment is justified, and when to review progress. Ask how to reduce recurrence and what to do if symptoms worsen.',
+          why: 'Improved airflow does not establish that sinus inflammation has resolved. Long-term symptom control is the aim; permanent cure cannot be guaranteed.',
           basis: 'guidance', source: 'sinus',
         },
       ],
