@@ -311,7 +311,7 @@ const entInventory = [
 const ent = {
   id: 'ent',
   title: 'Nose & sinuses',
-  subtitle: 'A practical routine for chronic nasal and sinus symptoms, recovery after nasal procedures and clinician-led follow-up.',
+  subtitle: 'Personal care for chronic rhinosinusitis and enlarged nasal turbinates. RF treatment on 22 September and 9 November 2026 improved breathing after each procedure; a right-sided adhesion was removed during the second treatment. As of 12 December 2026, no noticeable difference between the two sides is reported. The underlying cause remains uncertain.',
   inventory: entInventory,
   routines: [
     {
@@ -340,7 +340,7 @@ const ent = {
       id: 'periodic', timing: 'Weekly or before a scheduled clinical review', steps: [
         {
           id: 'symptom-review', title: 'Review the overall symptom trend', kind: 'optional',
-          action: 'Briefly compare nasal airflow on each side, tenderness or pressure, sense of smell and mucus with the previous week. Keep any detailed observations privately.',
+          action: 'Briefly compare overall nasal breathing, tenderness or pressure, sense of smell and mucus with the previous week. There is currently no noticeable left-right difference; note any new persistent asymmetry if it develops.',
           why: 'Trends are more useful than repeatedly testing airflow throughout the day. Crusts and colored mucus alone do not prove infection, successful sinus drainage or recovery.',
           precaution: 'Avoid pressing on tender areas or pulling out crusts. Do not delay medical care to finish a monitoring period.',
           basis: 'preference', source: 'turbinate',
@@ -357,7 +357,7 @@ const ent = {
       id: 'as-needed', timing: 'During recovery or at ENT follow-up', steps: [
         {
           id: 'medication-review', title: 'Confirm the anti-inflammatory treatment plan', kind: 'conditional',
-          action: 'Ask the treating clinician whether and when to use a nasal corticosteroid such as mometasone. Follow their instructions; do not independently restart a treatment that has been paused.',
+          action: 'Mometasone was previously used and then paused on the treating clinician’s instructions. Ask whether and when to restart it as part of the long-term anti-inflammatory plan; do not restart independently.',
           why: 'Nasal steroids can treat inflammation, while radiofrequency treatment primarily reduces turbinate volume.',
           basis: 'guidance', source: 'sinus',
         },
@@ -369,7 +369,7 @@ const ent = {
         },
         {
           id: 'cause-review', title: 'Clarify the underlying cause before further treatment', kind: 'conditional',
-          action: 'Discuss previous allergy screening and any suspected dental contribution with ENT. If indicated, coordinate targeted dental assessment and review of existing imaging. Treat a suspected dental cause as unconfirmed until assessed; a routine cavity check alone may not exclude root-related disease.',
+          action: 'Previous Phadiatop screening was negative. A June 2026 sinus CT raised suspicion of right-sided dental-related sinusitis, but the cause is unconfirmed. A subsequent dental check found no decay, according to the patient. Discuss whether review of the existing imaging or targeted root assessment is warranted; a cavity check alone cannot exclude all root-related disease. Avoid repeating allergy tests or pursuing dental treatment without a clinical indication.',
           why: 'Long-term management depends on the underlying cause, and sinus disease may persist despite better nasal airflow.',
           basis: 'guidance', source: 'sinus',
         },
