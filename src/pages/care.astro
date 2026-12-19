@@ -12,7 +12,7 @@ import '../care/care.css';
       <div class="container care-hero__inner">
         <p class="care-path"><a href={url('/')}>← Universe home</a><span aria-hidden="true">/</span> Health Core · Physical</p>
         <h1><span>ESHKERE</span> Care</h1>
-        <p class="care-hero__lead">Routine maps for hair, nails, face, and nose and sinuses.</p>
+        <p class="care-hero__lead">Routine maps for hair, nails, face, and nose and sinuses. <a href="#visit-notes">Doctor visit notes ↓</a></p>
         <div class="care-hero__art" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
     </header>
@@ -25,6 +25,40 @@ import '../care/care.css';
       <noscript><p class="care-noscript">Routine maps and their explanations are available below. Enable JavaScript for checklists and inventory status.</p></noscript>
 
       {modules.map((module) => <CareModule module={module} />)}
+
+      <section id="visit-notes" class="visit-notes" aria-labelledby="visit-heading">
+        <p class="visit-date">Personal notes · <time datetime="2026-12-19">19 December 2026</time></p>
+        <h2 id="visit-heading">What to ask my doctor</h2>
+        <p>Book a visit at the vårdcentral to discuss the fainting episodes and the cause of my low iron stores. Bring up the headaches, numbness and shoulder discomfort at the same visit.</p>
+
+        <h3>Fainting and near-fainting</h3>
+        <p>I’ve fainted in the past. I remember tingling and my vision dimming when I stood up or stretched and took a deep breath. The episodes were brief, under a minute. I felt better after switching to three meals a day. I haven’t fainted in a long time. My last near-fainting spell was roughly four months ago, as best I remember.</p>
+        <p><strong>Ask</strong> whether to check my heart rhythm with an ECG (EKG) and measure blood pressure and pulse lying down and standing up (ortostatiskt blodtryck). Mention any episodes during exercise, palpitations or family history of sudden death before age 40.</p>
+
+        <h3>Iron, energy and headaches</h3>
+        <p>Blood tests on 18 December 2026 showed low iron stores without anaemia. P-Ferritin was <strong>14 µg/L</strong> (reference 22–322). B-Hemoglobin was <strong>167 g/L</strong> (reference 134–170).</p>
+        <p>My doctor prescribed Niferex 100 mg, one capsule daily for 12 weeks. I eat little beef and very rarely drink tea with meals. Could diet, blood loss or poor absorption explain the low ferritin? Mention the nosebleed after nasal treatment and discuss whether any further tests are needed.</p>
+        <p>I’ve had low energy and headaches. Track whether either improves during treatment. Note where the pain is, how often it happens and whether numbness occurs at the same time. I don’t yet know whether these symptoms are related to iron levels or nasal problems.</p>
+        <p><strong>Calendar reminders, visits still to book</strong></p>
+        <ul>
+          <li><time datetime="2027-03-15">15 March 2027</time> · Ask to repeat P-Ferritin and B-Hemoglobin after the course. Confirm timing based on when I start.</li>
+          <li><time datetime="2027-09-15">15 September 2027</time> · Ask whether to repeat the tests to see if iron stores have stayed up.</li>
+        </ul>
+
+        <h3>Numbness and tingling</h3>
+        <p>Parts of my body seem to go numb surprisingly quickly, even with little pressure. Several times I woke up with a numb arm and had to move it around. I think it was mostly the left arm. I also sometimes feel little pinpricks in different places.</p>
+        <p><strong>Ask</strong> about checking sensation, strength and reflexes, and whether B12, folate, thyroid function (TSH), blood glucose or electrolytes are worth testing. Note which fingers or parts of the arm are affected, how long recovery takes, whether my legs do this too and whether my hands or feet get cold or change colour.</p>
+
+        <h3>Posture and shoulders</h3>
+        <p>I keep feeling the need to straighten up. I notice frequent cracking and discomfort around my shoulders. I wonder whether posture, sleeping position or changes in exercise play a role. Could a physiotherapist (fysioterapeut) assess my neck, shoulders and movement, including any connection to the arm symptoms?</p>
+
+        <h3>Nose and sinuses</h3>
+        <p>After two radiofrequency treatments in September and November, nasal breathing still varies. Congestion feels roughly equal on both sides. My sense of smell is reduced and I sometimes get thick, coloured or hard mucus, especially in the morning or while rinsing.</p>
+        <p><strong>Ask</strong> about ENT follow-up (ÖNH). Was a house dust mite test ordered? Check for specific IgE to husdammskvalster or Phadiatop. The December results I saw only showed ferritin and haemoglobin.</p>
+
+        <h3>What has improved</h3>
+        <p>Mornings feel much better. I used to find water unpleasant and had a sensation that my skin was unusually thin. Both seem to have mostly faded.</p>
+      </section>
 
       <section class="care-privacy" aria-labelledby="care-privacy-title">
         <div>
@@ -46,3 +80,13 @@ import '../care/care.css';
   const care = document.querySelector<HTMLElement>('[data-care]');
   if (care) initCare(care);
 </script>
+
+<style>
+  .care-hero__lead a, .visit-date, .visit-notes time { color: var(--care-accent); }
+  .care-hero__lead a { display: inline-block; text-decoration: underline; text-underline-offset: .2em; }
+  .visit-notes { scroll-margin-top: 7rem; margin-block: 2rem; padding: clamp(1rem, 3vw, 2rem); background: var(--care-panel); border: 1px solid var(--care-line); border-radius: 1rem; }
+  .visit-notes h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); margin-block: .4rem 1rem; }
+  .visit-notes h3 { margin-top: 1.5rem; border-top: 1px solid var(--care-line); padding-top: 1.25rem; font-size: 1.15rem; }
+  .visit-notes p, .visit-notes li { max-width: 76ch; margin-top: .6rem; line-height: 1.65; }
+  .visit-notes ul { list-style: disc; padding-left: 1.25rem; }
+</style>
