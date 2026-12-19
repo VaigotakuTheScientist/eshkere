@@ -12,7 +12,7 @@ import '../care/care.css';
       <div class="container care-hero__inner">
         <p class="care-path"><a href={url('/')}>← Universe home</a><span aria-hidden="true">/</span> Health Core · Physical</p>
         <h1><span>ESHKERE</span> Care</h1>
-        <p class="care-hero__lead">Routine maps for hair, nails, face, and nose and sinuses. <a href="#visit-notes">Doctor visit notes ↓</a> · <a lang="ru" href="#visit-questions">16 вопросов перед приёмом ↓</a></p>
+        <p class="care-hero__lead">Routine maps for hair, nails, face, and nose and sinuses. <a href="#visit-notes">Doctor visit notes ↓</a> · <a lang="ru" href="#care-review">Сводка и текст для 1177 ↓</a> · <a lang="ru" href="#visit-questions">16 вопросов перед приёмом ↓</a></p>
         <div class="care-hero__art" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
     </header>
@@ -25,6 +25,20 @@ import '../care/care.css';
       <noscript><p class="care-noscript">Routine maps and their explanations are available below. Enable JavaScript for checklists and inventory status.</p></noscript>
 
       {modules.map((module) => <CareModule module={module} />)}
+
+      <section id="care-review" class="visit-notes" lang="ru" aria-labelledby="review-heading">
+        <p class="visit-date">Личные наблюдения на 19 декабря 2026 года · 20 лет</p>
+        <h2 id="review-heading">С чего начать следующий разбор</h2>
+        <p>Сначала сверить, что с этой даты прошло, что осталось, что появилось впервые и какие обследования уже были. Ниже записаны мои воспоминания и вопросы. Ответы на часть вопросов пока неизвестны. В частности, нужно уточнить обстоятельства обмороков, связь онемения с положением тела и глубоких вдохов с головокружением.</p>
+        <p><strong>Врач в vårdcentral.</strong> Если обмороки ещё не обследовали, обратиться, не дожидаясь окончания курса железа. Последнее предобморочное состояние было примерно в августе 2026 года, точная дата неизвестна. Обсудить также головные боли, покалывания, онемение руки и причину низкого ферритина. Неизвестно, связаны ли эти симптомы между собой.</p>
+        <p><strong>Железо.</strong> На 19 декабря Niferex только планировал начать. Уточнить фактическую дату начала, переносимость, изменения энергии и головной боли, новые значения Hb и ферритина. Напоминания на 15 марта и 15 сентября 2027 года не подтверждают запись на анализы. ЭКГ и дополнительные анализы ниже предложены для обсуждения с врачом.</p>
+        <p><strong>Физиотерапевт.</strong> Выяснить, какие движения сейчас ограничены, что происходит при нагрузке и после неё. Шея и плечи, поясница и колени описаны отдельно. Упор на руки обычно приятен. Краткая боль слева в пояснице при походе и у поднятого стола — отдельные эпизоды.</p>
+        <p><strong>ЛОР.</strong> Уточнить, как изменились дыхание и обоняние после процедур, был ли повторный осмотр и пришёл ли результат на клещей домашней пыли.</p>
+        <p><a href="#visit-notes">Подробная история на английском</a> · <a href="#visit-questions">16 вопросов и дополнения</a> · <a href="https://www.1177.se/svimning">1177 об обмороках</a></p>
+        <h3>Черновик для vårdcentral</h3>
+        <p>Перед отправкой обновить даты, симптомы и сведения об обследованиях.</p>
+        <p lang="sv">Hej! Jag vill boka en läkartid för att följa upp tidigare svimningar och låga järndepåer. Jag har bland annat upplevt att det svartnat för ögonen när jag rest mig eller sträckt på mig och tagit ett djupt andetag. Senast jag var nära att svimma var ungefär i augusti 2026. Jag har också haft huvudvärk, trötthet och stickningar och har flera gånger vaknat med en domnad arm, oftast vänster. Den 18 december 2026 var ferritin 14 µg/L och Hb 167 g/L. Jag fick Niferex 100 mg dagligen i 12 veckor. Kan vi gå igenom möjliga orsaker, bedöma om EKG och blodtryck liggande och stående behövs och planera uppföljning av järnvärdena?</p>
+      </section>
 
       <section id="visit-notes" class="visit-notes" aria-labelledby="visit-heading">
         <p class="visit-date">Personal notes · <time datetime="2026-12-19">19 December 2026</time></p>
@@ -67,7 +81,8 @@ import '../care/care.css';
         <p><strong>Ask a physiotherapist</strong> to assess both areas and help me plan how to increase cycling, running and leg press loads. Note exactly where each knee hurts, whether it swells, locks or gives way, and how it feels the next day. Does the back pain stay in that spot or travel down a leg?</p>
 
         <h3>Nose and sinuses</h3>
-        <p>After two radiofrequency treatments in September and November, nasal breathing still varies. Congestion feels roughly equal on both sides. My sense of smell is reduced and I sometimes get thick, coloured or hard mucus, especially in the morning or while rinsing.</p>
+        <p>After radiofrequency treatments on 22 September and 9 November 2026, nasal breathing still varies. Congestion feels roughly equal on both sides. My sense of smell is reduced and I sometimes get thick, coloured or hard mucus, especially in the morning or while rinsing.</p>
+        <p>I’ve had nasal symptoms for years without a clear seasonal pattern. I rinse with saline morning and evening. A June 2026 sinus CT raised the possibility of a dental cause on the right. This was unconfirmed. A dentist found no decay in early November. I had a nosebleed on 14 November. Earlier allergy blood tests were reportedly negative, but I don’t know exactly what was tested.</p>
         <p><strong>Ask</strong> about ENT follow-up (ÖNH). Was a house dust mite test ordered? Check for specific IgE to husdammskvalster or Phadiatop. The December results I saw only showed ferritin and haemoglobin.</p>
 
         <h3>What has improved</h3>
@@ -140,6 +155,7 @@ import '../care/care.css';
   .care-hero__lead a, .visit-date, .visit-notes time { color: var(--care-accent); }
   .care-hero__lead a { display: inline-block; text-decoration: underline; text-underline-offset: .2em; }
   .visit-notes { scroll-margin-top: 7rem; margin-block: 2rem; padding: clamp(1rem, 3vw, 2rem); background: var(--care-panel); border: 1px solid var(--care-line); border-radius: 1rem; }
+  .visit-notes a { color: var(--care-accent); text-decoration: underline; }
   .visit-notes h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); margin-block: .4rem 1rem; }
   .visit-notes h3 { margin-top: 1.5rem; border-top: 1px solid var(--care-line); padding-top: 1.25rem; font-size: 1.15rem; }
   .visit-notes p, .visit-notes li { max-width: 76ch; margin-top: .6rem; line-height: 1.65; }
