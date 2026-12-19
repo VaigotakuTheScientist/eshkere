@@ -12,7 +12,7 @@ import '../care/care.css';
       <div class="container care-hero__inner">
         <p class="care-path"><a href={url('/')}>← Universe home</a><span aria-hidden="true">/</span> Health Core · Physical</p>
         <h1><span>ESHKERE</span> Care</h1>
-        <p class="care-hero__lead">Routine maps for hair, nails, face, and nose and sinuses. <a href="#visit-notes">Doctor visit notes ↓</a></p>
+        <p class="care-hero__lead">Routine maps for hair, nails, face, and nose and sinuses. <a href="#visit-notes">Doctor visit notes ↓</a> · <a lang="ru" href="#visit-questions">16 вопросов перед приёмом ↓</a></p>
         <div class="care-hero__art" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
     </header>
@@ -52,7 +52,7 @@ import '../care/care.css';
         <h3>Posture and shoulders</h3>
         <p>I keep feeling the need to straighten up. I notice frequent cracking and discomfort around my shoulders. I wonder whether posture, sleeping position or changes in exercise play a role. Could a physiotherapist (fysioterapeut) assess my neck, shoulders and movement, including any connection to the arm symptoms?</p>
 
-        <p id="arm-support"><strong>Supporting my weight on my hands.</strong> I regularly press down on a desk or another waist-high surface and lift my feet off the floor, like holding myself up on parallel bars. It feels good around my shoulders and lower back, but I also notice cracking and some mild, unpleasant pain. I want to ask the physiotherapist about this movement and how to get relief comfortably. Pinpoint where it hurts, when the pain starts and how long it lasts.</p>
+        <p id="arm-support"><strong>Supporting my weight on my hands.</strong> I regularly press down on a desk or another waist-high surface and lift my feet off the floor, like holding myself up on parallel bars. I barely notice the mild tension around my shoulders and lower back until I support myself and stretch a little. I notice some cracking, but the movement generally feels pleasant and I feel more relaxed afterwards.</p>
 
         <h3 id="back-and-knees">Lower back and knees</h3>
         <p><strong>Left lower back.</strong> During a full day of hiking in the Carpathians with my brother and his girlfriend, I felt a sudden pain in a small patch on the left side of my lower back (roughly 10–20 cm²). I felt briefly stiff, like something had caught. It eased almost immediately as I moved gently. On 19 December 2026 I felt a milder pain in the same spot while standing at my raised desk, possibly with a little cracking.</p>
@@ -70,6 +70,44 @@ import '../care/care.css';
 
         <h3>What has improved</h3>
         <p>Mornings feel much better. I used to find water unpleasant and had a sensation that my skin was unusually thin. Both seem to have mostly faded.</p>
+      </section>
+
+      <section id="visit-questions" class="visit-notes" lang="ru" aria-labelledby="questions-heading">
+        <h2 id="questions-heading">Вопросы перед приёмом</h2>
+        <p>Можно отвечать по номерам и частями. Если чего-то не помню, так и запишу. Специально вызывать боль, онемение или головокружение не нужно.</p>
+        <p><strong>С чего начать.</strong> Если обмороки ещё не обследовали, связаться с vårdcentral, даже если пока нет ответов на все вопросы. Начать с пунктов 5–7. На том же приёме обсудить причину низкого ферритина. Для физиотерапевта особенно полезны пункты 8–16.</p>
+
+        <h3>Онемение и покалывание</h3>
+        <ol>
+          <li>Какая рука немеет? Вся от плеча или только кисть? Какие пальцы? В каком положении это происходит?</li>
+          <li>Через сколько после смены положения полностью возвращается чувствительность? Остаётся ли слабость?</li>
+          <li>Как быстро затекают ноги, например когда я сижу нога на ногу? Бывает ли это без явного давления?</li>
+          <li>Часто ли мёрзнут руки или ноги? Меняют ли пальцы цвет?</li>
+        </ol>
+        <h3>Обмороки и головная боль</h3>
+        <ol start="5">
+          <li>Терял ли я сознание прямо во время бега или другой нагрузки, сидя или лёжа? Бывает ли необъяснимое сердцебиение? Что я чувствовал до и после обморока?</li>
+          <li>Где именно болит голова, как часто и как долго? Бывает ли одновременно онемение?</li>
+          <li>Известны ли мне случаи внезапной необъяснимой смерти у родственников моложе 40 лет?</li>
+        </ol>
+        <h3>Колени, поясница и подвижность</h3>
+        <ol start="8">
+          <li>Где болит колено — спереди, под чашечкой, сбоку, сзади или глубоко внутри? Во время нагрузки, после или на следующий день?</li>
+          <li>Одинаково ли болят оба колена? Если одно беспокоит больше, то какое?</li>
+          <li>Больно ли спускаться по лестнице или приседать без дополнительного веса?</li>
+          <li>Бывали ли отёки, заклинивание или ощущение, что колено подкашивается?</li>
+          <li>Остаётся ли боль в пояснице в одной точке слева или отдаёт в ягодицу либо ногу?</li>
+          <li>Замечал ли я необычную гибкость, например легко касался пола ладонями с прямыми ногами или сильно разгибал локти назад?</li>
+        </ol>
+        <h3>Упор руками на стол</h3>
+        <p><strong>Что я уже заметил.</strong> Обычно я замечаю лёгкое напряжение в плечах и пояснице, только когда опираюсь на стол и немного вытягиваюсь. При этом бывает хруст. Само движение скорее приятное, после него я чувствую себя расслабленнее.</p>
+        <ol start="14">
+          <li>Плечи поднимаются к ушам или я активно отталкиваюсь руками вниз?</li>
+          <li>Возникает ли иногда именно боль? Если да, то когда и где — в плечах, между лопатками, вдоль позвоночника или в пояснице?</li>
+          <li>Как долго сохраняется расслабление? Через сколько снова хочется потянуться?</li>
+        </ol>
+        <h3>Дополнительно к разговору о железе</h3>
+        <p>Что обычно ем за день и как часто ем мясо, включая курицу? Бывают ли вздутие, диарея или другие проблемы с пищеварением? Как часто идёт кровь из носа? Сдавал ли я кровь как донор?</p>
       </section>
 
       <section class="care-privacy" aria-labelledby="care-privacy-title">
@@ -100,5 +138,7 @@ import '../care/care.css';
   .visit-notes h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); margin-block: .4rem 1rem; }
   .visit-notes h3 { margin-top: 1.5rem; border-top: 1px solid var(--care-line); padding-top: 1.25rem; font-size: 1.15rem; }
   .visit-notes p, .visit-notes li { max-width: 76ch; margin-top: .6rem; line-height: 1.65; }
+  .visit-notes ol { list-style: decimal; padding-inline-start: 2rem; }
+  .visit-notes li::marker { color: var(--care-accent); font-weight: 700; }
   .visit-notes ul { list-style: disc; padding-left: 1.25rem; }
 </style>
