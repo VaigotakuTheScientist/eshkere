@@ -311,7 +311,7 @@ const entInventory = [
 const ent = {
   id: 'ent',
   title: 'Nose & sinuses',
-  subtitle: 'Personal care for chronic rhinosinusitis and enlarged nasal turbinates. RF treatment on 22 September and 9 November 2026 improved breathing after each procedure; a right-sided adhesion was removed during the second treatment. By 23 December, congestion, sleep, fatigue and headaches had improved. Congestion still varies on both sides. Sinus pressure, reduced smell and recurrent nasal secretions remain concerns. My doctor advised continuing saline rinses and waiting another month or two. I’m seeking a second ENT opinion.',
+  subtitle: 'Personal care for chronic rhinosinusitis and enlarged nasal turbinates. RF treatment on September and November 2026 improved breathing after each procedure; a right-sided adhesion was removed during the second treatment. By 23 December, congestion, sleep, fatigue and headaches had improved. Congestion still varies on both sides. Sinus pressure, reduced smell and recurrent nasal secretions remain concerns. My doctor advised continuing saline rinses and waiting another month or two. I’m seeking a second ENT opinion.',
   inventory: entInventory,
   routines: [
     {
@@ -356,15 +356,15 @@ const ent = {
     {
       id: 'as-needed', timing: 'During recovery or at ENT follow-up', steps: [
         {
-          id: 'vimera-response', title: 'Follow up on the Vimera request', kind: 'conditional',
-          action: 'Request submitted on 12 December 2026. Check 1177 for a reply and appointment details; contact the clinic if no response arrives within its stated response time. Mark this step when a response has been handled.',
+          id: 'vimera-response', title: 'Review the Vimera Lund reply', kind: 'conditional',
+          action: 'Open the 14 December reply from Vimera Lund in 1177 and check for follow-up instructions. Keep this separate from the new referral to Vimera Skurup.',
           why: 'Review the response to both RF procedures, healing and remaining symptoms.',
           basis: 'preference',
         },
         {
-          id: 'independent-ent-response', title: 'Follow up on the SUS Lund self-referral', kind: 'conditional',
-          action: 'Self-referral submitted on 12 December 2026. Check 1177 for the assessment decision and any appointment details; follow up if the stated response time passes. Inform both clinics about ongoing care.',
-          why: 'A separate assessment can help clarify the underlying diagnosis and longer-term treatment options. A submitted request does not guarantee an appointment.',
+          id: 'lund-provider-response', title: 'Check Lund’s reply about an independent assessment', kind: 'conditional',
+          action: 'Check 1177 for a reply to the 23 December message. If there is no answer by 29 December, follow up with Lund. Record the provider and any appointment date before marking this complete.',
+          why: 'A separate assessment can help clarify the underlying diagnosis and longer-term treatment options. The question left the Skurup referral in place.',
           basis: 'preference',
         },
         {
