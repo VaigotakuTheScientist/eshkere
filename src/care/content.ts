@@ -311,7 +311,7 @@ const entInventory = [
 const ent = {
   id: 'ent',
   title: 'Nose & sinuses',
-  subtitle: 'Personal care for chronic rhinosinusitis and enlarged nasal turbinates. RF treatment on 22 September and 9 November 2026 improved breathing after each procedure; a right-sided adhesion was removed during the second treatment. As of 12 December 2026, congestion and tenderness are described as mild, with no noticeable difference between the two sides. Variable congestion, sinus pressure, reduced smell and recurrent nasal secretions remain. The underlying cause is uncertain.',
+  subtitle: 'Personal care for chronic rhinosinusitis and enlarged nasal turbinates. RF treatment on 22 September and 9 November 2026 improved breathing after each procedure; a right-sided adhesion was removed during the second treatment. By 23 December, congestion, sleep, fatigue and headaches had improved. Congestion still varies on both sides. Sinus pressure, reduced smell and recurrent nasal secretions remain concerns. My doctor advised continuing saline rinses and waiting another month or two. I’m seeking a second ENT opinion.',
   inventory: entInventory,
   routines: [
     {
