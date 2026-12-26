@@ -5,6 +5,9 @@ const hairInventory = [
   { id: 'shampoo', title: 'Shampoo', kind: 'Product' },
   { id: 'conditioner', title: 'Rinse-out conditioner', kind: 'Product' },
   { id: 'towel', title: 'Soft towel or T-shirt', kind: 'Equipment' },
+  { id: 'uv-spray', title: 'UV protection spray for hair', kind: 'Product' },
+  { id: 'pillowcase', title: 'Silk or satin pillowcase', kind: 'Equipment' },
+  { id: 'bonnet', title: 'Silk or satin sleep bonnet', kind: 'Equipment' },
 ] as const satisfies readonly Supply[];
 
 const hair = {
@@ -36,6 +39,12 @@ const hair = {
           action: 'Release styles that pull or feel uncomfortable.',
           why: 'Repeated tension can damage hair. Loosening a tight style reduces pulling.',
           basis: 'guidance', source: 'styling',
+        },
+        {
+          id: 'overnight-waves', title: 'Keep waves in shape overnight', kind: 'optional',
+          action: 'Try a silk or satin pillowcase, or tuck your hair loosely into a sleep bonnet. Choose a fit that feels comfortable along your hairline.',
+          why: 'Try one option at a time and see whether you wake up with fewer tangles and more defined waves.',
+          basis: 'preference', supplies: ['pillowcase', 'bonnet'],
         },
       ],
     },
@@ -69,7 +78,14 @@ const hair = {
       ],
     },
     {
-      id: 'as-needed', timing: 'When tangles or hair-loss concerns arise', steps: [
+      id: 'as-needed', timing: 'For sunny days, tangles or hair-loss concerns', steps: [
+        {
+          id: 'sunny-days', title: 'Use a UV spray for hair', kind: 'optional',
+          action: 'If you plan to spend hours in strong sun, apply the spray to your hair as directed on the label.',
+          why: 'You might want this extra step for a beach day or a long hike. You can skip it on ordinary days.',
+          precaution: 'Do not rely on hair spray to protect exposed scalp. Cover your part with a hat.',
+          basis: 'preference', supplies: ['uv-spray'],
+        },
         {
           id: 'detangle', title: 'Detangle from the ends', kind: 'conditional',
           action: 'Use a wide-tooth comb gently, starting at the ends.',
