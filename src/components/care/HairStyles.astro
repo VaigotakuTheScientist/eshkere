@@ -13,6 +13,7 @@ const views = [
 ] as const;
 const looks = [
   ['hair-ponytail', 'Ponytail'],
+  ['hair-half-up', 'Half-up'],
   ['hair-curtains', 'Fringe'],
   ['hair-royal', 'Royal'],
 ] as const;
@@ -65,6 +66,31 @@ const references = {
         </a>
       ))}
     </div>
+    <a data-task href="#hair-half-up">Compare loose and half-up curls →</a>
+  </section>
+
+  <section id="hair-half-up" data-look aria-labelledby="half-up-heading">
+    <h3 id="half-up-heading" tabindex="-1">Half-up with a ribbon</h3>
+    <p>Keep the curls over your shoulders and lift just the top layer away from your face.</p>
+    <div class="pair comparison">
+      <figure>
+        <a href={url('/care/hair/loose.webp')}>
+          <img loading="lazy" src={url('/care/hair/loose.webp')} width="864" height="1536" alt="Loose chestnut curls resting on both shoulders" />
+        </a>
+        <figcaption>Original photo · Loose curls</figcaption>
+      </figure>
+      <figure>
+        <a href={url('/care/hair/half-up.webp')}>
+          <img loading="lazy" src={url('/care/hair/half-up.webp')} width="1230" height="820" alt="Front and side views of the upper curls gathered high with a wine-red ribbon" />
+        </a>
+        <figcaption>AI preview · Half-up, front and side</figcaption>
+      </figure>
+    </div>
+    <ol>
+      <li><strong>Separate the top layer.</strong> Leave the fringe and cheek curls free. Slide your fingers back from just above each ear until they meet behind the crown.</li>
+      <li><strong>Gather loosely.</strong> Tie the upper section with a soft elastic. Leave the curls at the nape loose and check that the temples feel comfortable.</li>
+      <li><strong>Finish with a bow.</strong> Tie a narrow ribbon over the elastic. Let the ends fall down the back of the curls.</li>
+    </ol>
     <a data-task href="#hair-curtains">Shape the front curls →</a>
   </section>
 
@@ -107,6 +133,18 @@ const references = {
         </figure>
       ))}
     </div>
+    <div class="pin-detail" id="hair-pin">
+      <figure>
+        <a href={url('/care/hair/hairpin.webp')}>
+          <img loading="lazy" src={url('/care/hair/hairpin.webp')} width="1080" height="720" alt="A silver and jade hair crown with a round side opening, and the separate straight hairpin below it" />
+        </a>
+        <figcaption>AI close-up · Crown and pin</figcaption>
+      </figure>
+      <div>
+        <h4>How the hairpin works</h4>
+        <p>The <strong><span lang="zh">发簪</span> (fàzān)</strong> is the long pin below the crown. It passes through one side hole, the bun and the opposite hole, keeping the crown from sliding off.</p>
+      </div>
+    </div>
     <ol>
       <li><strong>Keep the fringe free.</strong> <a data-task href="#hair-curtains">Shape the front curls</a> first. Leave the lower curls loose behind your shoulders.</li>
       <li><strong>Make a high loop.</strong> Gather the upper section just behind the lifted fringe. On the last turn of a soft tie, pull the tail halfway through. Tuck the ends under the tie.</li>
@@ -139,15 +177,20 @@ const references = {
   .royal { grid-template-columns: 1.875fr 1fr; }
   .fringe { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   img { display: block; width: 100%; height: auto; border-radius: .6rem; }
-  .pair figcaption, .fringe figcaption { color: var(--ink-soft); font-size: .84rem; margin-top: .35rem; }
+  .pair figcaption, .fringe figcaption, .pin-detail figcaption { color: var(--ink-soft); font-size: .84rem; margin-top: .35rem; }
+  .comparison figure:first-child img { aspect-ratio: 4/5; object-fit: cover; object-position: center 27%; }
+  .pin-detail { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; align-items: center; margin-block: 1.2rem; padding-block: 1.1rem; border-block: 1px solid var(--care-line); }
+  .pin-detail h4 { margin: 0; }
   ol { padding-left: 1.45rem; }
   li { padding-left: .25rem; }
   li + li { margin-top: .8rem; }
   li::marker { color: var(--care-accent); font-weight: bold; }
   .tail-guide section + section:not([hidden]) { margin-top: 1rem; }
   @media (max-width: 600px) {
-    .fringe, .pair { grid-template-columns: 1fr; }
-    .fringe figure, .royal figure:last-child, .pair:not(.royal) a:first-child { width: 74%; margin-inline: auto; }
+    [data-look-nav] { gap: .15rem; font-size: .84rem; }
+    [data-look-nav] a { flex: auto; white-space: nowrap; }
+    .fringe, .pair, .pin-detail { grid-template-columns: 1fr; }
+    .fringe figure, .royal figure:last-child, .pair > a:first-child, .comparison figure:first-child { width: 74%; margin-inline: auto; }
     .fringe img { aspect-ratio: 4/5; object-fit: cover; object-position: center 22%; }
   }
   .tail-guide { margin-block-end: 1.5rem; padding: 1rem; border: 1px solid var(--care-line); border-radius: 1rem; background: var(--care-panel); }
