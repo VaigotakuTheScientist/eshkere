@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/url';
+import '../../care/care.css';
+import { modules } from '../../care/content';
+---
+<BaseLayout title="Health notes" description="Appointment preparation and referral history.">
+  <div class="care">
+    <div class="container care-workspace">
+      <p class="care-path"><a href={url('/care/')}>← Care routines</a></p>
+      <h1>Health notes</h1>
+      <p class="visit-date">Public notes · December 2026</p>
+      <nav class="care-switch" aria-label="Health notes">
+        <a href="#care-review" lang="ru">Сводка</a>
+        <a href="#draft">1177 draft</a>
+        <a href="#visit-notes">Doctor visit</a>
+        <a href="#visit-questions" lang="ru">27 вопросов</a>
+        <a href="#referrals">ENT referrals</a>
+      </nav>
+      <section id="care-review" class="visit-notes" lang="ru" aria-labelledby="review-heading">
+        <p class="visit-date">Личные наблюдения на 23 декабря 2026 года · 20 лет</p>
+        <h2 id="review-heading">С чего начать следующий разбор</h2>
+        <p>Сначала сверить, что с этой даты прошло, что осталось, что появилось впервые и какие обследования уже были. Ниже записаны мои воспоминания и вопросы. Ответы на часть вопросов пока неизвестны. В частности, нужно уточнить обстоятельства обмороков, связь онемения с положением тела и глубоких вдохов с головокружением.</p>
+        <p><strong>Врач в vårdcentral.</strong> Записаться по поводу боли в шее, которая длится уже больше двух месяцев. Если обмороки ещё не обследовали, обсудить их на том же приёме, не дожидаясь окончания курса железа. Последнее предобморочное состояние было примерно в августе 2026 года, точная дата неизвестна. Обсудить также головные боли, покалывания, онемение руки и причину низкого ферритина. Неизвестно, связаны ли эти симптомы между собой.</p>
+        <p><strong>Железо.</strong> Первую капсулу Niferex 100 мг принял 23 декабря. При ежедневном приёме 84-й день приходится на 16 марта 2027 года. С августа 2025 года ферритин снизился с 19 до 14 мкг/л, а Hb вырос со 156 до 167 г/л. Обсудить причину низкого ферритина и сроки повторных анализов, включая общий анализ крови с гематокритом.</p>
+        <p><strong>Физиотерапевт.</strong> Часто хочется потянуться и сменить положение всего корпуса. Иногда так легче дышать, иногда просто отпускает напряжение. Выяснить, какие движения сейчас ограничены, что происходит при нагрузке и после неё. Шея и плечи, поясница и колени описаны отдельно. Упор на руки обычно приятен. Краткая боль слева в пояснице при походе и у поднятого стола — отдельные эпизоды.</p>
+        <p><strong>Позвоночник.</strong> Примерно в 2024 году в Мальмё меня обследовали стоя. Помню, что мне сказали о небольшом искривлении и не сочли его серьёзным. Точный диагноз неизвестен. 23 декабря 2026 года через 1177 запросил письменное заключение. <a href="#spine-report">Что проверить, когда придёт ответ</a> · <a href="#endurance-questions">Ответы на вопросы 21–27</a></p>
+        <p><strong>ЛОР.</strong> Врач рекомендовал продолжать промывания и подождать ещё один-два месяца. В Лунде направили меня в Vimera в Скурупе. 23 декабря я спросил, можно ли получить независимое мнение вне Vimera или дождаться приёма в Лунде. От направления в Скуруп я не отказывался. Проверить ответ в 1177 к 29 декабря. Рассказать, как заложенность и боль ограничивают прогулки и тренировки и как часто приходится ложиться отдохнуть. Уточнить, как изменились дыхание и обоняние после процедур, был ли повторный осмотр и пришёл ли результат на клещей домашней пыли.</p>
+        <p><strong>Сон.</strong> Осенью иногда спал всего по четыре часа несколько ночей подряд. При пробуждении нос бывал заложен, болело в области лба. Примерно через месяц после второй процедуры стал раньше засыпать и обычно высыпаться. Заложенность, усталость и головные боли уменьшились ещё до начала приёма железа, но пока сохраняются. <a href="#sleep">Подробнее о сне</a></p>
+        <p><a href="#visit-notes">Подробная история на английском</a> · <a href="#visit-questions">27 вопросов и дополнения</a> · <a href="https://www.1177.se/svimning">1177 об обмороках</a> · <a href="https://www.1177.se/stockholm/sjukdomar--besvar/skelett-leder-och-muskler/rygg-och-nacke/ont-i-nacke-och-axlar/">1177 о боли в шее</a></p>
+      </section>
+      <section lang="sv" class="visit-notes" id="draft">
+        <h2 lang="ru">Черновик для vårdcentral</h2>
+        <p lang="ru">Перед отправкой обновить даты, симптомы и сведения об обследованиях.</p>
+        <button type="button" class="care-button" hidden data-copy>Copy Swedish draft</button>
+        <span role="status" data-copied></span>
+        <p lang="sv">Hej! Jag vill boka en läkartid för nacksmärta och för att följa upp tidigare svimningar och låga järndepåer. Sedan mer än två månader får jag ont på båda sidor av nacken när jag rätar på mig och samtidigt andas in djupt. Jag känner nästan hela tiden spänningar eller obehag i nacken, axlarna och ländryggen. Jag känner ofta ett behov av att sträcka på mig och röra hela bålen i takt med andningen. Ibland känns det lättare att andas då. Andra gånger känns det bara skönt att spänningarna släpper. Jag upplever framför allt spänningar, smärta och knakningar i kroppen. Jag har inte märkt någon tydlig muskelsvaghet. När nästäppan och värken tilltar behöver jag ofta lägga mig och vila, vilket begränsar hur mycket jag kan röra på mig.</p>
+        <p lang="sv">Vid en undersökning i Malmö omkring 2024 fick jag enligt vad jag minns besked om en lätt krökning av ryggraden. Jag har begärt ut utlåtandet.</p>
+        <p lang="sv">Jag har bland annat upplevt att det svartnat för ögonen när jag rest mig eller sträckt på mig och tagit ett djupt andetag. Senast jag var nära att svimma var ungefär i augusti 2026. Jag har också haft huvudvärk, trötthet och stickningar och har flera gånger vaknat med en domnad arm, oftast vänster. Den 18 december 2026 var ferritin 14 µg/L och Hb 167 g/L. Den 23 december började jag ta Niferex 100 mg dagligen i 12 veckor. Redan före behandlingsstarten sov jag bättre och hade mindre huvudvärk och trötthet, men besvären kvarstår. Jag har ibland vaknat med nästäppa och värk över pannan. Kan vi gå igenom möjliga orsaker, bedöma om EKG och blodtryck liggande och stående behövs och planera uppföljning av ferritin och blodstatus inklusive EVF?</p>
+      </section>
+
+      <section id="visit-notes" class="visit-notes" aria-labelledby="visit-heading">
+        <p class="visit-date">Personal notes · <time datetime="2026-12-23">23 December 2026</time></p>
+        <h2 id="visit-heading">What to ask my doctor</h2>
+        <p>Book a visit at the vårdcentral to discuss the fainting episodes and the cause of my low iron stores. Bring up the headaches, numbness and neck and shoulder discomfort at the same visit. Ask a physiotherapist about the recurring low back and knee pain.</p>
+
+        <h3>Fainting and near-fainting</h3>
+        <p>I’ve fainted in the past. I remember tingling and my vision dimming when I stood up or stretched and took a deep breath. The episodes were brief, under a minute. I felt better after switching to three meals a day. I haven’t fainted in a long time. My last near-fainting spell was roughly four months ago, as best I remember.</p>
+        <p><strong>Ask</strong> whether to check my heart rhythm with an ECG (EKG) and measure blood pressure and pulse lying down and standing up (ortostatiskt blodtryck). Mention any episodes during exercise, palpitations or family history of sudden death before age 40.</p>
+
+        <h3>Iron, energy and headaches</h3>
+        <p>In August 2025 my ferritin was 19 µg/L and Hb was 156 g/L. Blood tests on 18 December 2026 showed low iron stores without anaemia. P-Ferritin was <strong>14 µg/L</strong> (reference 22–322). B-Hemoglobin was <strong>167 g/L</strong> (reference 134–170).</p>
+        <p>I took my first dose of Niferex on <strong>23 December 2026</strong>. My doctor prescribed one 100 mg capsule daily for 12 weeks. I eat little beef and very rarely drink tea with meals. Could diet, blood loss or poor absorption explain the low ferritin? Mention the nosebleed after nasal treatment and discuss whether any further tests are needed.</p>
+        <p>My energy and headaches had already improved before my first dose. Headaches still occur throughout the day without a clear morning pattern. Track any further changes. Note where the pain is, how often it happens and whether numbness occurs at the same time. I don’t yet know whether these symptoms are related to iron levels or nasal problems.</p>
+        <p><strong>Follow-up dates to discuss · no appointments confirmed</strong></p>
+        <ul>
+          <li><time datetime="2027-03-16">16 March 2027</time> · Day 84 if taken daily. Ask when to repeat ferritin and whether to check a full blood count including haemoglobin and haematocrit (EVF) sooner.</li>
+          <li><time datetime="2027-09-15">15 September 2027</time> · Ask whether to repeat the tests to see if iron stores have stayed up.</li>
+        </ul>
+
+        <h3>Numbness and tingling</h3>
+        <p>Parts of my body seem to go numb surprisingly quickly, even with little pressure. Several times I woke up with a numb arm and had to move it around. I think it was mostly the left arm. I also sometimes feel little pinpricks in different places.</p>
+        <p><strong>Ask</strong> about checking sensation, strength and reflexes, and whether B12, folate, thyroid function (TSH), blood glucose or electrolytes are worth testing. Note which fingers or parts of the arm are affected, how long recovery takes, whether my legs do this too and whether my hands or feet get cold or change colour.</p>
+
+        <h3>Neck pain, torso movement and breathing</h3>
+        <p id="arm-support"><strong>Where I feel tension.</strong> I feel tension or discomfort almost constantly in my neck, shoulders and lower back. For more than two months as of 19 December 2026, I’ve had pain on both sides of my neck when I straighten up and take a deep breath at the same time. I don’t remember exactly when it started. I haven’t established which part of the movement triggers the pain.</p>
+        <p>Around my shoulder blades and possibly elsewhere in my back, it’s harder to describe. I’m unsure whether I feel tension there or just notice how easily things crack.</p>
+        <p id="torso-movement"><strong>What brings relief.</strong> I often feel the urge to stretch and shift my whole torso. Rolling my shoulders and moving my shoulder blades are examples. I sometimes let my breathing guide the movement, and moving can make breathing feel easier. At other times the stretch itself feels good and the tension eases, with no obvious change in breathing.</p>
+        <p><strong>What feels unusual.</strong> I need to stretch or shift position much more often than I’d expect. I notice frequent cracking throughout my torso, tension and pain. I generally have the strength to sit or stand upright and don’t notice unusually rapid muscle fatigue. My general lack of energy feels like a separate issue. <a href="#endurance-questions" lang="ru">Мои ответы на вопросы 21–27</a></p>
+        <p><strong>Ask a physiotherapist</strong> to assess my neck, shoulders and movement. Could the neck discomfort be related to the episodes of arm numbness? What should I pay attention to when I stretch?</p>
+        <p id="stretching-breaks"><strong>My regular routine.</strong> I already walk, stretch, breathe quietly and take breaks to relax, adjusting what I do to how I feel. I enjoy it in the moment and feel more energetic and better able to get things done. Longer-term improvement seems gradual. I might notice a change about once a month, but I’m unsure of the pace.</p>
+        <p><strong>One particularly good day.</strong> Around November 2026, I spent nearly two hours at an outdoor exercise area. I stretched intermittently and spent most of the time sitting, breathing calmly and adjusting my posture. The next day I felt noticeably lighter and calmer, with much less tension and discomfort. I don’t know which part helped most or how long the effect lasted.</p>
+        <p>I sometimes pause, stand still, breathe and straighten up. This helps me settle mentally and ease physical tension. I need to clarify whether I ever stop because I feel short of breath, especially when walking.</p>
+        <p><strong>What limits activity.</strong> When I breathe more easily, my torso feels more comfortable too. Exertion can make my nose feel more blocked and painful. I often lie down to let those symptoms settle, even when I want to keep going. This limits walking, running, training, stretching and yoga. I suspect it slows my progress with posture. Long walks seem especially helpful when I can manage them.</p>
+        <p>I’ve improved my diet and take vitamin D3 and omega-3.</p>
+
+        <h3 id="spine-report">Malmö spine examination · report requested</h3>
+        <p><strong>What I remember.</strong> Around 2024 I had an examination standing upright in Malmö. I was told there was a slight curve in my spine that was considered minor at the time. I don’t remember the imaging method, diagnosis, location or angle of the curve.</p>
+        <p><strong>23 December 2026.</strong> 1177 confirmed my request to Region Skåne Journalservice for the written report only. I used 2023–2025 as the search window because the exact date and clinic are uncertain. The report is still pending.</p>
+        <p><strong>Next step.</strong> Check the 1177 inbox for a reply. If the report is available, note the date, exam type, findings and any angle measured. Bring it to the physiotherapist and ask whether the finding helps explain any current symptoms.</p>
+        <p>One example is pressing down on a desk or another waist-high surface and lifting my feet off the floor, like holding myself up on parallel bars. It feels a bit like stretching or getting a massage. I usually feel more relaxed afterwards. Other movements can give me a similar feeling.</p>
+
+        <h3 id="back-and-knees">Lower back and knees</h3>
+        <p><strong>Left lower back.</strong> During a full day of hiking in the Carpathians with my brother and his girlfriend, I felt a sudden pain in a small patch on the left side of my lower back (roughly 10–20 cm²). I felt briefly stiff, like something had caught. It eased almost immediately as I moved gently. On 19 December 2026 I felt a milder pain in the same spot while standing at my raised desk, possibly with a little cracking.</p>
+        <p><strong>Knee pain with exercise.</strong> I remember three periods when my knees started hurting.</p>
+        <ul>
+          <li>More than four and a half years ago, when I started cycling a lot.</li>
+          <li>A few months later, when I took up running in Sweden.</li>
+          <li>In May 2026, when I started going to the gym and doing leg presses.</li>
+        </ul>
+        <p><strong>Ask a physiotherapist</strong> to assess both areas and help me plan how to increase cycling, running and leg press loads. Note exactly where each knee hurts, whether it swells, locks or gives way, and how it feels the next day. Does the back pain stay in that spot or travel down a leg?</p>
+
+        <h3>Nose and sinuses</h3>
+        <p>After radiofrequency treatments on September and November 2026, nasal breathing still varies. Congestion feels roughly equal on both sides. My sense of smell is reduced and I sometimes get thick, coloured or hard mucus, especially in the morning or while rinsing.</p>
+        <p>I’ve had nasal symptoms for years without a clear seasonal pattern. I rinse with saline morning and evening. A June 2026 sinus CT raised the possibility of a dental cause on the right. This was unconfirmed. A dentist found no decay in early November. I had a nosebleed on 14 November. Earlier allergy blood tests were reportedly negative, but I don’t know exactly what was tested.</p>
+        <p><strong>Ask</strong> about ENT follow-up (ÖNH). Was a house dust mite test ordered? Check for specific IgE to husdammskvalster or Phadiatop. The December results I saw only showed ferritin and haemoglobin.</p>
+
+        <p><strong>Current plan.</strong> My doctor advised continuing saline rinses and waiting another month or two. Lund referred me to Vimera Skurup. On 23 December I asked about an assessment outside Vimera or waiting for Lund. The reply is pending. Ask what could explain persistent congestion and forehead pain and when to reassess if improvement stalls.</p>
+
+        <h3 id="sleep">Sleep and nasal symptoms</h3>
+        <p><a href="#sleep-questions" lang="ru">Вопросы 17–20 о ранних пробуждениях</a></p>
+        <p><strong>During RF recovery.</strong> I sometimes struggled to fall asleep with a blocked nose and woke with congestion and pain across my forehead. On one stretch I slept about four hours a night for three nights without an alarm. I remember one continuous stretch of sleep each night. I took long naps only a few times all autumn.</p>
+        <p><strong>Since early December.</strong> About a month after the second treatment, I began falling asleep earlier and usually getting enough sleep. I normally wake around 07:00, sometimes as early as 04:00–05:00 or as late as 08:00–09:00 after a late night. I’m unsure whether my usual wake time has changed.</p>
+        <p>I now breathe through my nose most of the night and feel more rested, though congestion, fatigue and headaches persist. I don’t recall waking up gasping. I sleep alone, so I don’t know whether I snore or pause breathing. If I still feel tired after enough sleep, ask whether a sleep assessment would help.</p>
+
+        <h3>What has improved</h3>
+        <p>Mornings feel much better. I used to find water unpleasant and had a sensation that my skin was unusually thin. Both seem to have mostly faded.</p>
+      </section>
+
+      <section id="visit-questions" class="visit-notes" lang="ru" aria-labelledby="questions-heading">
+        <h2 id="questions-heading">Вопросы перед приёмом</h2>
+        <p>Можно отвечать по номерам и частями. Если чего-то не помню, так и запишу. Специально вызывать боль, онемение или головокружение не нужно.</p>
+        <p><strong>С чего начать.</strong> Если обмороки ещё не обследовали, связаться с vårdcentral, даже если пока нет ответов на все вопросы. Начать с пунктов 5–7. На том же приёме обсудить причину низкого ферритина. Для физиотерапевта особенно полезны пункты 8–16.</p>
+
+        <h3>Онемение и покалывание</h3>
+        <ol>
+          <li>Какая рука немеет? Вся от плеча или только кисть? Какие пальцы? В каком положении это происходит?</li>
+          <li>Через сколько после смены положения полностью возвращается чувствительность? Остаётся ли слабость?</li>
+          <li>Как быстро затекают ноги, например когда я сижу нога на ногу? Бывает ли это без явного давления?</li>
+          <li>Часто ли мёрзнут руки или ноги? Меняют ли пальцы цвет?</li>
+        </ol>
+        <h3>Обмороки и головная боль</h3>
+        <ol start="5">
+          <li>Терял ли я сознание прямо во время бега или другой нагрузки, сидя или лёжа? Бывает ли необъяснимое сердцебиение? Что я чувствовал до и после обморока?</li>
+          <li>Где именно болит голова, как часто и как долго? Бывает ли одновременно онемение?</li>
+          <li>Известны ли мне случаи внезапной необъяснимой смерти у родственников моложе 40 лет?</li>
+        </ol>
+        <h3>Колени, поясница и подвижность</h3>
+        <ol start="8">
+          <li>Где болит колено — спереди, под чашечкой, сбоку, сзади или глубоко внутри? Во время нагрузки, после или на следующий день?</li>
+          <li>Одинаково ли болят оба колена? Если одно беспокоит больше, то какое?</li>
+          <li>Больно ли спускаться по лестнице или приседать без дополнительного веса?</li>
+          <li>Бывали ли отёки, заклинивание или ощущение, что колено подкашивается?</li>
+          <li>Остаётся ли боль в пояснице в одной точке слева или отдаёт в ягодицу либо ногу?</li>
+          <li>Замечал ли я необычную гибкость, например легко касался пола ладонями с прямыми ногами или сильно разгибал локти назад?</li>
+        </ol>
+        <h3>Шея, плечи, лопатки и поясница</h3>
+        <p><strong>Что я уже заметил.</strong> В шее, плечах и пояснице почти постоянно ощущаю напряжение или дискомфорт. Уже больше двух месяцев, возможно дольше, при выпрямлении с одновременным глубоким вдохом шея болит справа и слева. Точную дату начала не помню. В районе лопаток и, возможно, в других местах спины ощущения пока трудно описать. Может быть, я просто замечаю, как легко там всё хрустит.</p>
+        <p>Часто хочется потянуться, поменять положение всего корпуса, покрутить плечами или подвигать лопатками. Иногда подстраиваю движения под дыхание и чувствую, что дышать становится легче. В других случаях просто приятно потянуться, напряжение отпускает, а явной связи с дыханием я не замечаю.</p>
+        <p>Чем легче дышать, тем комфортнее мне держать спину. При нагрузке иногда усиливаются заложенность и боль, поэтому часто приходится прилечь. Из-за этого меньше гуляю, бегаю, тренируюсь, занимаюсь растяжкой и йогой, чем хотелось бы. Думаю, это одна из главных причин, почему мне трудно добиться улучшений с осанкой. Особенно хорошо помогают долгие прогулки, когда получается на них выйти.</p>
+        <p>Упор руками на стол с отрывом ног от пола — один из способов расслабиться. По ощущениям это похоже на растяжку или массаж. Обычно мне приятно, и после движения напряжение уменьшается. Похожего эффекта можно добиться и другими движениями.</p>
+        <ol start="14">
+          <li>Когда я опираюсь руками на стол, плечи поднимаются к ушам или я активно отталкиваюсь вниз?</li>
+          <li>Как долго длится боль с обеих сторон шеи? Замечал ли я её при обычном вдохе, отдельно при выпрямлении или в покое? Отдаёт ли она в руку или спину?</li>
+          <li>Какие ещё движения помогают? Как долго сохраняется расслабление? Через сколько снова хочется потянуться?</li>
+        </ol>
+        <p><strong>Что уже делаю регулярно.</strong> Гуляю, растягиваюсь, спокойно дышу и отдыхаю по самочувствию. В моменте мне приятно. Уверенно замечаю, что так у меня больше энергии и сил на дела. В целом, кажется, постепенно становится лучше. Возможно, замечаю изменения примерно раз в месяц, но темп оценить трудно.</p>
+        <p><strong>Особенно запомнившийся случай.</strong> Примерно за месяц до 19 декабря 2026 года провёл около двух часов на спортивной площадке. Периодически тянулся, но в основном сидел, спокойно дышал и выпрямлялся. На следующий день тело ощущалось намного легче, напряжение и дискомфорт почти ушли, стало спокойнее. Пока не знаю, что именно помогло и надолго ли.</p>
+        <p>Иногда мне хочется остановиться, постоять, подышать и выпрямиться. Это помогает успокоиться и физически расслабиться. Бывает ли, что я вынужден прервать ходьбу из-за нехватки воздуха? Или дело в заложенности носа, желании передохнуть или сочетании этих ощущений?</p>
+        <p><strong>Ещё уточнить.</strong> Когда двигаю корпусом и глубоко вдыхаю, бывает ли ощущение нехватки воздуха? Бывают ли при этом головокружение, потемнение в глазах или онемение руки?</p>
+        <h3 id="sleep-questions">Сон и ранние пробуждения</h3>
+        <p><strong>Что я уже заметил.</strong> Обычно просыпаюсь около 7 утра, иногда в 4–5, а после позднего засыпания бывает и в 8–9. Сейчас засыпаю раньше и чаще высыпаюсь. Пока не знаю, изменилось ли время пробуждения. Иногда просыпался с заложенным носом и болью в области лба.</p>
+        <p><strong>Если снова проснусь после короткого сна</strong>, попробую вспомнить, как себя чувствовал сразу и через несколько часов.</p>
+        <ol start="17">
+          <li>Бывает ли, что тело ещё устало, а мысленно я уже совсем проснулся?</li>
+          <li>Бывает ли, что сразу после пробуждения я полон сил, а усталость появляется только через несколько часов?</li>
+          <li>Что я замечаю в первые минуты помимо заложенности носа или боли в области лба? Есть ли дискомфорт в животе или напряжение в мышцах? Что мешает снова заснуть?</li>
+          <li>Когда я пытался снова заснуть, сколько времени это занимало? Бывало ли, что я лежал без сна ещё час или дольше?</li>
+        </ol>
+        <h3 id="endurance-questions">Что я имею в виду под «дряхлостью»?</h3>
+        <p>Мои ответы на 23 декабря 2026 года. Больше всего меня беспокоит то, как часто приходится менять положение тела, чтобы стало комфортно.</p>
+        <ol start="21">
+          <li>Бывает ли, что в начале привычной нагрузки сил хватает, но я устаю быстрее, чем раньше? <strong>Ответ.</strong> Скорее нет. В целом энергии сейчас меньше, но необычно быстрой усталости мышц я не замечаю.</li>
+          <li>Требуется ли усилие, чтобы просто сидеть или стоять прямо? Через сколько времени хочется сменить позу? <strong>Ответ.</strong> Скорее нет. Обычно сил хватает. Меняю позу, когда становится некомфортно.</li>
+          <li>Бывает ли тяжесть во всём теле и желание прилечь? <strong>Ответ.</strong> Скорее нет. Часто ложусь из-за заложенности и боли в области носа. Тяжести во всём теле обычно нет.</li>
+          <li>Даже после хорошего отдыха стало ли мне труднее делать то, с чем раньше легко справлялся, например нести покупки? <strong>Ответ.</strong> Скорее нет. Явной мышечной слабости после отдыха не замечаю.</li>
+          <li>Когда хочется потянуться или сменить позу, что проходит после движения — напряжение, усталость или и то и другое? <strong>Ответ.</strong> Чаще отпускает напряжение. Потянуться хочется необычно часто. Иногда становится легче дышать. Беспокоят также хруст и боль.</li>
+          <li>В какие моменты я чувствую себя физически старше своих лет? Что именно даёт такое ощущение? <strong>Ответ.</strong> Иногда чувствую себя старше своих лет из-за проблем с коленями, прострела в пояснице, хруста по всему корпусу, напряжения и боли с обеих сторон шеи при определённом вдохе.</li>
+          <li>Бывает ли, что я хочу продолжать дело, но физически уже не могу? Что заставляет остановиться? <strong>Ответ.</strong> Отчасти да. Желание есть, но иногда мало энергии или я опасаюсь, что от нагрузки усилятся заложенность и боль. Это ощущается отдельно от «дряхлости».</li>
+        </ol>
+        <p><strong>Обсудить с врачом.</strong> Могут ли низкие запасы железа и недосып влиять на то, как быстро я устаю? Как отличить утомляемость от мышечной слабости и дискомфорта из-за напряжения?</p>
+        <h3>Дополнительно к разговору о железе</h3>
+        <p>Что обычно ем за день и как часто ем мясо, включая курицу? Бывают ли вздутие, диарея или другие проблемы с пищеварением? Как часто идёт кровь из носа? Сдавал ли я кровь как донор?</p>
+      </section>
+
+    <section class="visit-notes" id="referrals" aria-labelledby="ent-appointment-title" style="margin-bottom: 1.5rem;">
+      <header class="care-panel__header">
+        <h2 id="ent-appointment-title">ENT referral and appointment preparation</h2>
+        <p>As of 23 December 2026, Lund has referred me to Vimera Skurup. No appointment appeared in 1177.</p>
+      </header>
+      <p>{modules.find(m => m.id === 'ent')?.subtitle}</p>
+      <div class="care-details" aria-label="Referral status">
+        <p><strong>Waiting for Lund’s reply.</strong> On 23 December I asked whether I could see a provider outside Vimera under the care guarantee or, if that isn’t possible, wait for SUS Lund. I haven’t declined Skurup.</p>
+        <p><a href="https://www.1177.se/" rel="noreferrer">Check the 1177 inbox</a> by 29 December. The clinic indicated two working days for a reply. Check the post for an appointment letter too.</p>
+      </div>
+      <details class="care-details">
+        <summary>Referral history · December 2026</summary>
+        <p><strong>14 December.</strong> I resubmitted my request to SUS Lund as an <span lang="sv">egen vårdbegäran</span>. Vimera Lund also replied separately to my earlier follow-up request.</p>
+        <p><strong>16 December.</strong> Lund’s unsigned assessment records that the clinic closed the case locally and forwarded the referral to Vimera Skurup because of long waits in Lund.</p>
+        <p><strong>17 December.</strong> Lund’s letter estimated a 3–5 month wait and explained the transfer under the care guarantee. It asked me to contact the clinic promptly if I preferred to wait in Lund.</p>
+      </details>
+      <details class="care-details">
+        <summary>Current symptoms and history</summary>
+        <p>Chronic rhinosinusitis symptoms for approximately 2–4 years. Breathing improved after both RF procedures (September and November 2026). I’m still unsure how much of the expected benefit I’ve had. Congestion and tenderness are mild but symptoms vary; sinus pressure and reduced smell persist. No clear current left-right difference.</p>
+        <p>Two distinct types of secretion: colored, sometimes firm material mainly during rinsing and in the morning, appearing after RF; ordinary intermittent nasal mucus throughout the day, also present before RF. The origin of the firm material is not established.</p>
+        <p>Right-sided adhesion removed at the second RF. Negative Phadiatop. June 2026 CT raised an unconfirmed suspicion of right dental-related sinusitis; subsequent dental check found no decay. Mometasone paused on medical advice. No visible polyps at the July 2026 anterior nasal examination; current status unknown.</p>
+      </details>
+      <details class="care-details">
+        <summary>Vimera Lund — earlier draft</summary>
+        <p>Request submitted. Latest prepared wording, including the request to discuss repeat sinus CT; exact submitted text not independently verified.</p>
+        <label for="ent-vimera-message">Swedish appointment request</label>
+        <textarea id="ent-vimera-message" readonly rows="13" style="width: 100%; box-sizing: border-box;">{"Hej!\n\nJag genomgick två RF-behandlingar hos Nima Attaran, den 22 september och den 9 november 2026.\n\nJag upplevde förbättring efter båda behandlingarna, men har fortfarande besvär med varierande nästäppa, tryckkänsla över bihålorna och nedsatt luktsinne.\n\nDet kommer fortfarande ut färgat och ibland hårt sekret, framför allt vid nässköljning och på morgonen. Utöver detta har jag även återkommande vanligt nässekret under dagen, precis som före RF-behandlingarna.\n\nJag skulle vilja boka ett återbesök för att bedöma resultatet av RF-behandlingarna, läkningen och den fortsatta behandlingen av min kroniska rinosinuit.\n\nEftersom jag har haft dessa besvär i flera år och den bakomliggande orsaken fortfarande är oklar, skulle jag även vilja diskutera möjligheten att genomföra en ny DT-sinus och jämföra resultaten med undersökningen från juni 2026.\n\nMitt mål är att förstå orsaken till mina kvarvarande besvär och få en långsiktig behandlingsplan.\n\nMed vänliga hälsningar\nVadym"}</textarea>
+      </details>
+      <details class="care-details">
+        <summary>SUS Lund — earlier self-referral draft</summary>
+        <p>Self-referral submitted. Latest prepared version for the 1,000-character limit; exact submitted text not independently verified.</p>
+        <label for="ent-independent-message">Swedish referral request</label>
+        <textarea id="ent-independent-message" readonly rows="14" style="width: 100%; box-sizing: border-box;">{"Hej!\n\nJag har sedan 2–4 år besvär med kronisk rinosinuit, varierande nästäppa, tryck över bihålorna, återkommande nässekret och nedsatt luktsinne.\n\nDT-sinus i Ukraina i juni 2026 väckte misstanke om högersidig dentogen sinuit, men detta är inte bekräftat. En senare tandläkarundersökning visade ingen karies. Phadiatop var negativt.\n\nJag genomgick två RF-behandlingar hos Vimera (22/9 och 9/11 2026). Näsandningen förbättrades efter båda, men besvären kvarstår. Sedan RF kommer även färgat, ibland hårt sekret ut, främst vid nässköljning och på morgonen. Vanligt nässekret förekommer fortfarande under dagen.\n\nMometason har pausats på läkarens inrådan. Jag sköljer näsan morgon och kväll.\n\nJag önskar en oberoende ÖNH-bedömning, vidare utredning och en långsiktig behandlingsplan. Är en ny DT-sinus motiverad för jämförelse med tidigare undersökning? Jag har tillgång till tidigare DT-bilder och journalanteckningar."}</textarea>
+      </details>
+      <details class="care-details">
+        <summary>What to say and ask during the visit</summary>
+        <p>”Jag har fått bättre näsandning efter båda RF-behandlingarna, men har fortfarande varierande nästäppa, tryckkänsla, nedsatt luktsinne och två typer av sekret. Jag vill förstå vad som fortfarande orsakar besvären och få en långsiktig behandlingsplan.”</p>
+        <p><strong>Healing:</strong> Have the turbinates healed? Is there residual enlargement, recurrent adhesion, crusting or inflammation? What is the origin of the hard colored secretion?</p>
+        <p><strong>Diagnosis:</strong> Would nasal endoscopy help? Are there polyps or signs of ongoing sinus inflammation? What explains the reduced smell? Is a dental cause still suspected despite the dental check?</p>
+        <p><strong>Imaging:</strong> ”Min senaste DT-sinus gjordes i juni i Ukraina. Eftersom jag fortfarande har symtom och den bakomliggande orsaken är oklar, skulle en ny lågdos-DT och jämförelse med de tidigare bilderna vara medicinskt motiverad?” Bring old images and any written report, photos of the firm colored secretion, details of the dental check and the previous mometasone dose, duration and effect. Repeat imaging is a clinical decision, not an automatic requirement after RF.</p>
+        <p><strong>Treatment:</strong> Should mometasone be resumed? Continue rinsing twice daily? Is another RF procedure necessary or would a different approach better address the inflammation? How should recurrence be prevented and when should progress be reviewed?</p>
+        <p><strong>Independent assessment:</strong> Ask for the specialist’s own diagnostic assessment, interpretation of previous RF treatment, additional tests if indicated and alternative treatment options. Ask how both clinics can coordinate care. At the next visit, aim to leave with a working diagnosis, investigation plan, treatment instructions, realistic prognosis and follow-up date.</p>
+        <p>Use the checkable <a href={url('/care/#ent-as-needed')}>ENT checklist</a> to track preparation and follow-up. The messages and history are public; do not paste raw medical records or personal identifiers here.</p>
+      </details>
+    </section>
+
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector<HTMLElement>('[data-copied]');
+  if (copy && status && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      const draft = Array.from(document.querySelectorAll('#draft p[lang="sv"]'), p => p.textContent).join('\n\n');
+      try {
+        await navigator.clipboard.writeText(draft);
+        status.textContent = 'Copied';
+      } catch {
+        status.textContent = 'Select and copy the Swedish text below.';
+      }
+    });
+  }
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('.visit-notes'));
+  const links = document.querySelectorAll<HTMLAnchorElement>('.care-switch a');
+  function showNote() {
+    const target = document.getElementById(location.hash.slice(1));
+    const active = target?.closest('.visit-notes') ?? sections[0];
+    for (const section of sections) section.hidden = section !== active;
+    for (const link of links) {
+      if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    const details = target?.closest('details');
+    if (details) details.open = true;
+    if (target && active?.contains(target)) target.scrollIntoView({ behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', showNote);
+  showNote();
+</script>
+<style>
+  .care-workspace { max-width: 56rem; }
+  h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+  .visit-notes [id] { scroll-margin-top: 15rem; }
+  .care-switch { position: sticky; top: 5rem; background: var(--space-black); padding-block: .6rem; }
+  .visit-notes { scroll-margin-top: 15rem; margin-block: .5rem 2rem; padding: clamp(1rem, 3vw, 2rem); background: var(--care-panel); border: 1px solid var(--care-line); border-radius: 1rem; }
+  .visit-notes a { color: var(--care-accent); text-decoration: underline; }
+  .visit-notes h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); margin-block: .4rem 1rem; }
+  .visit-notes h3 { margin-top: 1.5rem; border-top: 1px solid var(--care-line); padding-top: 1.25rem; font-size: 1.15rem; }
+  .visit-notes p, .visit-notes li { max-width: 76ch; margin-top: .6rem; line-height: 1.65; }
+  .visit-notes ol { list-style: decimal; padding-inline-start: 2rem; }
+  .visit-notes li::marker { color: var(--care-accent); font-weight: 700; }
+  .visit-notes ul { list-style: disc; padding-left: 1.25rem; }
+  .visit-date, time { color: var(--care-accent); }
+</style>
+
