@@ -71,7 +71,7 @@ const hair = {
       ],
     },
     {
-      id: 'periodic', timing: 'On wash day; hair-loss check every three months', steps: [
+      id: 'periodic', timing: 'From shampoo to dry curls', steps: [
         {
           id: 'wash', title: 'Wash the scalp', kind: 'core',
           action: 'Wash when your scalp feels oily or dirty. Every other day can work if needed. Massage shampoo into the scalp and let the rinse water carry it through the lengths without scrubbing them.',
@@ -102,13 +102,6 @@ const hair = {
           why: 'Lower heat helps limit damage. A gentle airflow helps keep curls together.',
           basis: 'guidance', source: 'hair', supplies: ['diffuser', 'clips'],
         },
-        {
-          id: 'hair-loss-monitor', title: 'Photograph hairline and crown every three months', kind: 'optional',
-          action: 'Take baseline photos of the front hairline, both temples and crown. Repeat about every three months with dry hair, consistent lighting, angles and distance. Compare with earlier photos kept privately.',
-          why: 'A practical, free monitoring strategy can help identify gradual changes. Pattern hair loss can involve thinning without noticeable shedding; the three-month interval is a personal monitoring preference, not a diagnostic test.',
-          precaution: 'Look for progressive temple recession, reduced density or increasingly fine hairs. Do not wait for the next photo check if changes are rapid or concerning.',
-          basis: 'preference', source: 'hairLoss',
-        },
       ],
     },
     {
@@ -132,6 +125,13 @@ const hair = {
           action: 'Look at a few dry tips in daylight against a contrasting background. Check for individual strands that fork or fray. If you see short snapped pieces, note where the hair catches or rubs.',
           why: 'Flyaways alone tell you little about breakage. If you like the shape tied back and the tips look intact, keep growing it. For recurring splits and snagging, ask for a small trim that preserves the length.',
           basis: 'preference',
+        },
+        {
+          id: 'hair-loss-monitor', title: 'Photograph hairline and crown every three months', kind: 'optional',
+          action: 'Take baseline photos of the front hairline, both temples and crown. Repeat about every three months with dry hair, consistent lighting, angles and distance. Compare with earlier photos kept privately.',
+          why: 'A practical, free monitoring strategy can help identify gradual changes. Pattern hair loss can involve thinning without noticeable shedding; the three-month interval is a personal monitoring preference, not a diagnostic test.',
+          precaution: 'Look for progressive temple recession, reduced density or increasingly fine hairs. Do not wait for the next photo check if changes are rapid or concerning.',
+          basis: 'preference', source: 'hairLoss',
         },
         {
           id: 'hair-loss-assessment', title: 'Assess before treating hair loss', kind: 'conditional',
@@ -473,3 +473,4 @@ const ent = {
 } satisfies CareModule<(typeof entInventory)[number]['id']>;
 
 export const modules: readonly CareModule[] = [hair, nails, face, ent];
+

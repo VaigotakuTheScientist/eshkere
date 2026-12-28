@@ -26,19 +26,38 @@ export function initCare(root: HTMLElement) {
   let preferences = emptyPreferences();
   let storageAvailable = true;
 
-  function selectModule(requested?: string) {
-    const current = panels.find((panel) => panel.id === requested) ?? panels[0];
+  const views = all<HTMLElement>('[data-view]');
+  const tasks = all<HTMLAnchorElement>('.care-switch [data-task]');
+  const filters = all<HTMLInputElement>('[data-planned]');
+
+  function selectFromUrl() {
+    const hash = location.hash.slice(1);
+    const target = document.getElementById(hash);
+    const current = target?.closest<HTMLElement>('[data-module-panel]') ?? panels[0];
+    const view = target?.closest<HTMLElement>('[data-view]') ?? current?.querySelector('[data-view]');
     for (const panel of panels) panel.hidden = panel !== current;
-    for (const link of links) {
-      if (link.dataset.moduleLink === current?.id) link.setAttribute('aria-current', 'true');
+    for (const item of views) item.hidden = item !== view;
+    for (const link of [...links, ...tasks]) {
+      const active = link.dataset.moduleLink ? link.dataset.moduleLink === current?.id : link.hash === '#' + view?.id;
+      if (active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
+    const map = current?.querySelector<HTMLElement>('.care-map');
+    if (map) map.hidden = !view?.hasAttribute('data-routine');
   }
 
-  const selectFromUrl = () => {
-    const hash = location.hash.slice(1);
-    if (!hash || panels.some((panel) => panel.id === hash)) selectModule(hash);
-  };
+  function filterSupplies(filter: HTMLInputElement) {
+    const kit = filter.closest('aside')!;
+    let total = 0;
+    for (const item of kit.querySelectorAll('li')) {
+      const planned = item.querySelector('select')?.value === 'planned';
+      if (planned) total++;
+      item.hidden = filter.checked && !planned;
+    }
+    kit.querySelector('[data-total]')!.textContent = '(' + total + ')';
+    kit.querySelector<HTMLElement>('[data-empty]')!.hidden = !filter.checked || total > 0;
+  }
+  for (const filter of filters) filter.addEventListener('change', () => filterSupplies(filter));
 
   function storageFailed() {
     storageAvailable = false;
@@ -78,6 +97,7 @@ export function initCare(root: HTMLElement) {
       select.value = preferences.inventory[select.dataset.supplyId ?? ''] ?? '';
       select.dataset.status = select.value;
     }
+    filters.forEach(filterSupplies);
     for (const routine of routines) {
       const completed = routine.checks.filter((check) => check.checked).length;
       if (routine.count) {
@@ -102,12 +122,16 @@ export function initCare(root: HTMLElement) {
     renderPreferences();
   }
 
-  for (const link of links) {
+  for (const link of [...links, ...all<HTMLAnchorElement>('[data-task]')]) {
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-      selectModule(link.dataset.moduleLink);
+      selectFromUrl();
+      if (link.closest('[data-view]')) {
+        tasks.find(task => task.hasAttribute('aria-current'))?.focus({ preventScroll: true });
+      }
+      if (root.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: 'instant' });
     });
   }
   window.addEventListener('hashchange', selectFromUrl);
@@ -157,9 +181,10 @@ export function initCare(root: HTMLElement) {
     renderPreferences();
   });
 
-  selectModule(location.hash.slice(1));
+  selectFromUrl();
   preferences = readPreferences();
   renderPreferences();
   for (const control of all<HTMLElement>('[data-state-control], [data-reset-all]')) control.hidden = false;
   root.dataset.enhanced = '';
 }
+

@@ -47,7 +47,13 @@ try {
   assert.equal(await nav.getByRole('link', { name: 'Hair' }).getAttribute('aria-current'), 'true');
   assert.equal(await hair.count(), 1);
   assert.equal(await nails.count(), 0);
-  assert.equal(await hair.getByRole('heading', { level: 3 }).count(), 6);
+  const task = (name) => page.locator('.care-module:visible .care-switch').getByRole('link', { name, exact: true }).click();
+  assert.equal(await page.locator('.visit-notes').count(), 0);
+  assert.equal(await hair.locator('[data-view]:visible').count(), 1);
+  await task('Wash day');
+  assert.equal(await hair.getByRole('heading', { name: 'Wash the scalp' }).isVisible(), true);
+  assert.equal(await hair.getByText(/Photograph hairline/).first().isVisible(), false);
+  await task('Morning');
 
   await hairCheck.focus();
   await page.keyboard.press('Space');
@@ -57,16 +63,21 @@ try {
   assert.equal(await why.evaluate((node) => node === document.activeElement), true);
   await page.keyboard.press('Enter');
   assert.equal(await hair.getByText(/A quick check helps/).isVisible(), true);
+  await task('Supplies');
   await hairComb.selectOption('owned');
   await capture(page, 'hair-desktop');
 
   await nav.getByRole('link', { name: 'Nails' }).focus();
   await page.keyboard.press('Enter');
   await page.waitForURL(`${careUrl}#nails`);
+  await task('Supplies');
   await nails.getByRole('heading', { name: 'Inventory' }).waitFor();
   assert.equal(await nav.getByRole('link', { name: 'Nails' }).getAttribute('aria-current'), 'true');
   const polish = nails.getByRole('combobox', { name: 'Status for Regular polish and coats' });
   await polish.selectOption('planned');
+  await nails.locator('[data-planned]').check();
+  assert.equal(await nails.getByRole('combobox').count(), 1);
+  await nails.locator('[data-planned]').uncheck();
   const template = nails.getByText('Edit template', { exact: true });
   await template.click();
   await nails.getByLabel('Qualitative observations').fill('Example draft text');
@@ -77,11 +88,17 @@ try {
   });
 
   await nav.getByRole('link', { name: 'Face' }).click();
+  await task('Evening');
   await face.getByRole('heading', { name: 'Apply acne treatment if needed' }).waitFor();
+  await task('Review');
   await face.getByRole('heading', { name: 'Change pillowcases' }).waitFor();
   await face.getByRole('heading', { name: 'Review acne progress' }).waitFor();
+  await task('As needed');
   await face.getByRole('heading', { name: 'Reassess treatment once acne clears' }).waitFor();
   await page.goBack();
+  await page.waitForURL(careUrl + '#face-periodic');
+  await nav.getByRole('link', { name: 'Nails' }).click();
+  await task('Supplies');
   assert.equal(await nails.getByLabel('Qualitative observations').inputValue(), 'Example draft text');
   await page.reload();
   await template.click();
@@ -93,27 +110,39 @@ try {
 
   await nav.getByRole('link', { name: 'Hair' }).click();
   assert.equal(await hairCheck.isChecked(), true);
+  await task('Supplies');
   assert.equal(await hairComb.inputValue(), 'owned');
+  await task('Evening');
   const evening = hair.getByRole('checkbox', { name: /Complete Loosen a tight style/ });
   await evening.check();
+  await task('Morning');
   await hair.getByRole('button', { name: 'Clear morning checks' }).click();
   assert.equal(await hairCheck.isChecked(), false);
-  assert.equal(await evening.isChecked(), true);
-  assert.equal(await hairComb.inputValue(), 'owned');
+  assert.equal(await page.locator('[data-step-id="hair/release"]').isChecked(), true);
+  assert.equal(await page.locator('[data-supply-id="hair/comb"]').inputValue(), 'owned');
   assert.equal(await hairCheck.evaluate((node) => node === document.activeElement), true);
   page.once('dialog', (dialog) => dialog.dismiss());
   const reset = page.getByRole('button', { name: 'Reset saved Care data' });
   await reset.click();
-  assert.equal(await evening.isChecked(), true);
+  assert.equal(await page.locator('[data-step-id="hair/release"]').isChecked(), true);
   page.once('dialog', (dialog) => dialog.accept());
   await reset.click();
   await page.getByRole('status').filter({ hasText: 'Care data reset.' }).waitFor();
   await page.reload();
   await hairCheck.waitFor();
+  await task('Evening');
   assert.equal(await evening.isChecked(), false);
+  await task('Supplies');
   assert.equal(await hairComb.inputValue(), '');
   await nav.getByRole('link', { name: 'Nails' }).click();
+  await task('Supplies');
   assert.equal(await polish.inputValue(), '');
+  await page.goto(careUrl + '#sleep');
+  await page.waitForURL(careUrl + 'health/#sleep');
+  await page.locator('#sleep').waitFor();
+  await page.locator('a[href="#draft"]').click();
+  await page.locator('#draft').waitFor();
+  assert.equal(await page.locator('.visit-notes:visible').count(), 1);
   assert.deepEqual(errors, []);
   await context.close();
   console.log('Care keyboard navigation, details, experiment privacy, persistence and reset passed.');
@@ -237,3 +266,4 @@ try {
 } finally {
   await browser.close();
 }
+
