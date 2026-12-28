@@ -28,6 +28,8 @@ export function initCare(root: HTMLElement) {
 
   const views = all<HTMLElement>('[data-view]');
   const tasks = all<HTMLAnchorElement>('.care-switch [data-task]');
+  const looks = all<HTMLElement>('[data-look]');
+  const lookLinks = all<HTMLAnchorElement>('[data-look-link]');
   const filters = all<HTMLInputElement>('[data-planned]');
 
   function selectFromUrl() {
@@ -40,6 +42,12 @@ export function initCare(root: HTMLElement) {
     for (const link of [...links, ...tasks]) {
       const active = link.dataset.moduleLink ? link.dataset.moduleLink === current?.id : link.hash === '#' + view?.id;
       if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    const look = target?.closest<HTMLElement>('[data-look]') ?? looks[0];
+    for (const panel of looks) panel.hidden = panel !== look;
+    for (const link of lookLinks) {
+      if (link.hash === '#' + look?.id) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
     const map = current?.querySelector<HTMLElement>('.care-map');
@@ -128,6 +136,12 @@ export function initCare(root: HTMLElement) {
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
       selectFromUrl();
+      const look = document.getElementById(link.hash.slice(1))?.closest<HTMLElement>('[data-look]');
+      if (look) {
+        look.querySelector('h3')?.focus({ preventScroll: true });
+        root.querySelector('[data-look-nav]')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        return;
+      }
       if (link.closest('[data-view]')) {
         tasks.find(task => task.hasAttribute('aria-current'))?.focus({ preventScroll: true });
       }
