@@ -58,14 +58,18 @@ try {
   await page.waitForURL(careUrl + '#hair-royal');
   await page.reload();
   await hair.getByRole('heading', { name: 'Chinese Prince', exact: true }).waitFor();
+  assert.ok(await hair.locator('#hair-pin img').isVisible());
   await page.goBack();
   await hair.getByRole('heading', { name: 'Airy curtain fringe' }).waitFor();
+  await looks.getByText('Half-up', { exact: true }).click();
+  await page.waitForURL(careUrl + '#hair-half-up');
+  assert.equal(await hair.locator('#hair-half-up figure:visible').count(), 2);
   await looks.getByText('Ponytail').click();
   await hair.getByText('Six more angles').click();
   assert.equal(await hair.locator('.tail-grid img:visible').count(), 9);
-  const previews = hair.locator('#hair-style img:not(.tail-grid img)');
-  assert.equal(await previews.count(), 5);
-  await previews.evaluateAll(images => Promise.all(images.map(img => {
+  const references = hair.locator('#hair-style img:not(.tail-grid img)');
+  assert.equal(await references.count(), 8);
+  await references.evaluateAll(images => Promise.all(images.map(img => {
     img.loading = 'eager';
     return img.decode();
   })));
