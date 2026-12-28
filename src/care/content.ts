@@ -14,6 +14,7 @@ const hairInventory = [
   { id: 'tie', title: 'Soft seamless tie or satin scrunchie', kind: 'Equipment' },
   { id: 'ribbon', title: 'Satin ribbon', kind: 'Equipment' },
   { id: 'barrette', title: 'Small silver barrette', kind: 'Equipment' },
+  { id: 'guan', title: 'Lightweight hair crown with matching pin (束发冠)', kind: 'Equipment' },
   { id: 'uv-spray', title: 'UV protection spray for hair', kind: 'Product' },
   { id: 'pillowcase', title: 'Silk or satin pillowcase', kind: 'Equipment' },
   { id: 'bonnet', title: 'Silk or satin sleep bonnet', kind: 'Equipment' },
@@ -41,9 +42,9 @@ const hair = {
         },
         {
           id: 'fringe', title: 'Lift the fringe at the roots', kind: 'optional',
-          action: 'Lift the damp roots up and away from your face. Slide one or two small clips under the lifted sections. Let the roots dry completely, then slide the clips out gently.',
+          action: 'Dampen the front roots. Lift each side with a clip, sweep the waves out past the brows and let the ends curl in at the cheeks. Remove the clips once dry.',
           why: 'This lifts the base while leaving the ends free to curl. For extra hold, mist the dry fringe lightly with flexible hairspray.',
-          basis: 'preference', supplies: ['clips', 'spray'],
+          basis: 'preference', supplies: ['mousse', 'clips', 'diffuser', 'spray'],
         },
         {
           id: 'prince-tail', title: 'Try the Chinese Prince ponytail', kind: 'optional',

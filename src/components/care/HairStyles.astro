@@ -1,0 +1,174 @@
+---
+import { url } from '../../lib/url';
+const views = [
+  [3, 'Front', 'Leave the spirals beside the cheeks free.'],
+  [6, 'Profile', 'Keep some lift above the ears and at the temples.'],
+  [5, 'Tie position', 'Use this low tie as the starting point for the height test.'],
+  [4, 'Cheek curls', 'A thicker curl frames the cheek.'],
+  [7, 'Ear detail', 'Loose strands fall in front of the ear.'],
+  [8, 'Rear angle', 'The curls fan out below the tie.'],
+  [0, 'Mirror view', 'The front curls sit forward of the shoulders.'],
+  [1, 'Full silhouette', 'The length gathers behind the neck.'],
+  [2, 'Second mirror view', 'The tail stays behind the shoulder.'],
+] as const;
+const looks = [
+  ['hair-ponytail', 'Ponytail'],
+  ['hair-curtains', 'Fringe'],
+  ['hair-royal', 'Royal'],
+] as const;
+const references = {
+  curtains: [692, 1230, 'Lifted curtain fringe sweeping past the brows and curling back in at the cheeks, with a silver star clip'],
+  ribbon: [984, 1230, 'Loose curls framing glasses with a wine-red ribbon on the ponytail'],
+  tie: [1230, 820, 'Side and rear views of the higher ponytail and ribbon knot'],
+  jade: [1230, 820, 'Front and side views of the half-up bun with a silver and jade crown, pin and blue ribbons'],
+  gold: [984, 1230, 'Gold dragon crown over the lifted fringe with a burgundy ribbon and loose curls'],
+} as const;
+---
+<div data-view id="hair-style" class="tail-guide">
+  <nav aria-label="Hair looks" data-look-nav>
+    {looks.map(([id, title]) => <a data-task data-look-link href={'#' + id}>{title}</a>)}
+  </nav>
+
+  <section id="hair-ponytail" data-look aria-labelledby="pony-heading">
+    <h3 id="pony-heading" tabindex="-1">One loose ponytail</h3>
+    <p>Leave a spiral by each cheek. Gather the rest behind the ears with a soft tie. Check the shape from the side before tightening it.</p>
+    <h4>Original photos · Low tie</h4>
+    <div class="tail-grid">
+      {views.slice(0, 3).map(([index, angle, note]) => (
+        <figure>
+          <a href={url(`/care/hair/view-${index}.webp`)}>
+            <img loading="lazy" src={url(`/care/hair/view-${index}.webp`)} width="864" height="1536" alt={`Loose curly ponytail · ${angle}`} />
+          </a>
+          <figcaption><strong>{angle}</strong> {note}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <details>
+      <summary>Six more angles</summary>
+      <div class="tail-grid">
+        {views.slice(3).map(([index, angle, note]) => (
+          <figure>
+            <a href={url(`/care/hair/view-${index}.webp`)}>
+              <img loading="lazy" src={url(`/care/hair/view-${index}.webp`)} width={index < 3 ? 1152 : 864} height="1536" alt={`Loose curly ponytail · ${angle}`} />
+            </a>
+            <figcaption><strong>{angle}</strong> {note}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </details>
+    <h4>AI previews · Higher tie</h4>
+    <p>Try moving the tie 3–5 cm higher. Keep the same front curls for comparison. Knot a narrow burgundy ribbon over the tie and let the ends fall beside the tail.</p>
+    <div class="pair">
+      {(['ribbon', 'tie'] as const).map(key => (
+        <a href={url('/care/hair/' + key + '.webp')}>
+          <img loading="lazy" src={url('/care/hair/' + key + '.webp')} width={references[key][0]} height={references[key][1]} alt={references[key][2]} />
+        </a>
+      ))}
+    </div>
+    <a data-task href="#hair-curtains">Shape the front curls →</a>
+  </section>
+
+  <section id="hair-curtains" data-look aria-labelledby="fringe-heading">
+    <h3 id="fringe-heading" tabindex="-1">Airy curtain fringe</h3>
+    <p>Lift at the roots, sweep out at the brows, curl back in at the cheeks.</p>
+    <div class="fringe">
+      <figure>
+        <a href={url('/care/hair/curtains.webp')}>
+          <img loading="lazy" src={url('/care/hair/curtains.webp')} width={references.curtains[0]} height={references.curtains[1]} alt={references.curtains[2]} />
+        </a>
+        <figcaption>AI preview · Tap to enlarge</figcaption>
+      </figure>
+      <ol>
+        <li><strong>Start damp.</strong> Mist the front roots. Bring the fringe forward and smooth a little light mousse through it.</li>
+        <li><strong>Lift.</strong> Part just off centre. Raise each side with a finger and slide a root clip underneath to hold the arch.</li>
+        <li><strong>Shape the S.</strong> Guide each wave out past the eyebrow. Wind the end around a finger toward the cheek, then release.</li>
+        <li><strong>Set.</strong> Air-dry or diffuse on low heat and speed. When the roots are dry, open the clips fully and lift them out.</li>
+      </ol>
+    </div>
+    <details>
+      <summary>Flat roots or curls in your eyes?</summary>
+      <p><strong>Flat roots</strong> · Rewet only the roots and prop them up again. Keep leave-in on the ends and use less mousse next time.</p>
+      <p><strong>Falling forward</strong> · Pin the outer strand back at one temple with a small star clip. For extra hold, lightly mist the finished shape with flexible hairspray.</p>
+      <p><strong>Too long</strong> · Tuck the extra length behind your ears to test a shorter look before deciding on a trim.</p>
+    </details>
+    <a data-task href="#hair-royal">Add a half-up crown →</a>
+  </section>
+
+  <section id="hair-royal" data-look aria-labelledby="royal-heading">
+    <h3 id="royal-heading" tabindex="-1">Chinese Prince</h3>
+    <p>AI previews inspired by Chinese costume dramas. Choose a finish for the same half-up bun.</p>
+    <div class="pair royal">
+      {(['jade', 'gold'] as const).map(key => (
+        <figure>
+          <a href={url('/care/hair/' + key + '.webp')}>
+            <img loading="lazy" src={url('/care/hair/' + key + '.webp')} width={references[key][0]} height={references[key][1]} alt={references[key][2]} />
+          </a>
+          <figcaption>{key === 'jade' ? 'Silver & jade · Blue ribbons' : 'Gold · Burgundy ribbon'}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <ol>
+      <li><strong>Keep the fringe free.</strong> <a data-task href="#hair-curtains">Shape the front curls</a> first. Leave the lower curls loose behind your shoulders.</li>
+      <li><strong>Make a high loop.</strong> Gather the upper section just behind the lifted fringe. On the last turn of a soft tie, pull the tail halfway through. Tuck the ends under the tie.</li>
+      <li><strong>Fit the crown.</strong> Set a lightweight <span lang="zh">束发冠</span> (shùfàguān) over the bun. Guide its matching pin through the side openings and bun, parallel to the scalp. Stop if it catches or pulls.</li>
+      <li><strong>Add the ribbon.</strong> Tie it around the base. Try silver and jade with two burgundy tails for a mix of both looks.</li>
+    </ol>
+    <details>
+      <summary>Was the crown a sign of succession?</summary>
+      <p>It could signal rank. Under Ming court rules, the crown prince and other princes could all wear ceremonial caps with nine strings of beads at the front and back. The small ornaments shown here hold a topknot.</p>
+      <a href="https://artsandculture.google.com/story/prince-zhuang-of-liang-ritual-items-and-weapons-hubei-provincial-museum-%E6%B9%96%E5%8C%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86/EgVRhJNk78GcIA?hl=en" rel="noreferrer">Hubei Provincial Museum · Princely regalia ↗</a>
+    </details>
+  </section>
+
+  <footer>
+    <a data-task href="#hair-morning">← Morning routine</a>
+    <a data-task href="#hair-kit">Hair supplies →</a>
+  </footer>
+</div>
+
+<style>
+  [data-look-nav] { display: flex; gap: .4rem; scroll-margin-top: 6rem; border-bottom: 1px solid var(--care-line); margin-bottom: 1rem; }
+  [data-look-nav] a { flex: 1; text-align: center; padding: .7rem .2rem; text-decoration: none; font-weight: 600; color: var(--ink-soft); border-bottom: 3px solid transparent; }
+  [data-look-nav] a[aria-current], [data-look-nav] a:hover { color: var(--care-accent); border-color: currentColor; }
+  h3 { font-size: clamp(1.55rem, 4vw, 2rem); }
+  h4 { margin: 1.2rem 0 .4rem; font: 600 1rem var(--font-body); }
+  p { color: var(--ink-soft); margin-top: .5rem; }
+  footer { margin-top: 1rem; border-top: 1px solid var(--care-line); display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+  footer a, section > a, details > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; }
+  .pair, .fringe { display: grid; grid-template-columns: 1fr 1.875fr; gap: 1rem; margin-block: 1rem; }
+  .royal { grid-template-columns: 1.875fr 1fr; }
+  .fringe { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+  .pair figcaption, .fringe figcaption { color: var(--ink-soft); font-size: .84rem; margin-top: .35rem; }
+  ol { padding-left: 1.45rem; }
+  li { padding-left: .25rem; }
+  li + li { margin-top: .8rem; }
+  li::marker { color: var(--care-accent); font-weight: bold; }
+  .tail-guide section + section:not([hidden]) { margin-top: 1rem; }
+  @media (max-width: 600px) {
+    .fringe, .pair { grid-template-columns: 1fr; }
+    .fringe figure, .royal figure:last-child, .pair:not(.royal) a:first-child { width: 74%; margin-inline: auto; }
+    .fringe img { aspect-ratio: 4/5; object-fit: cover; object-position: center 22%; }
+  }
+  .tail-guide { margin-block-end: 1.5rem; padding: 1rem; border: 1px solid var(--care-line); border-radius: 1rem; background: var(--care-panel); }
+  .tail-guide strong, .tail-guide summary { color: var(--care-accent); }
+  .tail-guide summary { cursor: pointer; padding-top: .75rem; }
+  .tail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: .8rem; }
+  .tail-grid figure { margin: 0; }
+  .tail-grid a { display: block; }
+  .tail-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1.05; object-fit: cover; object-position: center 31%; border-radius: .6rem; }
+  .tail-guide details img { aspect-ratio: 4/5; }
+  .tail-grid figcaption { margin-top: .45rem; font-size: .9rem; }
+  .tail-grid strong { display: block; }
+  @media (max-width: 720px) {
+    .tail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+    .tail-grid img { aspect-ratio: 3/4; }
+    .tail-grid figcaption { font-size: .82rem; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 520px) {
+    .tail-grid { grid-template-columns: 1fr; }
+    .tail-grid figure { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: .9rem; }
+    .tail-grid img { aspect-ratio: 1; }
+  }
+</style>
+

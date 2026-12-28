@@ -9,6 +9,7 @@
 }
 
 
+body:has([data-care]) .site-header:not(.menu-open) { background: var(--space-black); }
 .care-workspace { max-width: 62rem; padding-block: 1.4rem 3.5rem; }
 .care-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.3rem; }
 .care-heading h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
@@ -44,6 +45,7 @@
 .planned input { width: 1.1rem; height: 1.1rem; accent-color: var(--care-accent); }
 .care-step__body a, .care-module__intro a, .tail-guide a { color: var(--care-accent); }
 .care-step__body a { display: inline-block; padding-block: .5rem; }
+.care-style-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .care:not([data-enhanced]) .care-layout { display: grid; gap: 1rem; }
 
 .care-lane, .care-panel {

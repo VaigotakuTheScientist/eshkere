@@ -50,6 +50,26 @@ try {
   const task = (name) => page.locator('.care-module:visible .care-switch').getByRole('link', { name, exact: true }).click();
   assert.equal(await page.locator('.visit-notes').count(), 0);
   assert.equal(await hair.locator('[data-view]:visible').count(), 1);
+  await hair.getByRole('link', { name: /Shape the curtain fringe/ }).click();
+  const looks = hair.getByRole('navigation', { name: 'Hair looks' });
+  assert.equal(await hair.locator('[data-look]:visible').count(), 1);
+  assert.equal(await looks.getByText('Fringe').getAttribute('aria-current'), 'true');
+  await looks.getByText('Royal').click();
+  await page.waitForURL(careUrl + '#hair-royal');
+  await page.reload();
+  await hair.getByRole('heading', { name: 'Chinese Prince', exact: true }).waitFor();
+  await page.goBack();
+  await hair.getByRole('heading', { name: 'Airy curtain fringe' }).waitFor();
+  await looks.getByText('Ponytail').click();
+  await hair.getByText('Six more angles').click();
+  assert.equal(await hair.locator('.tail-grid img:visible').count(), 9);
+  const previews = hair.locator('#hair-style img:not(.tail-grid img)');
+  assert.equal(await previews.count(), 5);
+  await previews.evaluateAll(images => Promise.all(images.map(img => {
+    img.loading = 'eager';
+    return img.decode();
+  })));
+  await task('Morning');
   await task('Wash day');
   assert.equal(await hair.getByRole('heading', { name: 'Wash the scalp' }).isVisible(), true);
   assert.equal(await hair.getByText(/Photograph hairline/).first().isVisible(), false);
@@ -167,6 +187,10 @@ try {
     });
     await capture(mobile.page, 'face-mobile');
   }
+  await mobile.page.goto(careUrl + "#hair-curtains");
+  await mobile.page.locator("#hair-curtains:visible").waitFor();
+  await mobile.page.getByRole("navigation", { name: "Hair looks" }).getByText("Royal").tap();
+  assert.ok(await mobile.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await mobile.context.close();
 
   const plain = await carePage({ javaScriptEnabled: false });
