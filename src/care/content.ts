@@ -5,6 +5,15 @@ const hairInventory = [
   { id: 'shampoo', title: 'Shampoo', kind: 'Product' },
   { id: 'conditioner', title: 'Rinse-out conditioner', kind: 'Product' },
   { id: 'towel', title: 'Soft towel or T-shirt', kind: 'Equipment' },
+  { id: 'leave-in', title: 'Light leave-in conditioner', kind: 'Product' },
+  { id: 'mousse', title: 'Lightweight mousse', kind: 'Product' },
+  { id: 'clips', title: 'Small root clips', kind: 'Equipment' },
+  { id: 'diffuser', title: 'Hair dryer with diffuser', kind: 'Equipment' },
+  { id: 'spray', title: 'Flexible-hold hairspray', kind: 'Product' },
+  { id: 'gel', title: 'Curl gel', kind: 'Product' },
+  { id: 'tie', title: 'Soft seamless tie or satin scrunchie', kind: 'Equipment' },
+  { id: 'ribbon', title: 'Satin ribbon', kind: 'Equipment' },
+  { id: 'barrette', title: 'Small silver barrette', kind: 'Equipment' },
   { id: 'uv-spray', title: 'UV protection spray for hair', kind: 'Product' },
   { id: 'pillowcase', title: 'Silk or satin pillowcase', kind: 'Equipment' },
   { id: 'bonnet', title: 'Silk or satin sleep bonnet', kind: 'Equipment' },
@@ -13,7 +22,7 @@ const hairInventory = [
 const hair = {
   id: 'hair',
   title: 'Hair',
-  subtitle: 'Detangle with care, choose a wash rhythm, play with shape and monitor hair density over time.',
+  subtitle: 'Keep long curls airy at the crown and temples, lift the fringe and gather the length loosely at the back.',
   inventory: hairInventory,
   routines: [
     {
@@ -26,9 +35,22 @@ const hair = {
         },
         {
           id: 'refresh', title: 'Refresh the shape', kind: 'optional',
-          action: 'Lightly dampen sections and reshape with your fingers.',
+          action: 'Mist just the flattened curls. Wind a front curl around a finger, then release it. For a flat fringe, dampen the roots and try the clips below.',
           why: 'Try this if you prefer a tidier shape between washes. How well it works depends on your texture.',
           basis: 'preference',
+        },
+        {
+          id: 'fringe', title: 'Lift the fringe at the roots', kind: 'optional',
+          action: 'Lift the damp roots up and away from your face. Slide one or two small clips under the lifted sections. Let the roots dry completely, then slide the clips out gently.',
+          why: 'This lifts the base while leaving the ends free to curl. For extra hold, mist the dry fringe lightly with flexible hairspray.',
+          basis: 'preference', supplies: ['clips', 'spray'],
+        },
+        {
+          id: 'prince-tail', title: 'Try the Chinese Prince ponytail', kind: 'optional',
+          action: 'Leave a spiral by each cheek and a few finer strands free. Gather the rest into one loose ponytail at the back. Ease out a little hair at the crown and temples, keeping the ears visible.',
+          why: 'One tail narrows the shape at the neck while keeping the length. For more movement, try a half-up version with the bottom third loose behind your shoulders. For a softer finish, knot a burgundy or black satin ribbon over the tie with long trailing ends, or add a small silver clip on one side.',
+          precaution: 'Loosen the tie if it pulls.',
+          basis: 'preference', supplies: ['tie', 'ribbon', 'barrette'],
         },
       ],
     },
@@ -52,21 +74,33 @@ const hair = {
       id: 'periodic', timing: 'On wash day; hair-loss check every three months', steps: [
         {
           id: 'wash', title: 'Wash the scalp', kind: 'core',
-          action: 'Massage shampoo into your scalp, then rinse.',
+          action: 'Wash when your scalp feels oily or dirty. Every other day can work if needed. Massage shampoo into the scalp and let the rinse water carry it through the lengths without scrubbing them.',
           why: 'Shampoo lifts oil and product buildup. Concentrating it on the scalp avoids unnecessary washing along the lengths.',
           basis: 'guidance', source: 'hair', supplies: ['shampoo'],
         },
         {
           id: 'condition', title: 'Condition the lengths', kind: 'core',
-          action: 'Apply conditioner where your hair needs slip, then rinse.',
+          action: 'Smooth rinse-out conditioner over wet lengths, concentrating on the ends. For curls, work through tangles with fingers or a wide-tooth comb from the tips upward. Rinse as directed.',
           why: 'Conditioner helps smooth strands and makes them easier to detangle.',
-          basis: 'guidance', source: 'hair', supplies: ['conditioner'],
+          basis: 'guidance', source: 'hair', supplies: ['conditioner', 'comb'],
         },
         {
-          id: 'dry', title: 'Blot and dry gently', kind: 'core',
-          action: 'Blot with a soft towel and air-dry or use low heat.',
-          why: 'Blotting avoids rough rubbing. Less heat exposure helps limit damage.',
+          id: 'blot', title: 'Squeeze out excess water', kind: 'core',
+          action: 'Press the lengths gently in a soft towel or T-shirt. Leave the curls damp for styling.',
+          why: 'Blotting avoids rough rubbing and keeps the curls together.',
           basis: 'guidance', source: 'hair', supplies: ['towel'],
+        },
+        {
+          id: 'style-curls', title: 'Scrunch in mousse', kind: 'optional',
+          action: 'If the ends feel dry, first smooth a little leave-in over them. Start with a walnut-sized puff of mousse. Dab a little at the fringe roots, then cup the ends and squeeze upward toward the scalp.',
+          why: 'Mousse gives light hold. Try less if curls fall flat or a little gel on damp curls for stronger definition.',
+          basis: 'preference', supplies: ['leave-in', 'mousse', 'gel'],
+        },
+        {
+          id: 'dry', title: 'Dry gently', kind: 'core',
+          action: 'For lift, clip the fringe roots now. Air-dry or diffuse on low heat and low speed. Let curls dry fully before separating them with your fingers.',
+          why: 'Lower heat helps limit damage. A gentle airflow helps keep curls together.',
+          basis: 'guidance', source: 'hair', supplies: ['diffuser', 'clips'],
         },
         {
           id: 'hair-loss-monitor', title: 'Photograph hairline and crown every three months', kind: 'optional',
@@ -78,7 +112,7 @@ const hair = {
       ],
     },
     {
-      id: 'as-needed', timing: 'For sunny days, tangles or hair-loss concerns', steps: [
+      id: 'as-needed', timing: 'For tangles, trims, sunny days or hair-loss concerns', steps: [
         {
           id: 'sunny-days', title: 'Use a UV spray for hair', kind: 'optional',
           action: 'If you plan to spend hours in strong sun, apply the spray to your hair as directed on the label.',
@@ -92,6 +126,12 @@ const hair = {
           why: 'Working up gradually helps loosen knots without pulling through them. Dampness and conditioner may help, depending on your texture.',
           precaution: 'Pause if the comb catches or your scalp hurts. How wet to work depends on your hair texture.',
           basis: 'guidance', source: 'hair', supplies: ['comb'],
+        },
+        {
+          id: 'ends', title: 'Check the ends before a trim', kind: 'conditional',
+          action: 'Look at a few dry tips in daylight against a contrasting background. Check for individual strands that fork or fray. If you see short snapped pieces, note where the hair catches or rubs.',
+          why: 'Flyaways alone tell you little about breakage. If you like the shape tied back and the tips look intact, keep growing it. For recurring splits and snagging, ask for a small trim that preserves the length.',
+          basis: 'preference',
         },
         {
           id: 'hair-loss-assessment', title: 'Assess before treating hair loss', kind: 'conditional',
@@ -111,11 +151,11 @@ const hair = {
     },
   ],
   experiment: {
-    id: 'hair-detangling', title: 'Detangling technique',
-    hypothesis: 'Dividing my hair into sections will make detangling feel easier.',
-    variable: 'Sectioned detangling versus my usual technique.',
-    prompt: 'Compare how easy the technique was to use and whether you would repeat it.',
-    stop: 'Stop if you feel pain or need to pull hard.',
+    id: 'ponytail-height', title: 'How high should the ponytail sit?',
+    hypothesis: 'A slightly higher tail will give the crown more lift while keeping the neck clear.',
+    variable: 'Compare the usual tie position with 3–5 cm higher. Keep the same front curls, tie and products.',
+    prompt: 'Check the side profile, fullness at the temples and comfort after a few hours. Which height would you wear again?',
+    stop: 'Loosen or remove the tie if it pulls or feels uncomfortable.',
   },
   escalation: 'Arrange a clinical scalp assessment for progressive thinning or a receding hairline, even without excess shedding. Seek help promptly for sudden, patchy or rapid loss, pain or persistent scalp irritation. Do not wait for severe loss before seeking advice.',
 } satisfies CareModule<(typeof hairInventory)[number]['id']>;
