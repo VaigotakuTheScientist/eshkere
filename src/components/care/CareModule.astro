@@ -1,4 +1,16 @@
 ---
+import { url } from '../../lib/url';
+const views = [
+  [3, 'Front', 'Leave the spirals beside the cheeks free.'],
+  [6, 'Profile', 'Keep some lift above the ears and at the temples.'],
+  [5, 'Tie position', 'Use this low tie as the starting point for the height test.'],
+  [4, 'Cheek curls', 'A thicker curl frames the cheek.'],
+  [7, 'Ear detail', 'Loose strands fall in front of the ear.'],
+  [8, 'Rear angle', 'The curls fan out below the tie.'],
+  [0, 'Mirror view', 'The front curls sit forward of the shoulders.'],
+  [1, 'Full silhouette', 'The length gathers behind the neck.'],
+  [2, 'Second mirror view', 'The tail stays behind the shoulder.'],
+] as const;
 import { cadences, preferenceId, sources, type CareModule, type Step, type Cadence } from '../../care/model';
 
 interface Props { module: CareModule }
@@ -18,6 +30,35 @@ const stepLabel: Record<Step['kind'], string> = {
     <h2 id={`${id}-title`}>{title} routine map</h2>
     <p>{subtitle}</p>
   </header>
+
+  {id === 'hair' && (
+    <div class="tail-guide">
+      <p><strong>Chinese Prince · One loose ponytail</strong> · Select a photo for the full view.</p>
+      <div class="tail-grid">
+        {views.slice(0, 3).map(([index, angle, note]) => (
+          <figure>
+            <a href={url(`/care/hair/view-${index}.webp`)}>
+              <img src={url(`/care/hair/view-${index}.webp`)} width="864" height="1536" alt={`Loose curly ponytail · ${angle}`} />
+            </a>
+            <figcaption><strong>{angle}</strong> {note}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <details>
+        <summary>Six more angles</summary>
+        <div class="tail-grid">
+          {views.slice(3).map(([index, angle, note]) => (
+            <figure>
+              <a href={url(`/care/hair/view-${index}.webp`)}>
+                <img src={url(`/care/hair/view-${index}.webp`)} width={index < 3 ? 1152 : 864} height="1536" loading="lazy" alt={`Loose curly ponytail · ${angle}`} />
+              </a>
+              <figcaption><strong>{angle}</strong> {note}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </details>
+    </div>
+  )}
 
   {id === 'ent' && (
     <section class="care-panel" aria-labelledby="ent-appointment-title" style="margin-bottom: 1.5rem;">
@@ -168,3 +209,26 @@ const stepLabel: Record<Step['kind'], string> = {
     </aside>
   </div>
 </section>
+
+<style>
+  .tail-guide { margin-block: 1rem 1.5rem; padding: 1rem; border: 1px solid var(--care-line); border-radius: 1rem; background: var(--care-panel); }
+  .tail-guide strong, .tail-guide summary { color: var(--care-accent); }
+  .tail-guide summary { cursor: pointer; padding-top: .75rem; }
+  .tail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: .8rem; }
+  .tail-grid figure { margin: 0; }
+  .tail-grid a { display: block; }
+  .tail-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1.05; object-fit: cover; object-position: center 31%; border-radius: .6rem; }
+  .tail-guide details img { aspect-ratio: 4/5; }
+  .tail-grid figcaption { margin-top: .45rem; font-size: .9rem; }
+  .tail-grid strong { display: block; }
+  @media (max-width: 720px) {
+    .tail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+    .tail-grid img { aspect-ratio: 3/4; }
+    .tail-grid figcaption { font-size: .82rem; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 520px) {
+    .tail-grid { grid-template-columns: 1fr; }
+    .tail-grid figure { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: .9rem; }
+    .tail-grid img { aspect-ratio: 1; }
+  }
+</style>
