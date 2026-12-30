@@ -12,7 +12,7 @@ import '../care/care.css';
       <header id="care-top" class="care-heading">
         <h1>Care</h1>
         <a href={url('/')} class="care-home">← Universe home</a>
-        <a class="care-health" href={url('/care/health/')}>Health notes ↗</a>
+        <a class="care-health" href={url('/care/health/')}>Health &amp; visits ↗</a>
       </header>
       <nav class="care-modules" aria-label="Care modules">
         {modules.map((module) => <a class="care-module-link" href={`#${module.id}`} data-module-link={module.id}>{module.title}</a>)}
@@ -46,7 +46,7 @@ import '../care/care.css';
     care.querySelector<HTMLElement>('[data-module-link][aria-current]')?.focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   });
-  const legacyNotes = ['care-review', 'review-heading', 'draft', 'visit-notes', 'visit-heading', 'arm-support', 'torso-movement', 'stretching-breaks', 'spine-report', 'back-and-knees', 'sleep', 'visit-questions', 'questions-heading', 'sleep-questions', 'endurance-questions', 'referrals', 'ent-appointment-title', 'ent-vimera-message', 'ent-independent-message'];
+  const legacyNotes = ['history', 'iron', 'movement', 'clinic', 'appointments-dec30', 'scripts-title', 'call-advice', 'book-iron', 'book-skin', 'book-neck', 'book-physio', 'ask-lund', 'ask-spine', 'history-heading', 'fainting', 'glucose', 'blood-sugar', 'gi-iron', 'back-skin', 'open-questions', 'care-review', 'review-heading', 'draft', 'visit-notes', 'visit-heading', 'arm-support', 'torso-movement', 'stretching-breaks', 'spine-report', 'back-and-knees', 'sleep', 'visit-questions', 'questions-heading', 'sleep-questions', 'endurance-questions', 'referrals', 'ent-appointment-title', 'ent-vimera-message', 'ent-independent-message'];
   function redirectNotes() {
     if (legacyNotes.includes(location.hash.slice(1))) {
       location.replace(document.querySelector<HTMLAnchorElement>('.care-health')!.href + location.hash);

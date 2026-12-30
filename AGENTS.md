@@ -10,6 +10,10 @@ This repository contains the **public ESHKERE website**, currently an early-stag
 
 Do not infer ESHKERE's full organizational strategy from the current site architecture.
 
+## Eshkere Care
+
+For health-related Care work, read the [dated continuity notes](docs/care-health.md) and [appointment guide](src/pages/care/health.astro) first. Reconcile later patient corrections and dated clinical evidence. Keep confirmed appointments, advice, drafts, observations and open questions distinct. Sync both documents when status changes. These files are public. Keep source records and private correspondence out of Git and avoid copying health details into unrelated tasks. See the [Care implementation notes](docs/care-v0-implementation.md).
+
 ## Strategic memory vs implementation memory
 
 - **Notion is the strategic source of truth** for why ESHKERE exists, project relationships, long-term hypotheses, decisions, open questions, experiments and priorities.

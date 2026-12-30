@@ -30,3 +30,9 @@ After the Universe camera update, `test:care` also checks that orbit, pan and wh
 - [Hair on desktop, with a completed step and an open rationale](screenshots/care/hair-desktop.jpg)
 - [Nails on desktop, with inventory and the editable experiment](screenshots/care/nails-template.jpg)
 - [Face on mobile, with sunscreen guidance expanded](screenshots/care/face-mobile.jpg)
+
+## Health notes
+
+The separate [health page](../src/pages/care/health.astro) has six hash-addressable views. Plan opens by default. Swedish phone and booking text can be copied one message at a time. The Swedish visit checklist is printable and intentionally has no persistent storage. History, the Russian preparation questions and referral drafts remain available without JavaScript. Keep the older fragment redirects in [Care](../src/pages/care.astro) working.
+
+The [continuity notes](care-health.md) are the dated GitHub reference requested for future conversations. Both the repository and the site are public. The personal health notes are an explicit user-requested exception to the original generic v0 prototype. This is not a private medical archive. Keep medical documents, personal correspondence, identifying numbers and new private logs out of the build. No page sends a message, records clinical outcomes or books an appointment.

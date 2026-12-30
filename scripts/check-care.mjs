@@ -164,8 +164,19 @@ try {
   await page.goto(careUrl + '#sleep');
   await page.waitForURL(careUrl + 'health/#sleep');
   await page.locator('#sleep').waitFor();
-  await page.locator('a[href="#draft"]').click();
+  await page.locator('.care-switch a[href="#draft"]').click();
   await page.locator('#draft').waitFor();
+  assert.ok(await page.locator('#call-advice[open] [data-text]').isVisible());
+  for (const id of ['book-iron', 'gi-iron', 'glucose', 'back-skin', 'open-questions', 'visit-notes']) {
+    await page.goto(careUrl + 'health/#' + id);
+    await page.locator('#' + id).waitFor();
+    assert.equal(await page.locator('.visit-notes:visible').count(), 1);
+    assert.equal(await page.locator('.care-switch a[aria-current]').count(), 1);
+  }
+  const firstItem = page.locator('.checklist input').first();
+  await firstItem.check();
+  await page.locator('.checklist button[type="reset"]').click();
+  assert.equal(await firstItem.isChecked(), false);
   assert.equal(await page.locator('.visit-notes:visible').count(), 1);
   assert.deepEqual(errors, []);
   await context.close();
