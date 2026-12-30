@@ -8,75 +8,149 @@ import { modules } from '../../care/content';
   <div class="care">
     <div class="container care-workspace">
       <p class="care-path"><a href={url('/care/')}>← Care routines</a></p>
-      <h1>Health notes</h1>
-      <p class="visit-date">Public notes · December 2026</p>
+      <header class="mast">
+        <h1>Health notes</h1>
+        <p>Public · Updated <time datetime="2026-12-30">30 Dec 2026</time></p>
+      </header>
       <nav class="care-switch" aria-label="Health notes">
-        <a href="#care-review" lang="ru">Сводка</a>
-        <a href="#draft">1177 draft</a>
-        <a href="#visit-notes">Doctor visit</a>
-        <a href="#visit-questions" lang="ru">27 вопросов</a>
-        <a href="#referrals">ENT referrals</a>
+        <a href="#care-review">Plan</a>
+        <a href="#draft" lang="sv">Svenska</a>
+        <a href="#visit-notes">At the visit</a>
+        <a href="#history">History</a>
+        <a href="#visit-questions" lang="ru">Вопросы</a>
+        <a href="#referrals">ENT</a>
       </nav>
-      <section id="care-review" class="visit-notes" lang="ru" aria-labelledby="review-heading">
-        <h2 id="blood-sugar">30 декабря · Проверить сахар в крови</h2>
-        <p>Примерно с осени я стал больше пить. На какое-то время желание пить уменьшилось, а сейчас снова пью много. В семье заметили, что я часто хожу в туалет, ещё несколько месяцев назад. Недавно на это снова обратили внимание. Когда нос заложен, у меня пересыхает горло. Пока не знаю, связано ли это с тем, сколько я пью.</p>
-        <p>В этих записях пока нет результатов анализов на P-Glukos и HbA1c. Показатель Hb 167 г/л от 18 декабря отражает концентрацию гемоглобина. Уточнить, сколько мочи выделяется за раз, встаю ли я ночью в туалет, есть ли жжение, изменения веса или зрения.</p>
-        <p><strong>Как обратиться за помощью.</strong> При подозрении на диабет 1-го типа <a href="https://www.1177.se/Skane/sjukdomar--besvar/diabetes/diabetes-typ-1/">1177 рекомендует сразу обратиться в vårdcentral или jouröppen mottagning</a>. Если они закрыты, обратиться в akutmottagning.</p>
-        <p lang="sv"><strong>Vid telefonsamtal.</strong> Hej! Jag är 20 år. Sedan i höstas har jag i perioder druckit mycket och kissat ofta. Nu dricker jag mycket igen. Jag är orolig för typ 1-diabetes. Kan jag få en bedömning och kontrollera P-glukos idag?</p>
-        <p class="visit-date">Личные наблюдения на 23 декабря 2026 года · 20 лет</p>
-        <h2 id="review-heading">С чего начать следующий разбор</h2>
-        <p>Сначала сверить, что с этой даты прошло, что осталось, что появилось впервые и какие обследования уже были. Ниже записаны мои воспоминания и вопросы. Ответы на часть вопросов пока неизвестны. В частности, нужно уточнить обстоятельства обмороков, связь онемения с положением тела и глубоких вдохов с головокружением.</p>
-        <p><strong>Врач в vårdcentral.</strong> Записаться по поводу боли в шее, которая длится уже больше двух месяцев. Если обмороки ещё не обследовали, обсудить их на том же приёме, не дожидаясь окончания курса железа. Последнее предобморочное состояние было примерно в августе 2026 года, точная дата неизвестна. Обсудить также головные боли, покалывания, онемение руки и причину низкого ферритина. Неизвестно, связаны ли эти симптомы между собой.</p>
-        <p><strong>Жажда и частое мочеиспускание (30 декабря).</strong> Связаться с vårdcentral сегодня для проверки глюкозы; не ждать планового приёма. Диабет не подтверждён. <a href="#glucose">Подробнее</a>.</p>
-        <p><strong>Железо.</strong> Первую капсулу Niferex 100 мг принял 23 декабря. При ежедневном приёме 84-й день приходится на 16 марта 2027 года. С августа 2025 года ферритин снизился с 19 до 14 мкг/л, а Hb вырос со 156 до 167 г/л. Обсудить причину низкого ферритина и сроки повторных анализов, включая общий анализ крови с гематокритом.</p>
-        <p><strong>Физиотерапевт.</strong> Часто хочется потянуться и сменить положение всего корпуса. Иногда так легче дышать, иногда просто отпускает напряжение. Выяснить, какие движения сейчас ограничены, что происходит при нагрузке и после неё. Шея и плечи, поясница и колени описаны отдельно. Упор на руки обычно приятен. Краткая боль слева в пояснице при походе и у поднятого стола — отдельные эпизоды.</p>
-        <p><strong>Позвоночник.</strong> Примерно в 2024 году в Мальмё меня обследовали стоя. Помню, что мне сказали о небольшом искривлении и не сочли его серьёзным. Точный диагноз неизвестен. 23 декабря 2026 года через 1177 запросил письменное заключение. <a href="#spine-report">Что проверить, когда придёт ответ</a> · <a href="#endurance-questions">Ответы на вопросы 21–27</a></p>
-        <p><strong>ЛОР.</strong> Врач рекомендовал продолжать промывания и подождать ещё один-два месяца. В Лунде направили меня в Vimera в Скурупе. 23 декабря я спросил, можно ли получить независимое мнение вне Vimera или дождаться приёма в Лунде. От направления в Скуруп я не отказывался. Проверить ответ в 1177 к 29 декабря. Рассказать, как заложенность и боль ограничивают прогулки и тренировки и как часто приходится ложиться отдохнуть. Уточнить, как изменились дыхание и обоняние после процедур, был ли повторный осмотр и пришёл ли результат на клещей домашней пыли.</p>
-        <p><strong>Сон.</strong> Осенью иногда спал всего по четыре часа несколько ночей подряд. При пробуждении нос бывал заложен, болело в области лба. Примерно через месяц после второй процедуры стал раньше засыпать и обычно высыпаться. Заложенность, усталость и головные боли уменьшились ещё до начала приёма железа, но пока сохраняются. <a href="#sleep">Подробнее о сне</a></p>
-        <p><a href="#visit-notes">Подробная история на английском</a> · <a href="#visit-questions">27 вопросов и дополнения</a> · <a href="https://www.1177.se/svimning">1177 об обмороках</a> · <a href="https://www.1177.se/stockholm/sjukdomar--besvar/skelett-leder-och-muskler/rygg-och-nacke/ont-i-nacke-och-axlar/">1177 о боли в шее</a></p>
+      <section id="care-review" class="visit-notes" aria-labelledby="review-heading">
+        <div id="appointments-dec30" class="agenda">
+          <div class="priority">
+            <p class="eyebrow">Next call · 1177</p>
+            <h2 id="review-heading">Should I be seen sooner?</h2>
+            <p>I’ve called my vårdcentral. If I haven’t had further advice, I’ll call 1177 today about past fainting, brief breathing changes on walks and increased drinking and urination. Ask when to check blood sugar.</p>
+            <div class="actions"><a class="call" href="tel:1177">Call 1177</a><a href="#draft">Swedish phone script →</a></div>
+          </div>
+          <div class="booking">
+            <p class="eyebrow">Booked · Vårdcentral</p>
+            <h2><time datetime="2027-02-01">1 February 2027</time></h2>
+            <p>First available doctor’s visit, per my call on 30 December. Check the time in my booking. No glucose test confirmed.</p>
+            <div class="actions"><a href="#visit-notes">Open visit checklist →</a></div>
+          </div>
+        </div>
+        <aside class="urgent" aria-label="When to seek immediate help">
+          <p><strong>Call 112</strong> for severe breathing difficulty, sudden severe confusion, or fainting during exertion, while seated or lying down, or without prompt recovery.</p>
+          <p>For suspected type 1 diabetes, especially marked thirst with large amounts of urine, contact a vårdcentral or jouröppen mottagning immediately. If closed, go to akutmottagning. New vomiting, abdominal pain or deep rapid breathing with these symptoms needs emergency assessment.</p>
+          <p class="sources"><a href="https://www.1177.se/svimning">Svimning</a> · <a href="https://www.1177.se/Skane/sjukdomar--besvar/diabetes/diabetes-typ-1/">Diabetes typ 1</a> · <a href="https://www.1177.se/sjukdomar--besvar/diabetes/ketoacidos/">Ketoacidos</a> · <a href="https://www.1177.se/sjukvardsradgivning/">1177 advice</a></p>
+        </aside>
+        <details lang="ru" class="summary-ru">
+          <summary>Коротко по-русски</summary>
+          <p>На 1 февраля записан к врачу. В поликлинику уже звонил. Если ещё не получил дополнительных рекомендаций, позвонить в 1177 и уточнить, можно ли ждать с учётом прошлых обмороков, остановок на прогулках и изменений питьевого режима. Неизвестно, совпадает ли учащённое дыхание с предобморочным состоянием.</p>
+          <p>Уточнить сроки проверки глюкозы. Отдельно обсудить живот, низкий ферритин и результат обследования на целиакию. Проверить ответы по двум запросам — ЛОР и заключение о позвоночнике. <a href="#open-questions">Что ещё уточнить</a> · <a href="#draft">Тексты на шведском</a></p>
+        </details>
+        <h3>What still needs arranging</h3>
+        <ul class="queue">
+          <li><a href="#gi-iron">Stomach &amp; iron</a><span>Ask for a separate follow-up soon if the booked visit is too short. Check the missing coeliac result and agree on repeat labs.</span></li>
+          <li><a href="#referrals">ENT referral</a><span>Check Lund’s reply in 1177 and the post. The earlier reminder for 29 December has passed. The Skurup referral was not declined.</span></li>
+          <li><a href="#spine-report">Spine report</a><span>Separate request to Journalservice on 23 December. Bring the report to physiotherapy if it arrives.</span></li>
+          <li><a href="#movement">Neck &amp; movement</a><span>Tell the doctor about the numb arm and neck pain. Ask a physiotherapist about the back, knees and movement.</span></li>
+          <li><a href="#back-skin">Skin</a><span>Request a routine assessment for back bumps and facial acne. Mention deep painful bumps or scars when booking.</span></li>
+          <li><a href="#iron">Iron review</a><span>16 March is dose 84 if taken daily from 23 December. Confirm the test date with the prescriber. No lab booking recorded.</span></li>
+        </ul>
+        <p class="footnote">These are personal notes. The buttons open the dialler or copy text. Nothing is sent or booked here.</p>
       </section>
-      <section lang="sv" class="visit-notes" id="draft">
-        <h2 lang="ru">Черновик для vårdcentral</h2>
-        <p lang="ru"><a href="#blood-sugar">О частом мочеиспускании и жажде лучше позвонить сразу</a>, не дожидаясь ответа на этот плановый запрос. Перед отправкой обновить даты, симптомы и сведения об обследованиях.</p>
-        <button type="button" class="care-button" hidden data-copy>Copy Swedish draft</button>
-        <span role="status" data-copied></span>
-        <p lang="sv">Hej! Jag vill boka en läkartid för nacksmärta och för att följa upp tidigare svimningar och låga järndepåer. Sedan mer än två månader får jag ont på båda sidor av nacken när jag rätar på mig och samtidigt andas in djupt. Jag känner nästan hela tiden spänningar eller obehag i nacken, axlarna och ländryggen. Jag känner ofta ett behov av att sträcka på mig och röra hela bålen i takt med andningen. Ibland känns det lättare att andas då. Andra gånger känns det bara skönt att spänningarna släpper. Jag upplever framför allt spänningar, smärta och knakningar i kroppen. Jag har inte märkt någon tydlig muskelsvaghet. När nästäppan och värken tilltar behöver jag ofta lägga mig och vila, vilket begränsar hur mycket jag kan röra på mig.</p>
-        <p lang="sv">Vid en undersökning i Malmö omkring 2024 fick jag enligt vad jag minns besked om en lätt krökning av ryggraden. Jag har begärt ut utlåtandet.</p>
-        <p lang="sv">Jag har bland annat upplevt att det svartnat för ögonen när jag rest mig eller sträckt på mig och tagit ett djupt andetag. Senast jag var nära att svimma var ungefär i augusti 2026. Jag har också haft huvudvärk, trötthet och stickningar och har flera gånger vaknat med en domnad arm, oftast vänster. Den 18 december 2026 var ferritin 14 µg/L och Hb 167 g/L. Den 23 december började jag ta Niferex 100 mg dagligen i 12 veckor. Redan före behandlingsstarten sov jag bättre och hade mindre huvudvärk och trötthet, men besvären kvarstår. Jag har ibland vaknat med nästäppa och värk över pannan. Kan vi gå igenom möjliga orsaker, bedöma om EKG och blodtryck liggande och stående behövs och planera uppföljning av ferritin och blodstatus inklusive EVF?</p>
+      <section id="draft" class="visit-notes" lang="sv" aria-labelledby="scripts-title">
+        <p class="eyebrow">Telefon och meddelanden</p>
+        <h2 id="scripts-title">Vad ska jag säga?</h2>
+        <p>Anpassa texten efter hur det känns just nu. Vid akuta besvär, ring direkt. Vänta inte på svar i inkorgen.</p>
+        <div class="actions"><a class="call" href="tel:1177">Ring 1177</a><a href="https://www.1177.se/">Logga in på 1177 ↗</a></div>
+        <details data-message id="call-advice" open>
+          <summary>1177 · Kan jag vänta till den 1 februari?</summary>
+          <p data-text>Hej! Jag är 20 år och har fått en läkartid på vårdcentralen den 1 februari. Jag har tidigare svimmat kortvarigt och känner mig ibland nära att svimma. När jag promenerar behöver jag ibland stanna. Då andas jag ibland snabbt och ytligt i några sekunder. Jag vet inte om det hänger ihop med svimningskänslan.
+
+Sedan i höstas har jag periodvis druckit mer och kissat ofta. Sjuksköterskan på vårdcentralen bedömde att diabetes var mindre sannolikt. Behöver jag bedömas tidigare med tanke på svimningarna och andningen? När bör jag kontrollera blodsockret?</p>
+          <div class="actions"><button type="button" class="care-button" hidden>Kopiera text</button><span role="status"></span></div>
+        </details>
+        <details data-message id="clinic">
+          <summary>Vårdcentralen · Tidigare bedömning</summary>
+          <p data-text>Hej! Jag har en läkartid den 1 februari. Jag vill komplettera det jag berättade när jag bokade tiden. Jag har tidigare svimmat och får ibland svimningskänsla. Under promenader stannar jag ibland och andas snabbt och ytligt i några sekunder. Jag har också periodvis druckit mer och kissat ofta. Kan ni bedöma om jag behöver komma tidigare eller lämna ett P-glukosprov före besöket? Finns det en återbudstid?</p>
+          <div class="actions"><button type="button" class="care-button" hidden>Kopiera text</button><span role="status"></span></div>
+        </details>
+        <details data-message id="book-iron">
+          <summary>Mage och järnbrist · Uppföljning</summary>
+          <p data-text>Hej! Jag har fortfarande besvär från magen som påverkas av vad och hur mycket jag äter. Utredningen i augusti 2025 avslutades när jag mådde bättre. Mitt ferritin har sedan dess sjunkit från 19 till 14 µg/L. Jag började ta Niferex 100 mg den 23 december.
+
+Jag vill följa upp magbesvären och orsaken till järnbristen. I journalen står att celiakiprover beställdes. Togs proverna och vad visade de? När bör jag kontrollera blodstatus och ferritin igen? Behöver jag en separat läkartid för detta?</p>
+          <div class="actions"><button type="button" class="care-button" hidden>Kopiera text</button><span role="status"></span></div>
+        </details>
+        <details data-message id="book-skin">
+          <summary>Hud · Rygg och ansikte</summary>
+          <p data-text>Hej! Jag har många finnar eller utslag på ryggen och har även haft akne i ansiktet. Kan jag få en bedömning av vad utslagen beror på och vilken behandling som passar? Jag vill gärna förebygga ärr. Behöver jag boka en separat tid?</p>
+          <div class="actions"><button type="button" class="care-button" hidden>Kopiera text</button><span role="status"></span></div>
+        </details>
+        <details data-message id="book-neck">
+          <summary>Nacksmärta och domningar · Läkare</summary>
+          <p data-text>Hej! Sedan mer än två månader har jag ont på båda sidor av nacken när jag rätar på mig och andas in djupt. Jag har också flera gånger vaknat med en domnad arm, oftast vänster. Jag har tidigare fått svimningskänsla när jag sträckt på mig och tagit ett djupt andetag. Jag vill gärna få besvären bedömda. Ryms det vid min bokade tid eller behöver jag en tid till?</p>
+          <div class="actions"><button type="button" class="care-button" hidden>Kopiera text</button><span role="status"></span></div>
+        </details>
+        <details data-message id="book-physio">
+          <summary>Fysioterapeut · Rörelse och belastning</summary>
+          <p data-text>Hej! Jag har återkommande spänningar i nacke, axlar och ländrygg och behöver ofta byta ställning. Jag har också fått ont i knäna vid cykling, löpning och benpress. Kan jag boka en bedömning och få hjälp att öka belastningen stegvis? Jag har tidigare svimmat och ibland fått svimningskänsla när jag sträckt på mig och andats in djupt.</p>
+          <div class="actions"><button type="button" class="care-button" hidden>Kopiera text</button><span role="status"></span></div>
+        </details>
+        <details data-message id="ask-lund">
+          <summary>ÖNH · Om svar från Lund saknas</summary>
+          <p data-text>Hej! Jag följer upp min fråga från den 23 december om möjlighet till en oberoende bedömning utanför Vimera eller att vänta på en tid hos SUS Lund. Jag har inte tackat nej till Skurup. Kan ni bekräfta hur remissen hanteras och om jag behöver göra något?</p>
+          <div class="actions"><button type="button" class="care-button" hidden>Kopiera text</button><span role="status"></span></div>
+        </details>
+        <details data-message id="ask-spine">
+          <summary>Journalservice · Om utlåtandet saknas</summary>
+          <p data-text>Hej! Den 23 december begärde jag ut det skriftliga utlåtandet från en undersökning av ryggraden i Malmö, troligen omkring 2024. Jag angav perioden 2023–2025 eftersom jag är osäker på datumet. Kan ni se hur det går med min begäran och om ni behöver fler uppgifter?</p>
+          <div class="actions"><button type="button" class="care-button" hidden>Kopiera text</button><span role="status"></span></div>
+        </details>
+        <p>Om de frågar om mängderna vet jag bara att jag ibland dricker mer än två liter per dag. Jag kissar sällan på natten och har inte märkt någon ofrivillig viktnedgång. Jag har också haft trötthet, huvudvärk och kortvarig dimsyn vissa morgnar.</p>
+        <p class="footnote">Om jag fortfarande tillhör <a href="https://www.1177.se/hitta-vard/kontaktkort/Bellevue-Vardcentral-Malmo/">Bellevue vårdcentral</a> kan jag ringa <a href="tel:0104243000">010-424 30 00</a>. Kontrollera först om jag redan har fått svar i respektive ärende.</p>
       </section>
-
-      <section id="visit-notes" class="visit-notes" aria-labelledby="visit-heading">
-        <p class="visit-date">Personal notes · <time datetime="2026-12-23">23 December 2026</time></p>
-        <h2 id="visit-heading">What to ask my doctor</h2>
-        <p>Book a visit at the vårdcentral to discuss the fainting episodes and the cause of my low iron stores. Bring up the headaches, numbness and neck and shoulder discomfort at the same visit. Ask a physiotherapist about the recurring low back and knee pain.</p>
-
-        <h3>Fainting and near-fainting</h3>
-        <p>I’ve fainted in the past. I remember tingling and my vision dimming when I stood up or stretched and took a deep breath. The episodes were brief, under a minute. I felt better after switching to three meals a day. I haven’t fainted in a long time. My last near-fainting spell was roughly four months ago, as best I remember.</p>
-        <p><strong>Ask</strong> whether to check my heart rhythm with an ECG (EKG) and measure blood pressure and pulse lying down and standing up (ortostatiskt blodtryck). Mention any episodes during exercise, palpitations or family history of sudden death before age 40.</p>
-
-        <h3 id="appointments-dec30">Appointment plan · 30 December 2026</h3>
-        <p>Separate the immediate glucose assessment from longer follow-ups. No new appointments are confirmed. Keep the existing ENT and musculoskeletal follow-up plans.</p>
-        <h4>1 · Glucose assessment today</h4>
-        <p lang="sv">Hej! Sedan i höstas har jag periodvis druckit mer än vanligt och kissat ofta. Jag har inte märkt någon ofrivillig viktnedgång och kissar sällan på natten. Jag skulle vilja kontrollera blodsockret för att utesluta diabetes. Kan jag få P-glukos kontrollerat idag?</p>
-        <p>Discuss P-glukos first, HbA1c as complementary, ketones and urine tests as indicated. Drinking exceeds 2 L/day, exact amount unknown; feels appropriate, urination follows drinking, nocturia roughly monthly, no noticed weight loss, morning weight 70.9 kg. Occasional morning blur after poor sleep resolves within minutes; subjective sharper vision after exercise. These observations are reassuring but do not exclude diabetes. No known glucose results. Ask about dry mouth versus persistent thirst, actual fluid and urine volumes, family history, urinary urgency or pain. Do not restrict fluids or delay assessment to collect data.</p>
-        <h4 id="gi-iron">2 · Gastrointestinal symptoms and iron deficiency</h4>
-        <p lang="sv">Hej! Jag har fortfarande återkommande magbesvär trots utredningen i augusti 2025. Mitt ferritin har sjunkit från 19 till 14 µg/L. Jag skulle vilja boka en läkartid för att följa upp magbesvären och utreda orsaken till järnbristen. Beställdes och togs celiakiprover 2025, och vad visade de?</p>
-        <p>Reports sensitive stomach for about 1.5 years or longer; meal type, amount, stress and physical activity immediately after meals matter. August 2025 records describe intermittent central abdominal discomfort, occasional diarrhea, gas, bloating and reddish stool. Calprotectin below 25 mg/kg, three negative fecal Hb samples, SR 4, Hb 156, ferritin 19; normal rectoscopy on 25 August. Investigation deferred when symptoms resolved, with reassessment if symptoms returned. Coeliac testing ordered but result absent from available export; verify with clinician. IBS is a possible gut-brain interaction disorder but does not normally explain low ferritin. Coeliac disease is an autoimmune response to gluten that can impair iron absorption; not diagnosed. Discuss tTG-IgA and total IgA if appropriate; continue eating gluten until testing is completed. Review diet, blood loss, absorption, current stool pattern, pain location, nausea, bloating, food triggers, family history and response/tolerance to Niferex. Ask whether further GI investigation is warranted. Seek urgent care for significant bleeding, severe new pain or fainting.</p>
-        <h4 id="back-skin">3 · Back skin lesions</h4>
-        <p lang="sv">Hej! Jag har många finnar eller utslag på ryggen och skulle vilja få huden bedömd samt diskutera lämplig behandling och hur jag kan förebygga ärr.</p>
-        <p>Many back pimples reported; acne versus folliculitis not established. Discuss duration, distribution, itch, pain, deep lumps, scarring, sweating/friction, current products and previous acne treatments including Basiron. Ask whether topical or other treatment is appropriate. Seek earlier assessment for painful deep lesions or scarring.</p>
-        <p><strong>Open questions:</strong> Exact drinking and urine volumes; persistent thirst versus dryness; family history of diabetes/coeliac disease; current GI symptoms and food triggers; coeliac test result; cause of iron deficiency; skin lesion type, duration and severity; whether morning blur improves with blinking. Consider routine eye examination for recurrent blur; sudden significant visual loss or painful eye requires urgent assessment.</p>
-
-        <h3 id="glucose">Thirst and frequent urination · 30 December 2026</h3>
-        <p>Increased drinking and frequent urination have been noticed on multiple occasions over several months. Increased desire to drink has fluctuated since autumn. Nasal congestion and dryness are possible explanations, but the cause is not established. No glucose or HbA1c result was found in the available November laboratory export or December results. Diabetes is an unconfirmed possibility, not a diagnosis.</p>
-        <p><strong>Priority:</strong> Contact vårdcentral or jouröppen mottagning immediately for a same-day glucose assessment; do not wait for fasting or the iron follow-up. If closed, seek emergency care. Discuss P-glukos, HbA1c, ketones and urine testing as clinically indicated. Mention low ferritin when interpreting HbA1c. Clarify fluid intake, urine volume, nighttime urination, weight changes, visual symptoms and family history. Do not restrict fluids to test the cause.</p>
-        <p>Vomiting or abdominal pain with these symptoms warrants emergency assessment; call 112 for severe breathing changes, confusion, severe drowsiness or collapse. <a href="https://www.1177.se/Skane/sjukdomar--besvar/diabetes/diabetes-typ-1/">1177: diabetes typ 1</a>.</p>
-
-        <h3>Iron, energy and headaches</h3>
+      <section id="visit-notes" class="visit-notes" aria-labelledby="visit-heading" lang="sv">
+        <p class="eyebrow">Läkarbesök · 1 februari 2027</p>
+        <h2 id="visit-heading">Det viktigaste på besöket</h2>
+        <p class="lead">”Jag vill först gå igenom mina tidigare svimningar, varför jag ibland stannar när jag går och om vi behöver kontrollera blodsockret. Kan vi också göra en plan för magen och järnbristen?”</p>
+        <form autocomplete="off" class="checklist">
+          <div class="actions"><button type="reset" class="care-button">Rensa kryss</button><button type="button" class="care-button" data-print hidden>Skriv ut listan</button><span class="footnote">Kryssen sparas inte på webbplatsen.</span></div>
+          <h3>Ta upp först</h3>
+          <label><input type="checkbox"/><span><strong>Svimning.</strong> Berätta om synförändring, stickningar och frånvarokänsla när jag stått upp, rest mig eller sträckt på mig och andats djupt. När förlorade jag senast medvetandet helt? Behövs EKG och puls och blodtryck liggande och stående?</span></label>
+          <label><input type="checkbox"/><span><strong>Promenader.</strong> Ibland andas jag kort och ytligt i några sekunder när jag stannat. Ibland vill jag bara sträcka på mig och andas lugnt. Behöver hjärta och lungor undersökas? Hur kan jag röra mig säkert under tiden?</span></label>
+          <label><input type="checkbox"/><span><strong>Dryck och urin.</strong> Ofta efter att jag druckit mycket. Nattetid ungefär en gång i månaden. Ingen tydlig viktnedgång. Ibland dimsyn ett par minuter på morgonen. Finns ett aktuellt P-glukos? Behövs urinprov eller annan uppföljning?</span></label>
+          <h3>Gör en plan för resten</h3>
+          <label><input type="checkbox"/><span><strong>Mage och järn.</strong> Ferritin 19 → 14 µg/L, Hb 156 → 167 g/L. Niferex 100 mg dagligen sedan 23 december enligt ordination i 12 veckor. Är celiakiprovet taget? Hur utreder vi järnbristen och när tar vi om proverna? <a href="#gi-iron">Tidigare utredning</a></span></label>
+          <label><input type="checkbox"/><span><strong>Nacke och arm.</strong> Smärta vid djup inandning och sträckning, återkommande domningar i armen vid uppvaknande. Behövs neurologisk undersökning och fysioterapi?</span></label>
+          <label><input type="checkbox"/><span><strong>Hud och ÖNH.</strong> Behöver jag en separat tid för utslagen på ryggen? Vem följer upp nästäppa, bihåletryck och nedsatt luktsinne?</span></label>
+          <label><input type="checkbox"/><span><strong>Innan jag går.</strong> Vilka prover beställs, vem ger besked och när? Vilka symtom ska få mig att söka tidigare? Boka nästa tid om något återstår.</span></label>
+        </form>
+        <p><a href="#open-questions" lang="ru">Что уточнить перед приёмом →</a></p>
+      </section>
+      <section id="history" class="visit-notes" aria-labelledby="history-heading">
+        <p class="eyebrow">Personal observations · 30 December 2026</p>
+        <h2 id="history-heading">History and open decisions</h2>
+        <p><a href="#fainting">Fainting</a> · <a href="#glucose">Glucose</a> · <a href="#gi-iron">Digestion</a> · <a href="#iron">Iron</a> · <a href="#back-skin">Skin</a> · <a href="#movement">Movement</a> · <a href="#sleep">Sleep</a></p>
+        <h3 id="fainting">Fainting and pauses on walks</h3>
+        <p><strong>Earlier episodes.</strong> I’ve described brief fainting, usually under a minute, and separate spells of dim or blurry vision, tingling and altered awareness. I recall standing, getting up, or stretching with a deep breath. Regular meals coincided with improvement. There was no recorded glucose measurement during an episode.</p>
+        <p><strong>Timing needs checking.</strong> On 19 December I estimated my last near-faint was around August. On 30 December I described occasional familiar warning sensations. I don’t know whether these were near-faints or when I last lost consciousness. Ask about triggers, witnesses, recovery, palpitations and family history.</p>
+        <p><strong>Walking.</strong> Sometimes I slow down or stop, then notice a few seconds of quick, shallow breathing. Other stops involve stretching or calm deep breaths. I haven’t established what makes me stop, whether I feel faint at the same time, or whether mouth breathing helps. I don’t recall feeling unable to expand my chest. No link to my nose, posture, iron or blood sugar has been established.</p>
+        <p><a href="https://vardgivare.skane.se/vardriktlinjer/hjarta-och-karl/ako/synkope/">Region Skåne · Synkope</a> · <a href="#visit-notes">Questions for the doctor</a></p>
+        <h3 id="glucose"><span id="blood-sugar">Drinking, urination and vision</span></h3>
+        <p>Since autumn I’ve sometimes wanted to drink more. On those days I drink over two litres, which feels comfortable. Family noticed frequent daytime toilet trips months apart. I usually notice drinking first. The total volume of urine is unknown. That sequence alone cannot establish the cause. Nasal dryness may contribute.</p>
+        <p>I wake to urinate at most about monthly. Morning weight on 30 December was 70.9 kg, with no noticed unintentional loss. Mild blur on waking after poor sleep clears in minutes. Vision can feel sharper after exercise. This is separate from vision changes before fainting. Seek urgent assessment for sudden loss of vision or a painful eye with vision changes.</p>
+        <p>The nurse thought diabetes was unlikely and booked a doctor’s visit. I found no P-glukos or HbA1c in the results reviewed. Hb is haemoglobin. Ask about P-glukos and, if indicated, urine or ketone tests. <a href="https://vardgivare.skane.se/vardriktlinjer/endokrina-sjukdomar/ako/diabetesutredning/">Skåne guidance</a> advises against using HbA1c to diagnose suspected type 1 diabetes. Don’t delay assessment to fast or restrict fluids to test a theory.</p>
+        <h3 id="gi-iron">Stomach symptoms and low iron stores</h3>
+        <p><strong>August 2025.</strong> Central discomfort often eased after bowel movements. There was intermittent diarrhoea, gas, bloating and reddish stool of unclear cause. Ferritin was low. SR was 4 mm, stool calprotectin below 25 mg/kg and three stool blood tests negative. Rectoscopy on 25 August was normal. Symptoms had settled, so the doctor deferred further tests and advised reassessment if symptoms returned.</p>
+        <p><strong>Now.</strong> I still notice sensitivity to meal size, food, stress and activity just after eating. This predates Niferex. Ask what could explain the low ferritin, including diet, bleeding or absorption. Discuss whether further gut assessment is needed. Seek urgent care for significant bleeding or sudden severe abdominal pain.</p>
+        <p><a href="https://www.1177.se/sjukdomar--besvar/mage-och-tarm/tarmbesvar/ibs--kanslig-tarm/">IBS</a> can cause recurring abdominal pain with changes in bowel habits. The 2025 doctor considered it. The cause of the iron deficiency still needs review.</p>
+        <p><a href="https://www.1177.se/sjukdomar--besvar/allergier-och-overkanslighet/celiaki/celiaki/">Coeliac disease</a> is an immune reaction to gluten that damages the small intestine and can impair iron absorption. Rectoscopy does not examine that area. The August note mentions ordering tests. No result appears in the export. Ask whether transglutaminase IgA and total IgA were checked. If eating gluten, keep doing so until testing is complete unless advised otherwise. Neither diagnosis is confirmed.</p>
+        <h3 id="back-skin">Back bumps and facial acne</h3>
+        <p>Many bumps on my back. Ask whether this is <a href="https://www.1177.se/sjukdomar--besvar/hud-har-och-naglar/bolder-knolar-och-akne/akne/">acne</a>, folliculitis or something else. Mention pain, itching, scars, duration, sweat and friction. I have Basiron and previously discussed Epiduo. Confirm what I’ve actually used, where and for how long before deciding treatment. <a href="#book-skin">Booking message</a></p>
+        <h3 id="iron">Iron, energy and headaches</h3>
         <p>In August 2025 my ferritin was 19 µg/L and Hb was 156 g/L. Blood tests on 18 December 2026 showed low iron stores without anaemia. P-Ferritin was <strong>14 µg/L</strong> (reference 22–322). B-Hemoglobin was <strong>167 g/L</strong> (reference 134–170).</p>
         <p>I took my first dose of Niferex on <strong>23 December 2026</strong>. My doctor prescribed one 100 mg capsule daily for 12 weeks. I eat little beef and very rarely drink tea with meals. Could diet, blood loss or poor absorption explain the low ferritin? Mention the nosebleed after nasal treatment and discuss whether any further tests are needed.</p>
         <p>My energy and headaches had already improved before my first dose. Headaches still occur throughout the day without a clear morning pattern. Track any further changes. Note where the pain is, how often it happens and whether numbness occurs at the same time. I don’t yet know whether these symptoms are related to iron levels or nasal problems.</p>
-        <p><strong>Follow-up dates to discuss · no appointments confirmed</strong></p>
+        <p><strong>Possible iron follow-up dates · confirm with the prescriber</strong></p>
         <ul>
           <li><time datetime="2027-03-16">16 March 2027</time> · Day 84 if taken daily. Ask when to repeat ferritin and whether to check a full blood count including haemoglobin and haematocrit (EVF) sooner.</li>
           <li><time datetime="2027-09-15">15 September 2027</time> · Ask whether to repeat the tests to see if iron stores have stayed up.</li>
@@ -86,7 +160,7 @@ import { modules } from '../../care/content';
         <p>Parts of my body seem to go numb surprisingly quickly, even with little pressure. Several times I woke up with a numb arm and had to move it around. I think it was mostly the left arm. I also sometimes feel little pinpricks in different places.</p>
         <p><strong>Ask</strong> about checking sensation, strength and reflexes, and whether B12, folate, thyroid function (TSH), blood glucose or electrolytes are worth testing. Note which fingers or parts of the arm are affected, how long recovery takes, whether my legs do this too and whether my hands or feet get cold or change colour.</p>
 
-        <h3>Neck pain, torso movement and breathing</h3>
+        <h3 id="movement">Neck pain, torso movement and breathing</h3>
         <p id="arm-support"><strong>Where I feel tension.</strong> I feel tension or discomfort almost constantly in my neck, shoulders and lower back. For more than two months as of 19 December 2026, I’ve had pain on both sides of my neck when I straighten up and take a deep breath at the same time. I don’t remember exactly when it started. I haven’t established which part of the movement triggers the pain.</p>
         <p>Around my shoulder blades and possibly elsewhere in my back, it’s harder to describe. I’m unsure whether I feel tension there or just notice how easily things crack.</p>
         <p id="torso-movement"><strong>What brings relief.</strong> I often feel the urge to stretch and shift my whole torso. Rolling my shoulders and moving my shoulder blades are examples. I sometimes let my breathing guide the movement, and moving can make breathing feel easier. At other times the stretch itself feels good and the tension eases, with no obvious change in breathing.</p>
@@ -94,15 +168,14 @@ import { modules } from '../../care/content';
         <p><strong>Ask a physiotherapist</strong> to assess my neck, shoulders and movement. Could the neck discomfort be related to the episodes of arm numbness? What should I pay attention to when I stretch?</p>
         <p id="stretching-breaks"><strong>My regular routine.</strong> I already walk, stretch, breathe quietly and take breaks to relax, adjusting what I do to how I feel. I enjoy it in the moment and feel more energetic and better able to get things done. Longer-term improvement seems gradual. I might notice a change about once a month, but I’m unsure of the pace.</p>
         <p><strong>One particularly good day.</strong> Around November 2026, I spent nearly two hours at an outdoor exercise area. I stretched intermittently and spent most of the time sitting, breathing calmly and adjusting my posture. The next day I felt noticeably lighter and calmer, with much less tension and discomfort. I don’t know which part helped most or how long the effect lasted.</p>
-        <p>I sometimes pause, stand still, breathe and straighten up. This helps me settle mentally and ease physical tension. I need to clarify whether I ever stop because I feel short of breath, especially when walking.</p>
+        <p>Another movement that brings relief is pressing down on a desk or another waist-high surface and lifting my feet off the floor, like holding myself up on parallel bars. It feels a bit like stretching or getting a massage. I usually feel more relaxed afterwards. Other movements can give me a similar feeling.</p>
         <p><strong>What limits activity.</strong> When I breathe more easily, my torso feels more comfortable too. Exertion can make my nose feel more blocked and painful. I often lie down to let those symptoms settle, even when I want to keep going. This limits walking, running, training, stretching and yoga. I suspect it slows my progress with posture. Long walks seem especially helpful when I can manage them.</p>
         <p>I’ve improved my diet and take vitamin D3 and omega-3.</p>
 
         <h3 id="spine-report">Malmö spine examination · report requested</h3>
         <p><strong>What I remember.</strong> Around 2024 I had an examination standing upright in Malmö. I was told there was a slight curve in my spine that was considered minor at the time. I don’t remember the imaging method, diagnosis, location or angle of the curve.</p>
-        <p><strong>23 December 2026.</strong> 1177 confirmed my request to Region Skåne Journalservice for the written report only. I used 2023–2025 as the search window because the exact date and clinic are uncertain. The report is still pending.</p>
+        <p><strong>23 December 2026.</strong> 1177 confirmed my request to Region Skåne Journalservice for the written report only. I used 2023–2025 as the search window because the exact date and clinic are uncertain. Receipt is unconfirmed here.</p>
         <p><strong>Next step.</strong> Check the 1177 inbox for a reply. If the report is available, note the date, exam type, findings and any angle measured. Bring it to the physiotherapist and ask whether the finding helps explain any current symptoms.</p>
-        <p>One example is pressing down on a desk or another waist-high surface and lifting my feet off the floor, like holding myself up on parallel bars. It feels a bit like stretching or getting a massage. I usually feel more relaxed afterwards. Other movements can give me a similar feeling.</p>
 
         <h3 id="back-and-knees">Lower back and knees</h3>
         <p><strong>Left lower back.</strong> During a full day of hiking in the Carpathians with my brother and his girlfriend, I felt a sudden pain in a small patch on the left side of my lower back (roughly 10–20 cm²). I felt briefly stiff, like something had caught. It eased almost immediately as I moved gently. On 19 December 2026 I felt a milder pain in the same spot while standing at my raised desk, possibly with a little cracking.</p>
@@ -115,11 +188,11 @@ import { modules } from '../../care/content';
         <p><strong>Ask a physiotherapist</strong> to assess both areas and help me plan how to increase cycling, running and leg press loads. Note exactly where each knee hurts, whether it swells, locks or gives way, and how it feels the next day. Does the back pain stay in that spot or travel down a leg?</p>
 
         <h3>Nose and sinuses</h3>
-        <p>After radiofrequency treatments on September and November 2026, nasal breathing still varies. Congestion feels roughly equal on both sides. My sense of smell is reduced and I sometimes get thick, coloured or hard mucus, especially in the morning or while rinsing.</p>
-        <p>I’ve had nasal symptoms for years without a clear seasonal pattern. I rinse with saline morning and evening. A June 2026 sinus CT raised the possibility of a dental cause on the right. This was unconfirmed. A dentist found no decay in early November. I had a nosebleed on 14 November. Earlier allergy blood tests were reportedly negative, but I don’t know exactly what was tested.</p>
+        <p>After radiofrequency treatments on 22 September and 9 November 2026, nasal breathing still varies. Congestion feels roughly equal on both sides. My sense of smell is reduced and I sometimes get thick, coloured or hard mucus, especially in the morning or while rinsing.</p>
+        <p>I’ve had nasal symptoms for years without a clear seasonal pattern. I rinse with saline morning and evening. A June 2026 sinus CT raised the possibility of a dental cause on the right. This was unconfirmed. A dentist found no decay in early November. I later reported that the ENT considered a dental cause unlikely. I had a nosebleed on 14 November. Earlier allergy blood tests were reportedly negative, but I don’t know exactly what was tested.</p>
         <p><strong>Ask</strong> about ENT follow-up (ÖNH). Was a house dust mite test ordered? Check for specific IgE to husdammskvalster or Phadiatop. The December results I saw only showed ferritin and haemoglobin.</p>
 
-        <p><strong>Current plan.</strong> My doctor advised continuing saline rinses and waiting another month or two. Lund referred me to Vimera Skurup. On 23 December I asked about an assessment outside Vimera or waiting for Lund. The reply is pending. Ask what could explain persistent congestion and forehead pain and when to reassess if improvement stalls.</p>
+        <p><strong>Current plan.</strong> My doctor advised continuing saline rinses and waiting another month or two. Lund referred me to Vimera Skurup. On 23 December I asked about an assessment outside Vimera or waiting for Lund. Check whether a reply has arrived. Ask what could explain persistent congestion and forehead pain and when to reassess if improvement stalls.</p>
 
         <h3 id="sleep">Sleep and nasal symptoms</h3>
         <p><a href="#sleep-questions" lang="ru">Вопросы 17–20 о ранних пробуждениях</a></p>
@@ -134,7 +207,19 @@ import { modules } from '../../care/content';
       <section id="visit-questions" class="visit-notes" lang="ru" aria-labelledby="questions-heading">
         <h2 id="questions-heading">Вопросы перед приёмом</h2>
         <p>Можно отвечать по номерам и частями. Если чего-то не помню, так и запишу. Специально вызывать боль, онемение или головокружение не нужно.</p>
-        <p><strong>С чего начать.</strong> Если обмороки ещё не обследовали, связаться с vårdcentral, даже если пока нет ответов на все вопросы. Начать с пунктов 5–7. На том же приёме обсудить причину низкого ферритина. Для физиотерапевта особенно полезны пункты 8–16.</p>
+        <h3 id="open-questions">Что уточнить в первую очередь</h3>
+        <p>Если нужна срочная помощь, не жду, пока соберу все ответы. Не провоцирую симптомы и не ограничиваю питьё ради проверки.</p>
+        <ul>
+          <li>Когда в последний раз терял сознание, а когда только было дурно? Что видел и слышал, мог ли ответить? Был ли рядом свидетель? Как быстро пришёл в себя?</li>
+          <li>Почему останавливаюсь на прогулке? Что было первым — усталость, боль, нехватка воздуха, напряжение или дурнота? Как часто это бывает, на каком расстоянии, как быстро отпускает? Были ли боль в груди или сердцебиение?</li>
+          <li>Сколько выпиваю в обычный день? Это сухость во рту или жажда, которая быстро возвращается? Сколько раз мочусь, большими или маленькими порциями? Есть ли жжение или резкие позывы?</li>
+          <li>Как часто бывает утреннее затуманивание зрения, в одном или обоих глазах? Помогает ли моргание? Обсудить проверку зрения, если повторяется.</li>
+          <li>Что сейчас происходит после еды и где именно болит? Есть ли тошнота, изжога, вздутие, понос, запор или кровь? Меняется ли состояние после туалета? Что изменилось после начала приёма железа?</li>
+          <li>Были ли в семье диабет или целиакия? Что показали анализы на целиакию в 2025 году, если их сделали?</li>
+          <li>Когда появилась сыпь на спине? Зудит, болит, оставляет рубцы? Какие средства использовал на лице и спине и как долго?</li>
+        </ul>
+        <h3>Дополнительные вопросы от 23 декабря</h3>
+        <p>Пункты 5–7 пригодятся врачу, 8–16 — физиотерапевту. <a href="#visit-notes">Список на шведском</a></p>
 
         <h3>Онемение и покалывание</h3>
         <ol>
@@ -204,8 +289,8 @@ import { modules } from '../../care/content';
       </header>
       <p>{modules.find(m => m.id === 'ent')?.subtitle}</p>
       <div class="care-details" aria-label="Referral status">
-        <p><strong>Waiting for Lund’s reply.</strong> On 23 December I asked whether I could see a provider outside Vimera under the care guarantee or, if that isn’t possible, wait for SUS Lund. I haven’t declined Skurup.</p>
-        <p><a href="https://www.1177.se/" rel="noreferrer">Check the 1177 inbox</a> by 29 December. The clinic indicated two working days for a reply. Check the post for an appointment letter too.</p>
+        <p><strong>Check for Lund’s reply.</strong> On 23 December I asked whether I could see a provider outside Vimera under the care guarantee or, if that isn’t possible, wait for SUS Lund. I haven’t declined Skurup.</p>
+        <p><a href="https://www.1177.se/" rel="noreferrer">Check the 1177 inbox</a> and the post. The 29 December reminder has passed. <a href="#ask-lund">Follow up if needed</a>.</p>
       </div>
       <details class="care-details">
         <summary>Referral history · December 2026</summary>
@@ -247,26 +332,12 @@ import { modules } from '../../care/content';
   </div>
 </BaseLayout>
 <script>
-  const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
-  const status = document.querySelector<HTMLElement>('[data-copied]');
-  if (copy && status && navigator.clipboard) {
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-      const draft = Array.from(document.querySelectorAll('#draft p[lang="sv"]'), p => p.textContent).join('\n\n');
-      try {
-        await navigator.clipboard.writeText(draft);
-        status.textContent = 'Copied';
-      } catch {
-        status.textContent = 'Select and copy the Swedish text below.';
-      }
-    });
-  }
-  const sections = Array.from(document.querySelectorAll<HTMLElement>('.visit-notes'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.visit-notes'));
   const links = document.querySelectorAll<HTMLAnchorElement>('.care-switch a');
   function showNote() {
     const target = document.getElementById(location.hash.slice(1));
-    const active = target?.closest('.visit-notes') ?? sections[0];
-    for (const section of sections) section.hidden = section !== active;
+    const active = target?.closest('.visit-notes') ?? panels[0];
+    for (const panel of panels) panel.hidden = panel !== active;
     for (const link of links) {
       if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -277,20 +348,83 @@ import { modules } from '../../care/content';
   }
   window.addEventListener('hashchange', showNote);
   showNote();
+
+  for (const block of document.querySelectorAll<HTMLElement>('[data-message]')) {
+    const button = block.querySelector<HTMLButtonElement>('button');
+    const message = block.querySelector<HTMLElement>('[data-text]');
+    const status = block.querySelector<HTMLElement>('[role="status"]');
+    if (!button || !message || !status || !navigator.clipboard?.writeText) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(message.innerText.trim());
+        status.textContent = 'Kopierat';
+      } catch {
+        status.textContent = 'Markera texten och kopiera manuellt.';
+      }
+    });
+  }
+  const printButton = document.querySelector<HTMLButtonElement>('[data-print]');
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  }
 </script>
 <style>
-  .care-workspace { max-width: 56rem; }
-  h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
-  .visit-notes [id] { scroll-margin-top: 15rem; }
-  .care-switch { position: sticky; top: 5rem; background: var(--space-black); padding-block: .6rem; }
-  .visit-notes { scroll-margin-top: 15rem; margin-block: .5rem 2rem; padding: clamp(1rem, 3vw, 2rem); background: var(--care-panel); border: 1px solid var(--care-line); border-radius: 1rem; }
+  .care-workspace { max-width: 57rem; overflow-wrap: anywhere; }
+  .mast, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; }
+  .mast { justify-content: space-between; margin-block: .4rem; }
+  h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); }
+  .mast p, .footnote, .sources { color: var(--ink-soft); font-size: .88rem; }
+  .care-switch { position: sticky; top: 4.9rem; z-index: 3; background: var(--space-black); padding-block: .45rem; margin-block: .55rem; }
+  .care-switch a { flex: auto; padding-inline: .5rem; }
+  .care .visit-notes, .care .visit-notes [id] { scroll-margin-top: 10rem; }
+  .visit-notes { margin-bottom: 2rem; padding: clamp(1rem, 3vw, 2rem); background: var(--care-panel); border: 1px solid var(--care-line); border-radius: 1rem; }
   .visit-notes a { color: var(--care-accent); text-decoration: underline; }
-  .visit-notes h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); margin-block: .4rem 1rem; }
-  .visit-notes h3 { margin-top: 1.5rem; border-top: 1px solid var(--care-line); padding-top: 1.25rem; font-size: 1.15rem; }
-  .visit-notes p, .visit-notes li { max-width: 76ch; margin-top: .6rem; line-height: 1.65; }
-  .visit-notes ol { list-style: decimal; padding-inline-start: 2rem; }
+  .visit-notes h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-block: .45rem 1rem; line-height: 1.16; }
+  .visit-notes h3 { margin-top: 1.35rem; border-top: 1px solid var(--care-line); padding-top: 1.25rem; font: 650 1.14rem/1.35 var(--font-body); }
+  .visit-notes p, .visit-notes li { max-width: 75ch; margin-top: .65rem; line-height: 1.6; }
+  .visit-notes ol, .visit-notes ul { padding-inline-start: 1.3rem; }
   .visit-notes li::marker { color: var(--care-accent); font-weight: 700; }
-  .visit-notes ul { list-style: disc; padding-left: 1.25rem; }
-  .visit-date, time { color: var(--care-accent); }
+  .visit-notes .eyebrow { font-weight: 650; color: var(--peach); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; margin: 0; }
+  #care-review { background: none; border: 0; padding: 0; }
+  .agenda { display: grid; grid-template-columns: 1.2fr 1fr; gap: .8rem; }
+  .agenda > div { background: linear-gradient(130deg,#291d1b,var(--care-panel)); padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid #5b4238; border-radius: 1rem; display:flex; flex-direction:column; }
+  .agenda .booking { background: linear-gradient(130deg,#211b34,var(--care-panel)); border-color: #423758; }
+  .booking .eyebrow, .booking a { color: #d3bfff; }
+  .agenda h2 { margin-bottom: .2rem; }
+  .agenda .actions { margin-top: auto; padding-top: .85rem; }
+  .actions { margin-top: .8rem; }
+  .actions a { display:inline-flex; min-height:44px; align-items:center; font-weight:600; }
+  .actions .call { background: var(--peach); color: #201519; border-radius: .6rem; padding: .5rem 1rem; text-decoration:none; }
+  .urgent { border-left: 3px solid #f6a0a9; padding: .1rem 1rem .5rem; margin-top: 1.25rem; font-size: .94rem; }
+  .urgent strong { color: #ffafb6; }
+  .visit-notes .queue { list-style:none; padding:0; }
+  .queue li { display:grid; grid-template-columns: 11rem 1fr; padding: .7rem 0; border-bottom: 1px solid var(--care-line); }
+  .queue a, summary { font-weight:650; }
+  summary { cursor:pointer; padding: .85rem 0; }
+  details { margin-top: .85rem; border-top:1px solid var(--care-line); }
+  [data-message] { padding: .15rem 1rem 1rem; background: #191828; border-radius: .75rem; }
+  [data-message] p { white-space: pre-line; user-select:text; font-size: 1rem; }
+  [role="status"] { color: var(--cyan); font-size: .9rem; }
+  .lead { font-size: 1.09rem; color:#e4d9ff; }
+  .checklist label { display: flex; gap:.9rem; line-height:1.55; padding-block:.8rem; cursor:pointer; }
+  .checklist input { flex:none; margin-top:.16rem; width:1.18rem; height:1.18rem; accent-color:#d3bfff; }
+  .checklist label:has(:checked) { color:var(--ink-soft); }
+  .checklist label + label { border-top:1px dashed var(--care-line); }
+  @media (max-width: 47.99rem) {
+    .agenda, .queue li { grid-template-columns:1fr; }
+    .queue a { padding-block:.4rem; }
+    .care .visit-notes, .care .visit-notes [id] { scroll-margin-top: 12.5rem; }
+    .care-switch a { padding-inline:.1rem; }
+  }
+  @media (max-height: 550px) { .care-switch { position:static; } .care .visit-notes, .care .visit-notes [id] { scroll-margin-top: 5.5rem; } }
+  @media print {
+    :global(body), .care, .visit-notes { color:black; background:white; color-scheme:light; }
+    :global(.site-header), :global(footer), .care-path, .mast, .care-switch, .actions, #visit-notes > p:last-child { display:none; }
+    :global(main.main--offset), .care-workspace, .visit-notes { padding:0; border:none; width:100%; margin:0; }
+    .visit-notes, .visit-notes * { color:black !important; background:white !important; font-size: 11pt; }
+    .checklist label { break-inside:avoid; padding-block:.45rem; }
+    .visit-notes h3 { margin-top:.6rem; padding-top:.6rem; }
+  }
 </style>
-
