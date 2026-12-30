@@ -23,6 +23,8 @@ If a task depends on product/organizational intent and a Notion connector is ava
 - `Grantmaking OS` — grantmaking operating system / project source of truth
 - `Study Key Decision Makers` — current power/actor-map research source of truth when working on the AI Safety power map
 
+For Power Studies, Power Seeking Human (PSH), or its Culture and media case study, read [the PSH brief](docs/POWER_SEEKING_HUMAN.md). It links to the working notes and distinguishes research proposals from the current Universe map.
+
 Do not copy entire Notion strategy notes into this repository. Keep GitHub concise and implementation-relevant.
 
 When a material product/technical decision changes implementation context, update the relevant GitHub doc in the same work session rather than waiting for the user to repeatedly request documentation. Do not turn GitHub into a transcript archive.
