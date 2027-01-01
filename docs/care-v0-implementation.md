@@ -46,6 +46,10 @@ He liked all three earlier variations (Reading room, Glasshouse and After the le
 
 The user picked the soft Observatory illustration as the reference for a gray suit. Keep the chestnut waves, cobalt ribbon, round glasses and blue cheek accent consistent for comparison. Silver mist keeps the powder-blue knitted vest. Dove gray pairs checked tailoring with a rose tie and tuning-fork pin. Graphite eclipse pairs charcoal double-breasted tailoring with a black velvet bow and Saturn pin. These are exploratory variations. No favorite shade or purchase has been confirmed.
 
+### [Cobalt details](https://vaigotakuthescientist.github.io/eshkere/care/gallery/#blue)
+
+Use clearly blue eyes in future portraits. Earlier illustrations got the eye color wrong. Keep the glasses transparent enough to see the irises. In Prism, charcoal herringbone frames a baby-blue knit and a low ribbon. On repeat translates the look to a cream zip cardigan, two blue clips and loose waves for everyday wear. Aurora prince revisits the Chinese prince hairstyle with a silver hairpin and long ribbons. Treat these as experiments.
+
 ## Decisions for review
 
 - **When should completion roll over?** The brief leaves timing and scheduling open. In this version, people uncheck steps or clear a cadence when they want to start again. There is no automatic day boundary.
