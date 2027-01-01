@@ -15,7 +15,7 @@ const studies = [
 ---
 <section id="hair-scientist" data-look aria-labelledby="scientist-title">
   <h3 id="scientist-title" tabindex="-1">Vaigotaku the Scientist</h3>
-  <p>Soft waves, a vintage suit and one electric-blue line beneath the glasses. The idea is to look sweet enough for an anime and serious enough to give a physics lecture.</p>
+  <p>Classic tailoring with a touch of anime. Try soft waves and one playful detail with a favourite zip hoodie today. The suit can wait.</p>
   <div class="studies">
     {studies.map(({ key, title, alt, note }) =>
       <figure>
@@ -28,10 +28,33 @@ const studies = [
   </div>
   <small>AI fashion studies · Tap a sketch for the full image. Use your own proportions for the trouser length.</small>
   <a class="gallery-link" href={url('/care/gallery/')}>Style gallery · Scientist &amp; Shelby →</a>
-  <h4>Try it before buying a suit</h4>
-  <p>Start with a shirt and the widest trousers you already have. Try a cobalt ribbon with your natural waves. Take one photo with the hair loose and one with the top half tied back. Compare the shape around the glasses and cheekbones.</p>
-  <p>For more lift, try the <a data-task href="#hair-curtains">curtain fringe</a>. For a softer outline, borrow the <a data-task href="#hair-hold">waves from the Юечка look</a>.</p>
-  <details>
+  <h4>Start with what feels good</h4>
+  <p>Choose soft T-shirts and relaxed zip hoodies first. Try a light tee under an open hoodie with wide trousers. Next time, swap just the tee for a collared shirt and let the collar peek out.</p>
+  <p><strong>Hair.</strong> Leave a wave loose on each cheek. Slide a small silver clip above one ear or tie a thin ribbon over a soft hair tie in a <a data-task href="#hair-half-up">half-up style</a>. Check the side view with the hood down.</p>
+  <fieldset id="hair-accent">
+    <legend>One accent nail · Left hand</legend>
+    <div class="nails" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="swatches">
+      {['Black', 'Cobalt', 'Burgundy', 'Natural'].map((name, i) => (
+        <label><input type="radio" name="pinky-colour" value={name} checked={i === 0} />{name}</label>
+      ))}
+    </div>
+    <small>Preview only. Try ordinary polish on the little finger and leave the other nine bare. <a data-task href="#nails-periodic">Nail care →</a></small>
+  </fieldset>
+  <details class="thrift">
+    <summary>Second-hand finds · Swedish search terms</summary>
+    <p>Start a shortlist now. Before spending, pick one piece you can wear with at least two outfits you already like. A full suit can wait until after summer work.</p>
+    <ul>
+      <li><b lang="sv">Oxfordskjorta</b> · Try pale blue under a zip hoodie.</li>
+      <li><b lang="sv">Stickad väst</b> · Layer a knit vest over a plain tee.</li>
+      <li><b lang="sv">Vida kostymbyxor med frontveck</b> · Look for room at the thigh and a comfortable waistband. Compare flat measurements with trousers that fit.</li>
+      <li><b lang="sv">Tweedkavaj / ullkavaj</b> · Try the shoulders and sleeve length over your usual layers. Check the lining and cuffs.</li>
+    </ul>
+    <p>Include delivery and alterations in your limit. For small details, search <span lang="sv">hårspänne, satinband, brosch</span>. Try one at a time.</p>
+  </details>
+  <details class="original-idea">
     <summary>¹ Original idea · RU</summary>
     <blockquote lang="ru">Мне сильно хочется сделать какой-то милый-класический-нео образ, мб немного прям киберпанк с какой то синей полоской на лице и другими киберпанк детали. Под классическим я имею ввиду костюмы как у героев которых играл Киллиан Мерфи - Томас Шелби и опенгеймер, но какие-то более милые в плане посадки. Очки какие-то миловатые, такие полупрозрачные серые, но может и чета необычное киберпанковых цветов ярко выделяющиеся. Ну и моя вот эта фульв прическа длинная но с аккуратным объемом, аккуратно уложено, все равно немного потрепано. Типо мб какие-то ленты в киберпанк в волосах хз. Это типо классика+аниме, и я учёный йоу. Супер миленько и при этом серьезно типо и я учёный как мои кумиры типо йоу. Это как будто очень классное сочетание которое я никогда не видел к тому же. Чё дум? Из проблем, пока мне это не по бюджету, но мб после летних работ накопится йоу.</blockquote>
   </details>
@@ -47,6 +70,23 @@ const studies = [
   img { width: 100%; height: auto; display: block; border-radius: .6rem; }
   small, details { color: var(--ink-soft); font-size: .83rem; }
   .gallery-link { display: flex; align-items: center; width: fit-content; min-height: 44px; font-size: .9rem; }
+  fieldset { margin: 1.4rem 0 1rem; padding: .8rem 1rem; border: 1px solid var(--care-line); border-radius: .6rem; min-width: 0; }
+  legend { padding-inline: .35rem; font-weight: 600; }
+  .nails { display: flex; gap: .75rem; align-items: center; justify-content: center; padding: .5rem 0; }
+  .nails i { background: #e6b9b2; width: 1.45rem; height: 1.8rem; border-radius: 45% 45% 48% 48%; border: 1px solid #fff5; box-shadow: inset 3px 1px 3px #ffffff42; }
+  .nails i:first-child { width: 1.12rem; height: 1.4rem; margin-top: 1.15rem; }
+  .nails i:nth-child(3) { margin-bottom: .65rem; }
+  .nails i:last-child { width: 1.76rem; height: 1.98rem; margin-top: 1.65rem; transform: rotate(20deg); }
+  fieldset:has([value="Black"]:checked) i:first-child { background: #0c0b10; }
+  fieldset:has([value="Cobalt"]:checked) i:first-child { background: #2154f3; }
+  fieldset:has([value="Burgundy"]:checked) i:first-child { background: #841f40; }
+  .swatches { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 1rem; font-size: .9rem; }
+  .swatches label { display: flex; align-items: center; min-height: 44px; cursor: pointer; gap: .36rem; }
+  .swatches input { accent-color: #b6d1ff; }
+  .thrift { font-size: .97rem; padding-bottom: .6rem; }
+  .thrift summary { color: #b6d1ff; }
+  .thrift ul { padding-left: 1.2rem; }
+  .thrift li { margin-block: .6rem; }
   details { margin-top: 1rem; border-top: 1px solid var(--care-line); }
   summary { cursor: pointer; padding: .8rem 0; }
   blockquote { margin: 0; padding-inline-start: .9rem; border-inline-start: 2px solid #819ce4; line-height: 1.65; }

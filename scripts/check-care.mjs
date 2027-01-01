@@ -72,7 +72,11 @@ try {
   const scientist = hair.locator('#hair-scientist');
   assert.equal(await scientist.locator('figure').count(), 2);
   assert.equal(await scientist.locator('blockquote').isVisible(), false);
-  await scientist.locator('summary').click();
+  await scientist.getByLabel('Cobalt', { exact: true }).check();
+  assert.equal(await scientist.locator('.nails i').first().evaluate(nail => getComputedStyle(nail).backgroundColor), 'rgb(33, 84, 243)');
+  await scientist.locator('.thrift summary').click();
+  assert.ok(await scientist.getByText('Oxfordskjorta', { exact: true }).isVisible());
+  await scientist.locator('.original-idea summary').click();
   assert.ok(await scientist.locator('blockquote').isVisible());
   await looks.getByText('Ponytail').click();
   const references = hair.locator('#hair-style img:not(.tail-grid img)');

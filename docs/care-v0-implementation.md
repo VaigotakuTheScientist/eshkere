@@ -33,6 +33,15 @@ Keep the gallery on its own page with a single quiet link in Scientist. It colle
 
 The gallery uses lightweight WebP previews and links to original PNG files. Keep the two existing illustrated originals in their current paths. Add future looks to the appropriate group in [gallery.astro](../src/pages/care/gallery.astro).
 
+### Everyday clothes first · 1 January 2027
+
+He liked all three earlier variations (Reading room, Glasshouse and After the lecture). The guiding idea is **classic + anime**. Colour, era and level of formality can vary. Cyberpunk touches, the scientist theme and a blue cheek line are optional.
+
+- Current priority is a few soft, comfortable, cute, understated everyday T-shirts and zip hoodies. He may browse second-hand for tailored pieces later, possibly after summer work. No shopping deadline, fixed budget or monitoring schedule was set.
+- He is considering a simple signature manicure. Try the left little fingernail in black with the other nine neat and natural. The hand is a working interpretation of his example. This is an idea to test, not a confirmed habit. [Preview colours](https://vaigotakuthescientist.github.io/eshkere/care/#hair-accent) and see [Nails](https://vaigotakuthescientist.github.io/eshkere/care/#nails-periodic).
+- Start with one change at a time, such as a pair of small silver slides at one temple, one ribbon over a soft hair tie or an accent nail. Compare with the same everyday outfit. When browsing, use the fit of the brown pinstriped Weekday Nate trousers he tried as a reference. Check measurements and the full cost before buying.
+- [Three new studies](https://vaigotakuthescientist.github.io/eshkere/care/gallery/#classics) explore an everyday zip hoodie, a plum waistcoat for evening and a rolled-sleeve shirt for studying. These are ideas to compare. The user has not selected or bought an outfit.
+
 ## Decisions for review
 
 - **When should completion roll over?** The brief leaves timing and scheduling open. In this version, people uncheck steps or clear a cadence when they want to start again. There is no automatic day boundary.
