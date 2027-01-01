@@ -26,6 +26,7 @@ const stepLabel: Record<Step['kind'], string> = {
     {cadences.map(c => <a data-task href={'#' + id + '-' + c}>{cadenceLabel[c]}</a>)}
     {id === 'hair' && <a data-task href="#hair-style">Style photos</a>}
     <a data-task href={'#' + id + '-kit'}>Supplies</a>
+    {id === 'hair' && <a data-task href="#hair-hold">Frizz &amp; hold · Юечка</a>}
   </nav>
   <div class="care-layout">
     <div class="care-map">

@@ -217,6 +217,7 @@ body:has([data-care]) .site-header:not(.menu-open) { background: var(--space-bla
   .care-home, .care-health { font-size: .8rem; }
   .care-modules, .care-switch { display: grid; grid-template-columns: repeat(3, 1fr); }
   .care-modules { grid-template-columns: repeat(4, 1fr); }
+  .care-switch a[href="#hair-hold"] { grid-column: 1 / -1; }
   .care-modules a, .care-switch a { font-size: .86rem; padding: .3rem .15rem; line-height: 1.2; }
   .care-step { gap: .2rem; }
   .care-steps { padding-inline: .2rem .85rem; }

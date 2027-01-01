@@ -8,6 +8,16 @@ Hair, Nails and Face use the same four cadence lanes. Source order drives the se
 
 The content model holds stable module, cadence, step, supply and experiment IDs. A step's supply IDs refer to that module's inventory. Astro renders all three modules and native disclosures in HTML. JavaScript adds active-module navigation with shareable fragments, completion controls and inventory status. Without JavaScript, module links jump to readable maps and templates.
 
+## Hair continuity · 2027-01-01
+
+Use [Hair](https://vaigotakuthescientist.github.io/eshkere/care/#hair) for the daily routine and [Frizz & hold](https://vaigotakuthescientist.github.io/eshkere/care/#hair-hold) for styling, troubleshooting and the Swedish salon request. This is a public reference. Keep original screenshots and personal trial photos out of new commits unless requested.
+
+- **Observed / reported, 25–28 December.** Light, long waves with stronger curls underneath. The crown and temples show more flyaways while the lower curls can already look defined. He detangles with conditioner and already avoids dry brushing. Flyaways alone do not establish damage. Preserve volume at the roots.
+- **Preference, 1 January.** Adapt Юечка’s silhouette to his own waves. Of the five new screenshots, the third shows the airy, separated fringe and the fourth shows the overall outline. Keep the crown rounded, sweep out around the cheekbones, narrow at the neck and taper the ends gently. Preserve enough length for one low ponytail and the Chinese Prince half-up style. Allow for shrinkage, especially at the fringe. Show the Swedish text with the reference at the salon.
+- **Options discussed.** Natural waves for everyday wear. For occasional closer styling, start with a round brush on the front pieces. A flat iron or a styled wig was a possibility he asked about. No purchase or regular straightening plan was agreed.
+- **Routine.** One towel at the gym, gentle blotting, then style at home after the five-minute walk. Mousse, heat protectant and a diffuser have come up before. Verify product labels if exact hold or application matters. Clips, gel, flexible spray and satin accessories are options, with ownership unconfirmed.
+- **Open question.** What loses shape first and when? Start with a little mousse at the fringe and on the outer waves. Change one thing at a time. Try gel on damp sections if the waves unravel, or flexible spray on the dry fringe if only the lift drops. Compare right after drying, after four hours and the next morning. No results reported yet.
+
 ## Decisions for review
 
 - **When should completion roll over?** The brief leaves timing and scheduling open. In this version, people uncheck steps or clear a cadence when they want to start again. There is no automatic day boundary.

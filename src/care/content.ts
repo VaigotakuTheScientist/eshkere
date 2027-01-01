@@ -8,6 +8,7 @@ const hairInventory = [
   { id: 'leave-in', title: 'Light leave-in conditioner', kind: 'Product' },
   { id: 'mousse', title: 'Lightweight mousse', kind: 'Product' },
   { id: 'clips', title: 'Small root clips', kind: 'Equipment' },
+  { id: 'heat-protectant', title: 'Heat protectant', kind: 'Product' },
   { id: 'diffuser', title: 'Hair dryer with diffuser', kind: 'Equipment' },
   { id: 'spray', title: 'Flexible-hold hairspray', kind: 'Product' },
   { id: 'gel', title: 'Curl gel', kind: 'Product' },
@@ -23,7 +24,7 @@ const hairInventory = [
 const hair = {
   id: 'hair',
   title: 'Hair',
-  subtitle: 'Keep long curls airy at the crown and temples, lift the fringe and gather the length loosely at the back.',
+  subtitle: 'Keep the crown airy, frame the cheekbones with soft waves and leave enough length for one loose ponytail.',
   inventory: hairInventory,
   routines: [
     {
@@ -36,7 +37,7 @@ const hair = {
         },
         {
           id: 'refresh', title: 'Refresh the shape', kind: 'optional',
-          action: 'Mist just the flattened curls. Wind a front curl around a finger, then release it. For a flat fringe, dampen the roots and try the clips below.',
+          action: 'For frizz at the crown or temples, dampen your palms and smooth just the loose strands back into their waves. Leave the defined curls underneath alone. For a flat fringe, try the clips below.',
           why: 'Try this if you prefer a tidier shape between washes. How well it works depends on your texture.',
           basis: 'preference',
         },
@@ -87,21 +88,21 @@ const hair = {
         },
         {
           id: 'blot', title: 'Squeeze out excess water', kind: 'core',
-          action: 'Press the lengths gently in a soft towel or T-shirt. Leave the curls damp for styling.',
+          action: 'Gently squeeze the lengths in a soft towel or T-shirt. One clean towel is fine. After the gym, dampen any sections that dried on the walk home before styling.',
           why: 'Blotting avoids rough rubbing and keeps the curls together.',
           basis: 'guidance', source: 'hair', supplies: ['towel'],
         },
         {
-          id: 'style-curls', title: 'Scrunch in mousse', kind: 'optional',
-          action: 'If the ends feel dry, first smooth a little leave-in over them. Start with a walnut-sized puff of mousse. Dab a little at the fringe roots, then cup the ends and squeeze upward toward the scalp.',
-          why: 'Mousse gives light hold. Try less if curls fall flat or a little gel on damp curls for stronger definition.',
+          id: 'style-curls', title: 'Choose where to apply mousse', kind: 'optional',
+          action: 'For loose waves, dab a little mousse at the damp fringe roots. Glide what is left over the outer waves at the temples. For tighter curls, cup the ends and gently squeeze up.',
+          why: 'Mousse can help the lifted fringe hold its shape. If the ends feel dry, try a little leave-in there. If waves unravel later, test a thin layer of gel on just those strands next time.',
           basis: 'preference', supplies: ['leave-in', 'mousse', 'gel'],
         },
         {
           id: 'dry', title: 'Dry gently', kind: 'core',
-          action: 'For lift, clip the fringe roots now. Air-dry or diffuse on low heat and low speed. Let curls dry fully before separating them with your fingers.',
+          action: 'Clip the fringe roots for lift. Air-dry or use heat protectant as directed and diffuse on low heat and speed. Wait until the roots and inner layers are dry before releasing the clips and separating waves.',
           why: 'Lower heat helps limit damage. A gentle airflow helps keep curls together.',
-          basis: 'guidance', source: 'hair', supplies: ['diffuser', 'clips'],
+          basis: 'guidance', source: 'hair', supplies: ['diffuser', 'clips', 'heat-protectant'],
         },
       ],
     },
