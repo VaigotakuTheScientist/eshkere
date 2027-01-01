@@ -4,6 +4,13 @@ import { url } from '../../lib/url';
 
 const sets = [
   {
+    id: 'gray', title: 'Three shades of gray', items: [
+      ['gray-silver', 'Silver mist', 'Pearl-gray pinstripes over the observatory look’s blue cable knit, with a shooting-star brooch.', 'wide'],
+      ['gray-dove', 'Dove gray', 'A checked waistcoat and matching trousers with a rose tie and a silver tuning fork by the piano.', 'wide'],
+      ['gray-graphite', 'Graphite eclipse', 'A charcoal double-breasted suit with a velvet bow, a Saturn pin and a crescent hair clip.', 'wide'],
+    ],
+  },
+  {
     id: 'classics', title: 'Classic × anime', items: [
       ['campus', 'Between classes', 'A soft blue zip hoodie over a white tee, brown pleated trousers, silver hair slides and one black nail.'],
       ['nocturne', 'Nocturne', 'An illustrated plum waistcoat, full ivory sleeves and a low ribbon with a silver crescent.', 'wide'],
@@ -125,6 +132,7 @@ const asset = (key: string) => url('/care/' + (key.startsWith('scientist-') ? 'h
   h2 { margin-bottom: 1.1rem; font-size: clamp(1.55rem, 3vw, 2.1rem); }
   h2 span { color: var(--peach); font: 500 .9rem var(--font-body); margin-right: .55rem; }
   .grid { display: grid; grid-template-columns: 1fr 2.25fr 1fr; gap: clamp(.65rem, 1.6vw, 1.3rem); }
+  #gray .grid { grid-template-columns: repeat(3, 1fr); }
   #sketches .grid { grid-template-columns: 2.25fr 2.25fr 1fr; }
   #shelby .grid { grid-template-columns: repeat(6, 1fr); }
   .photo { min-width: 0; color: var(--ink-soft); text-decoration: none; font-size: .95rem; }
@@ -138,6 +146,7 @@ const asset = (key: string) => url('/care/' + (key.startsWith('scientist-') ? 'h
   .bar { flex-wrap: nowrap; min-height: 3.5rem; }
   .bar button { border: 1px solid var(--line-strong); min-width: 44px; background: var(--indigo-panel); border-radius: 50%; justify-content: center; cursor: pointer; font-size: 1.15rem; }
   @media (max-width: 53rem) {
+    #gray .grid { grid-template-columns: 1fr; }
     #shelby .grid { grid-template-columns: repeat(3, 1fr); }
     #sketches .grid { grid-template-columns: 1fr 1fr; }
     #sketches .wide { grid-column: 1; }

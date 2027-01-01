@@ -42,6 +42,10 @@ He liked all three earlier variations (Reading room, Glasshouse and After the le
 - Start with one change at a time, such as a pair of small silver slides at one temple, one ribbon over a soft hair tie or an accent nail. Compare with the same everyday outfit. When browsing, use the fit of the brown pinstriped Weekday Nate trousers he tried as a reference. Check measurements and the full cost before buying.
 - [Three new studies](https://vaigotakuthescientist.github.io/eshkere/care/gallery/#classics) explore an everyday zip hoodie, a plum waistcoat for evening and a rolled-sleeve shirt for studying. These are ideas to compare. The user has not selected or bought an outfit.
 
+### [Gray suit studies](https://vaigotakuthescientist.github.io/eshkere/care/gallery/#gray)
+
+The user picked the soft Observatory illustration as the reference for a gray suit. Keep the chestnut waves, cobalt ribbon, round glasses and blue cheek accent consistent for comparison. Silver mist keeps the powder-blue knitted vest. Dove gray pairs checked tailoring with a rose tie and tuning-fork pin. Graphite eclipse pairs charcoal double-breasted tailoring with a black velvet bow and Saturn pin. These are exploratory variations. No favorite shade or purchase has been confirmed.
+
 ## Decisions for review
 
 - **When should completion roll over?** The brief leaves timing and scheduling open. In this version, people uncheck steps or clear a cadence when they want to start again. There is no automatic day boundary.
