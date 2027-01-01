@@ -1,5 +1,6 @@
 ---
 import { url } from '../../lib/url';
+import Scientist from './Scientist.astro';
 const views = [
   [3, 'Front', 'Leave the spirals beside the cheeks free.'],
   [6, 'Profile', 'Keep some lift above the ears and at the temples.'],
@@ -16,6 +17,7 @@ const looks = [
   ['hair-half-up', 'Half-up'],
   ['hair-curtains', 'Fringe'],
   ['hair-royal', 'Royal'],
+  ['hair-scientist', 'Scientist'],
   ['hair-plan', 'Plan'],
 ] as const;
 const references = {
@@ -207,11 +209,14 @@ const references = {
     </details>
   </section>
 
+  <Scientist />
+
   <section id="hair-plan" data-look aria-labelledby="plan-heading">
     <h3 id="plan-heading" tabindex="-1">From long waves to shorter cuts</h3>
     <p>Try several looks at each length. These references can change as you find out what works with your waves.</p>
 
     <h4>Long hair · Try these before cutting</h4>
+    <p><a data-task href="#hair-scientist">Vaigotaku the Scientist</a> · Compare loose waves and a cobalt bow with vintage tailoring.</p>
     <p><strong>Chinese Prince.</strong> Try <a data-task href="#hair-ponytail">one loose ponytail</a> and a <a data-task href="#hair-royal">half-up crown</a> while the length is still there. Keep a curl free at each cheek.</p>
     <p><strong lang="ru">Юечка.</strong> Try the airy fringe and rounded crown with your natural waves. If you add layers, check that you can still gather the length at the back.</p>
     <a data-task href="#hair-hold">Styling steps and Swedish salon wording →</a>
@@ -252,7 +257,7 @@ const references = {
   li::marker { color: var(--care-accent); font-weight: bold; }
   .tail-guide section + section:not([hidden]) { margin-top: 1rem; }
   @media (max-width: 600px) {
-    [data-look-nav] { gap: .15rem; font-size: .84rem; }
+    [data-look-nav] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .15rem; font-size: .84rem; }
     [data-look-nav] a { flex: auto; white-space: nowrap; }
     .fringe, .pair, .pin-detail { grid-template-columns: 1fr; }
     .fringe figure, .royal figure:last-child, .pair > a:first-child, .comparison figure:first-child { width: 74%; margin-inline: auto; }

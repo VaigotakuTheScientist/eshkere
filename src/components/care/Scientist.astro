@@ -1,0 +1,51 @@
+---
+import { url } from '../../lib/url';
+const studies = [
+  {
+    key: 'soft', title: 'The observatory',
+    alt: 'A young scientist in brown pinstripes and a pale blue knitted waistcoat. A cobalt bow and a silver star sit among his curls.',
+    note: 'For a softer silhouette, try rounded shoulders, a blue knit waistcoat and roomy pleated trousers. Tie a slim satin bow just behind one ear and let the ends fall through the curls.',
+  },
+  {
+    key: 'cobalt', title: 'The lecture hall',
+    alt: 'A fitted waistcoat under an open pinstriped jacket, long loose waves, translucent grey glasses and a broken blue line on one cheek.',
+    note: 'For a sharper look, button the matching waistcoat under an open jacket. Repeat the blue cheek line on the glasses and tie bar. Leave a curl loose on each side.',
+  },
+];
+---
+<section id="hair-scientist" data-look aria-labelledby="scientist-title">
+  <h3 id="scientist-title" tabindex="-1">Vaigotaku the Scientist</h3>
+  <p>Soft waves, a vintage suit and one electric-blue line beneath the glasses. The idea is to look sweet enough for an anime and serious enough to give a physics lecture.</p>
+  <div class="studies">
+    {studies.map(({ key, title, alt, note }) =>
+      <figure>
+        <a href={url('/care/hair/scientist-' + key + '.png')} aria-label={'Open original PNG · ' + title}>
+          <img width="1536" height="1024" loading="lazy" src={url('/care/hair/scientist-' + key + '.webp')} alt={alt} />
+        </a>
+        <figcaption><h4>{title}</h4><p>{note}</p></figcaption>
+      </figure>
+    )}
+  </div>
+  <small>AI fashion studies · Tap a sketch for the full image. Use your own proportions for the trouser length.</small>
+  <h4>Try it before buying a suit</h4>
+  <p>Start with a shirt and the widest trousers you already have. Try a cobalt ribbon with your natural waves. Take one photo with the hair loose and one with the top half tied back. Compare the shape around the glasses and cheekbones.</p>
+  <p>For more lift, try the <a data-task href="#hair-curtains">curtain fringe</a>. For a softer outline, borrow the <a data-task href="#hair-hold">waves from the Юечка look</a>.</p>
+  <details>
+    <summary>¹ Original idea · RU</summary>
+    <blockquote lang="ru">Мне сильно хочется сделать какой-то милый-класический-нео образ, мб немного прям киберпанк с какой то синей полоской на лице и другими киберпанк детали. Под классическим я имею ввиду костюмы как у героев которых играл Киллиан Мерфи - Томас Шелби и опенгеймер, но какие-то более милые в плане посадки. Очки какие-то миловатые, такие полупрозрачные серые, но может и чета необычное киберпанковых цветов ярко выделяющиеся. Ну и моя вот эта фульв прическа длинная но с аккуратным объемом, аккуратно уложено, все равно немного потрепано. Типо мб какие-то ленты в киберпанк в волосах хз. Это типо классика+аниме, и я учёный йоу. Супер миленько и при этом серьезно типо и я учёный как мои кумиры типо йоу. Это как будто очень классное сочетание которое я никогда не видел к тому же. Чё дум? Из проблем, пока мне это не по бюджету, но мб после летних работ накопится йоу.</blockquote>
+  </details>
+</section>
+<style>
+  h3 { font-size: clamp(1.55rem,4vw,2rem); }
+  h4 { margin: 1rem 0 .35rem; font: 600 1.08rem var(--font-body); }
+  p { color: var(--ink-soft); margin-top: .5rem; }
+  .studies { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 1rem; margin-block: 1.25rem .75rem; }
+  figure { margin: 0; }
+  figure a { display: block; }
+  figure h4 { color: #b6d1ff; margin-top: .7rem; }
+  img { width: 100%; height: auto; display: block; border-radius: .6rem; }
+  small, details { color: var(--ink-soft); font-size: .83rem; }
+  details { margin-top: 1rem; border-top: 1px solid var(--care-line); }
+  summary { cursor: pointer; padding: .8rem 0; }
+  blockquote { margin: 0; padding-inline-start: .9rem; border-inline-start: 2px solid #819ce4; line-height: 1.65; }
+</style>

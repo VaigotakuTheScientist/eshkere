@@ -19,6 +19,14 @@ Use [Hair](https://vaigotakuthescientist.github.io/eshkere/care/#hair) for the d
 - **Routine.** One towel at the gym, gentle blotting, then style at home after the five-minute walk. Mousse, heat protectant and a diffuser have come up before. Verify product labels if exact hold or application matters. Clips, gel, flexible spray and satin accessories are options, with ownership unconfirmed.
 - **Open question.** What loses shape first and when? Start with a little mousse at the fringe and on the outer waves. Change one thing at a time. Try gel on damp sections if the waves unravel, or flexible spray on the dry fringe if only the lift drops. Compare right after drying, after four hours and the next morning. No results reported yet.
 
+### [Vaigotaku the Scientist](https://vaigotakuthescientist.github.io/eshkere/care/#hair-scientist) · 1 January 2027
+
+The user wants a sweet, serious young scientist look. Start with the suits Cillian Murphy wore as Thomas Shelby and Oppenheimer, soften the fit and add anime styling with a restrained cyberpunk accent. Keep long, deliberately tousled waves with controlled lift, translucent smoke-grey or brightly coloured frames, a blue stripe under one eye and optional ribbon. A full suit may have to wait until after summer work. Try the styling first.
+
+The [first study](../public/care/hair/scientist-cobalt.png) is a look he would wear. He found it cooler than his original idea and the illustrated legs longer than his own. The [softer study](../public/care/hair/scientist-soft.png) explores a bow and a knitted waistcoat. Both are illustrations. The original Russian wording is preserved verbatim in a collapsed footnote in [Scientist.astro](../src/components/care/Scientist.astro).
+
+For a separate Shelby cosplay, keep his own long curls with the cap and three-piece suit. A short cut was never the goal of that request. Keep the Юечка reference and a tentative result on his own texture distinct.
+
 ## Decisions for review
 
 - **When should completion roll over?** The brief leaves timing and scheduling open. In this version, people uncheck steps or clear a cadence when they want to start again. There is no automatic day boundary.

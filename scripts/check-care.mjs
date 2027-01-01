@@ -67,8 +67,16 @@ try {
   await looks.getByText('Ponytail').click();
   await hair.getByText('Six more angles').click();
   assert.equal(await hair.locator('.tail-grid img:visible').count(), 9);
+  await looks.getByText('Scientist', { exact: true }).click();
+  await page.waitForURL(careUrl + '#hair-scientist');
+  const scientist = hair.locator('#hair-scientist');
+  assert.equal(await scientist.locator('figure').count(), 2);
+  assert.equal(await scientist.locator('blockquote').isVisible(), false);
+  await scientist.locator('summary').click();
+  assert.ok(await scientist.locator('blockquote').isVisible());
+  await looks.getByText('Ponytail').click();
   const references = hair.locator('#hair-style img:not(.tail-grid img)');
-  assert.equal(await references.count(), 8);
+  assert.equal(await references.count(), 10);
   await references.evaluateAll(images => Promise.all(images.map(img => {
     img.loading = 'eager';
     return img.decode();
