@@ -16,6 +16,7 @@ const looks = [
   ['hair-half-up', 'Half-up'],
   ['hair-curtains', 'Fringe'],
   ['hair-royal', 'Royal'],
+  ['hair-plan', 'Plan'],
 ] as const;
 const references = {
   curtains: [692, 1230, 'Lifted curtain fringe sweeping past the brows and curling back in at the cheeks, with a silver star clip'],
@@ -206,6 +207,22 @@ const references = {
     </details>
   </section>
 
+  <section id="hair-plan" data-look aria-labelledby="plan-heading">
+    <h3 id="plan-heading" tabindex="-1">From long waves to shorter cuts</h3>
+    <p>Try several looks at each length. These references can change as you find out what works with your waves.</p>
+
+    <h4>Long hair · Try these before cutting</h4>
+    <p><strong>Chinese Prince.</strong> Try <a data-task href="#hair-ponytail">one loose ponytail</a> and a <a data-task href="#hair-royal">half-up crown</a> while the length is still there. Keep a curl free at each cheek.</p>
+    <p><strong lang="ru">Юечка.</strong> Try the airy fringe and rounded crown with your natural waves. If you add layers, check that you can still gather the length at the back.</p>
+    <a data-task href="#hair-hold">Styling steps and Swedish salon wording →</a>
+
+    <h4>Mid-length · Two looks to try</h4>
+    <p><strong lang="ru">Тёмный Принц</strong> and <strong lang="ru">Влад</strong> look roughly the same length to you. Once you have photos of Vlad, compare the fringe, temples and nape. Try the version that needs more length in those areas first.</p>
+
+    <h4>Short hair · One possibility</h4>
+    <p><strong>MACAN</strong> is a reference for a shorter cut. Leave room for other styles along the way and stay at any length you like.</p>
+  </section>
+
   <footer>
     <a data-task href="#hair-morning">← Morning routine</a>
     <a data-task href="#hair-kit">Hair supplies →</a>
@@ -213,7 +230,7 @@ const references = {
 </div>
 
 <style>
-  [data-look-nav] { display: flex; gap: .4rem; scroll-margin-top: 6rem; border-bottom: 1px solid var(--care-line); margin-bottom: 1rem; }
+  [data-look-nav] { display: flex; flex-wrap: wrap; gap: .4rem; scroll-margin-top: 6rem; border-bottom: 1px solid var(--care-line); margin-bottom: 1rem; }
   [data-look-nav] a { flex: 1; text-align: center; padding: .7rem .2rem; text-decoration: none; font-weight: 600; color: var(--ink-soft); border-bottom: 3px solid transparent; }
   [data-look-nav] a[aria-current], [data-look-nav] a:hover { color: var(--care-accent); border-color: currentColor; }
   h3 { font-size: clamp(1.55rem, 4vw, 2rem); }
