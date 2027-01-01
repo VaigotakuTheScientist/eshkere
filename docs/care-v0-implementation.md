@@ -27,6 +27,12 @@ The [first study](../public/care/hair/scientist-cobalt.png) is a look he would w
 
 For a separate Shelby cosplay, keep his own long curls with the cap and three-piece suit. A short cut was never the goal of that request. Keep the Юечка reference and a tentative result on his own texture distinct.
 
+### [Style gallery](https://vaigotakuthescientist.github.io/eshkere/care/gallery/)
+
+Keep the gallery on its own page with a single quiet link in Scientist. It collects the generated looks from this series, including the initial short-haired Shelby costume study and the two Юечка portraits. The short-haired version is costume reference only. The new scientist variations explore burgundy velvet and tweed, cream and sage tailoring, and midnight pinstripes. They are proposals. The user has not selected a favourite or committed to a purchase.
+
+The gallery uses lightweight WebP previews and links to original PNG files. Keep the two existing illustrated originals in their current paths. Add future looks to the appropriate group in [gallery.astro](../src/pages/care/gallery.astro).
+
 ## Decisions for review
 
 - **When should completion roll over?** The brief leaves timing and scheduling open. In this version, people uncheck steps or clear a cadence when they want to start again. There is no automatic day boundary.
