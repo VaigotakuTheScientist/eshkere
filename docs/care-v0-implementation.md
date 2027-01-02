@@ -56,6 +56,8 @@ Use clearly blue eyes in future portraits. Earlier illustrations got the eye col
 
 For future full-body illustrations, use his stated height of 182 cm as a guide and keep leg length natural. Winter tram and Lunar lab show the entire outfit from a level viewpoint. These are stylized interpretations. Exact body proportions cannot be inferred from height alone.
 
+Three more full-length looks explore different settings. Paper crane pairs a zip hoodie with pleated trousers for everyday wear. Kinetic repeats the burgundy of the knitted vest in the hair ribbon. Night signal brings the cobalt trim and the musician persona into a recording studio. These are styling ideas to compare.
+
 ## Decisions for review
 
 - **When should completion roll over?** The brief leaves timing and scheduling open. In this version, people uncheck steps or clear a cadence when they want to start again. There is no automatic day boundary.
