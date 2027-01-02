@@ -216,10 +216,32 @@ const references = {
     <p>Try several looks at each length. These references can change as you find out what works with your waves.</p>
 
     <h4>Long hair · Try these before cutting</h4>
+    <div class="cut-reference">
+      <p><strong>Long waves with a soft fringe.</strong> Grow the length toward the chest. Let the waves fall close to the sides, with a little lift at the crown and a few wispy strands across the brows. Keep enough length for a low ponytail.</p>
+      <p>One cut, three ways to wear it. Tap an illustration for the full look.</p>
+      <div class="tail-grid">
+        {[
+          ['paper-crane', 'Paper crane', 'Two silver clips at the temple'],
+          ['kinetic', 'Kinetic', 'Low ponytail with a burgundy ribbon'],
+          ['night-signal', 'Night signal', 'Blue ribbon with loose waves over one shoulder'],
+        ].map(([key, title, caption]) => (
+          <figure>
+            <a href={url('/care/gallery/' + key + '.png')}>
+              <img loading="lazy" src={url('/care/gallery/' + key + '.webp')} width="700" height="1050" alt={title + ' · ' + caption} />
+            </a>
+            <figcaption><strong>{title}</strong>{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <details>
+        <summary>Show the hairdresser · Svenska</summary>
+        <p lang="sv">Jag håller på att spara ut håret till bröstet. Jag vill behålla längden och tyngden så att vågorna faller nära ansiktet, med lite lyft på hjässan och mindre volym på sidorna. Jag vill ha en luftig lugg som når ögonbrynen när håret är torrt. Jag vill fortfarande kunna samla håret i en låg hästsvans.</p>
+      </details>
+    </div>
     <p><a data-task href="#hair-scientist">Vaigotaku the Scientist</a> · Compare loose waves and a cobalt bow with vintage tailoring.</p>
     <p><strong>Chinese Prince.</strong> Try <a data-task href="#hair-ponytail">one loose ponytail</a> and a <a data-task href="#hair-royal">half-up crown</a> while the length is still there. Keep a curl free at each cheek.</p>
     <p><strong lang="ru">Юечка.</strong> Try the airy fringe and rounded crown with your natural waves. If you add layers, check that you can still gather the length at the back.</p>
-    <a data-task href="#hair-hold">Styling steps and Swedish salon wording →</a>
+    <a data-task href="#hair-hold">Styling and salon wording for Юечка →</a>
 
     <h4>Mid-length · Two looks to try</h4>
     <p><strong lang="ru">Тёмный Принц</strong> and <strong lang="ru">Влад</strong> look roughly the same length to you. Once you have photos of Vlad, compare the fringe, temples and nape. Try the version that needs more length in those areas first.</p>
@@ -273,6 +295,9 @@ const references = {
   .tail-guide details img { aspect-ratio: 4/5; }
   .tail-grid figcaption { margin-top: .45rem; font-size: .9rem; }
   .tail-grid strong { display: block; }
+  .cut-reference { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--care-line); }
+  .cut-reference .tail-grid a { overflow: hidden; border-radius: .6rem; }
+  .cut-reference .tail-grid img { aspect-ratio: 1.05; object-position: center top; transform: scale(1.75); transform-origin: center 8%; }
   @media (max-width: 720px) {
     .tail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
     .tail-grid img { aspect-ratio: 3/4; }
