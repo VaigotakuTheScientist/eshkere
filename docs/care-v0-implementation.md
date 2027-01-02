@@ -52,6 +52,10 @@ The user picked the soft Observatory illustration as the reference for a gray su
 
 Use clearly blue eyes in future portraits. Earlier illustrations got the eye color wrong. Keep the glasses transparent enough to see the irises. In Prism, charcoal herringbone frames a baby-blue knit and a low ribbon. On repeat translates the look to a cream zip cardigan, two blue clips and loose waves for everyday wear. Aurora prince revisits the Chinese prince hairstyle with a silver hairpin and long ribbons. Treat these as experiments.
 
+### [Full length](https://vaigotakuthescientist.github.io/eshkere/care/gallery/#full-length)
+
+For future full-body illustrations, use his stated height of 182 cm as a guide and keep leg length natural. Winter tram and Lunar lab show the entire outfit from a level viewpoint. These are stylized interpretations. Exact body proportions cannot be inferred from height alone.
+
 ## Decisions for review
 
 - **When should completion roll over?** The brief leaves timing and scheduling open. In this version, people uncheck steps or clear a cadence when they want to start again. There is no automatic day boundary.

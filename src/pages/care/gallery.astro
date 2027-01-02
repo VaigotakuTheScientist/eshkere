@@ -4,6 +4,12 @@ import { url } from '../../lib/url';
 
 const sets = [
   {
+    id: 'full-length', title: 'Full length', items: [
+      ['winter-tram', 'Winter tram', 'A gray wool coat, pale blue scarf and brown pinstriped trousers beside a warmly lit tram in the snow.'],
+      ['lunar-lab', 'Lunar lab', 'A young scientist in a graphite waistcoat and loose ivory sleeves holds a holographic moon above a workbench.'],
+    ],
+  },
+  {
     id: 'blue', title: 'Cobalt details', items: [
       ['blue-prism', 'Prism', 'A blue-eyed scientist holds a prism to the light, wearing charcoal herringbone, a baby-blue knit vest and a cobalt hair ribbon.', 'wide'],
       ['blue-radio', 'On repeat', 'Two cobalt hair clips and blue headphones pick up the stripes of a tee under a cream zip cardigan in a record shop.', 'wide'],
@@ -139,7 +145,8 @@ const asset = (key: string) => url('/care/' + (key.startsWith('scientist-') ? 'h
   h2 { margin-bottom: 1.1rem; font-size: clamp(1.55rem, 3vw, 2.1rem); }
   h2 span { color: var(--peach); font: 500 .9rem var(--font-body); margin-right: .55rem; }
   .grid { display: grid; grid-template-columns: 1fr 2.25fr 1fr; gap: clamp(.65rem, 1.6vw, 1.3rem); }
-  #gray .grid { grid-template-columns: repeat(3, 1fr); }
+  #full-length .grid { grid-template-columns: repeat(2, 1fr); max-width: 48rem; margin-inline: auto; }
+  #blue .grid, #gray .grid { grid-template-columns: repeat(3, 1fr); }
   #sketches .grid { grid-template-columns: 2.25fr 2.25fr 1fr; }
   #shelby .grid { grid-template-columns: repeat(6, 1fr); }
   .photo { min-width: 0; color: var(--ink-soft); text-decoration: none; font-size: .95rem; }
@@ -153,7 +160,7 @@ const asset = (key: string) => url('/care/' + (key.startsWith('scientist-') ? 'h
   .bar { flex-wrap: nowrap; min-height: 3.5rem; }
   .bar button { border: 1px solid var(--line-strong); min-width: 44px; background: var(--indigo-panel); border-radius: 50%; justify-content: center; cursor: pointer; font-size: 1.15rem; }
   @media (max-width: 53rem) {
-    #gray .grid { grid-template-columns: 1fr; }
+    #blue .grid, #gray .grid { grid-template-columns: 1fr; }
     #shelby .grid { grid-template-columns: repeat(3, 1fr); }
     #sketches .grid { grid-template-columns: 1fr 1fr; }
     #sketches .wide { grid-column: 1; }
