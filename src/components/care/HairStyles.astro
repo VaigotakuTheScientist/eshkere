@@ -213,12 +213,12 @@ const references = {
 
   <section id="hair-plan" data-look aria-labelledby="plan-heading">
     <h3 id="plan-heading" tabindex="-1">From long waves to shorter cuts</h3>
-    <p>Try several looks at each length. These references can change as you find out what works with your waves.</p>
+    <p>Tap any image to enlarge it. Compare the fringe, the sides and the nape before deciding which cut to try first.</p>
 
     <h4>Long hair · Try these before cutting</h4>
     <div class="cut-reference">
       <p><strong>Long waves with a soft fringe.</strong> Grow the length toward the chest. Let the waves fall close to the sides, with a little lift at the crown and a few wispy strands across the brows. Keep enough length for a low ponytail.</p>
-      <p>One cut, three ways to wear it. Tap an illustration for the full look.</p>
+      <p>One cut, three ways to wear it · AI illustrations</p>
       <div class="tail-grid">
         {[
           ['paper-crane', 'Paper crane', 'Two silver clips at the temple'],
@@ -238,22 +238,65 @@ const references = {
         <p lang="sv">Jag håller på att spara ut håret till bröstet. Jag vill behålla längden och tyngden så att vågorna faller nära ansiktet, med lite lyft på hjässan och mindre volym på sidorna. Jag vill ha en luftig lugg som når ögonbrynen när håret är torrt. Jag vill fortfarande kunna samla håret i en låg hästsvans.</p>
       </details>
     </div>
-    <p><a data-task href="#hair-scientist">Vaigotaku the Scientist</a> · Compare loose waves and a cobalt bow with vintage tailoring.</p>
-    <p><strong>Chinese Prince.</strong> Try <a data-task href="#hair-ponytail">one loose ponytail</a> and a <a data-task href="#hair-royal">half-up crown</a> while the length is still there. Keep a curl free at each cheek.</p>
-    <p><strong lang="ru">Юечка.</strong> Try the airy fringe and rounded crown with your natural waves. If you add layers, check that you can still gather the length at the back.</p>
-    <a data-task href="#hair-hold">Styling and salon wording for Юечка →</a>
+    <div class="plan-grid">
+      <figure>
+        <a class="portrait" href={url('/care/gallery/blue-prism.png')}>
+          <img loading="lazy" src={url('/care/gallery/blue-prism.webp')} alt="Wispy fringe, low side ponytail and cobalt bow" />
+        </a>
+        <figcaption><strong>Vaigotaku the Scientist</strong><small>AI illustration</small>Gather loose waves below one ear and tie a cobalt bow.
+          <a data-task href="#hair-scientist">See the outfits →</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <a class="portrait" href={url('/care/gallery/blue-aurora.png')}>
+          <img loading="lazy" src={url('/care/gallery/blue-aurora.webp')} alt="High half-up ponytail with a silver crown and long loose waves" />
+        </a>
+        <figcaption><strong>Chinese Prince</strong><small>AI illustration</small>Leave a curl free at each cheek. Try <a data-task href="#hair-ponytail">one loose ponytail</a> or a <a data-task href="#hair-royal">half-up crown</a>.</figcaption>
+      </figure>
+      <figure>
+        <a class="portrait fringe-study" href={url('/care/gallery/yuuechka.png')}>
+          <img loading="lazy" src={url('/care/gallery/yuuechka.webp')} alt="Airy fringe at the brows with fuller waves sweeping out at the cheekbones" />
+        </a>
+        <figcaption><strong lang="ru">Юечка</strong><small>AI illustration</small>Keep the crown rounded and the fringe light. Leave enough length for a low tie.
+          <a data-task href="#hair-hold">Styling and salon wording →</a>
+        </figcaption>
+      </figure>
+    </div>
 
     <h4>Mid-length · Two looks to try</h4>
-    <p><strong lang="ru">Влад</strong> · Short wolf cut with a longer nape. The rounded top blends into a full, uneven fringe near the brows. The sides partly cover the ears, with a few longer strands curling out along the neck.</p>
+    <div class="plan-grid">
+      <figure>
+        <a class="portrait" href={url('/care/hair/vlad-frame-4.webp')}>
+          <img loading="lazy" src={url('/care/hair/vlad-frame-4.webp')} alt="Vlad’s rounded crown, uneven fringe and longer strands curling out at the neck" />
+        </a>
+        <figcaption><strong lang="ru">Влад</strong><small>Stream screenshot · Frame 4</small>Short wolf cut with a longer nape. The fringe falls near the brows and the sides partly cover the ears.</figcaption>
+      </figure>
+      <figure>
+        <a class="portrait" href={url('/care/hair/dark-prince.webp')}>
+          <img loading="lazy" src={url('/care/hair/dark-prince.webp')} alt="Layered shag with a heavy fringe and pointed pieces framing the jaw" />
+        </a>
+        <figcaption><strong lang="ru">Тёмный Принц</strong><small>AI sketch</small>Try a heavier fringe near the eyes and longer pieces covering the ears and framing the jaw.
+          <a href="https://30-under-30.forbes.ru/2026/557865-artem-bondarev-temnyj-princ" rel="noreferrer">Photo reference ↗</a>
+        </figcaption>
+      </figure>
+    </div>
     <details>
       <summary>Show the hairdresser · Влад · Svenska</summary>
-      <p>Show frame 4 for the fringe and frame 3 for the profile. Check how the waves spring up when dry before shortening the fringe further.</p>
+      <p>Show the screenshot above for the fringe. Check how the waves spring up when dry before shortening it further.</p>
       <p lang="sv">Jag vill ha en kort wolf cut med mjuka lager och volym på hjässan. Låt håret täcka en del av öronen och behåll längden i nacken. Jag vill ha en ganska fyllig, flikig lugg som når ungefär till ögonbrynen när håret är torrt. Börja gärna lite längre eftersom mitt hår är vågigt.</p>
     </details>
-    <p><strong lang="ru">Тёмный Принц</strong> is the other option at roughly this length. Compare the fringe, sides and nape before deciding which to try first.</p>
 
     <h4>Short hair · One possibility</h4>
-    <p><strong>MACAN</strong> is a reference for a shorter cut. Leave room for other styles along the way and stay at any length you like.</p>
+    <div class="plan-grid">
+      <figure>
+        <a class="portrait" href={url('/care/hair/short-buzz.webp')}>
+          <img loading="lazy" src={url('/care/hair/short-buzz.webp')} alt="Short buzz cut with a gradual fade above the ear" />
+        </a>
+        <figcaption><strong>MACAN</strong><small>AI sketch</small>A close buzz cut with a gradual fade at the temples. The ears and forehead are fully visible.
+          <a href="https://celebrental.ru/katalog-artistov/artistyi/macan/" rel="noreferrer">Photo reference ↗</a>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
   <footer>
@@ -304,6 +347,21 @@ const references = {
   .cut-reference { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--care-line); }
   .cut-reference .tail-grid a { overflow: hidden; border-radius: .6rem; }
   .cut-reference .tail-grid img { aspect-ratio: 1.05; object-position: center top; transform: scale(1.75); transform-origin: center 8%; }
+  .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: .8rem; }
+  .plan-grid:has(figure:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 39rem; }
+  .plan-grid figure { margin: 0; }
+  .portrait { display: block; overflow: hidden; border-radius: .6rem; aspect-ratio: 1; cursor: zoom-in; }
+  .portrait img { height: 100%; object-fit: cover; object-position: right center; }
+  .fringe-study img { object-position: center top; transform: scale(1.75); transform-origin: center top; }
+  .plan-grid figcaption { margin-top: .55rem; font-size: .92rem; color: var(--ink-soft); }
+  .plan-grid strong, .plan-grid small { display: block; }
+  .plan-grid small { margin: .15rem 0 .4rem; }
+  .plan-grid figcaption > a:last-child:not([href="#hair-royal"]) { display: block; margin-top: .35rem; }
+  @media (max-width: 600px) {
+    #hair-plan .plan-grid { grid-template-columns: 1fr; }
+    .plan-grid figure { display: grid; grid-template-columns: 42% 1fr; gap: .8rem; align-items: start; }
+    .plan-grid figcaption { margin: 0; font-size: .875rem; }
+  }
   @media (max-width: 720px) {
     .tail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
     .tail-grid img { aspect-ratio: 3/4; }
